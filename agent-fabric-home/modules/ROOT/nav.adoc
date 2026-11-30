@@ -4,7 +4,6 @@
  ** xref:use-cases.adoc[]
      *** xref:use-case-cost-management.adoc[]
      *** xref:use-case-mcp-bridge.adoc[]
- ** xref:deploy-runtime-fabric-openshift.adoc[]
  ** xref:ai-assistant-use.adoc[]
  ** xref:glossary.adoc[Glossary]
 * xref:agent-fabric-release-notes.adoc[Release Notes]

@@ -8,6 +8,7 @@
 ** xref:agent-network-local-deploy-and-test.adoc[]
 * xref:agent-network-publish.adoc[]
 * xref:agent-network-deploy-targets.adoc[]
+** xref:agent-network-deploy-runtime-fabric-openshift.adoc[]
 * xref:agent-network-troubleshoot.adoc[]
 ** xref:agent-network-troubleshoot-errors.adoc[]
 * xref:agent-network-build-ci-cd-environment.adoc[]

@@ -1,4 +1,4 @@
-= Deploy Agent Fabric on Runtime Fabric on Red Hat OpenShift
+= Deploy an Agent Network on Runtime Fabric on Red Hat OpenShift
 :page-aliases: general::af-deploy-runtime-fabric-openshift.adoc
 :keywords: agent fabric, agent network, runtime fabric, openshift, omni gateway, managed omni gateway, broker, mcp server, deploy, install, prerequisites
 
@@ -34,7 +34,7 @@ image::af-rtf-openshift-architecture.png["Agent network on Runtime Fabric on Ope
 Complete these checks before you start Step 1.
 
 Agent Network Prerequisites::
-Review the xref:get-started.adoc#coordinate-agents[prerequisites for setting up agent network gateways and deployment targets], including the Anypoint Platform permissions. Agent network deployments are available on US Cloud and EU Cloud only.
+Review the xref:agent-fabric::get-started.adoc#coordinate-agents[prerequisites for setting up agent network gateways and deployment targets], including the Anypoint Platform permissions. Agent network deployments are available on US Cloud and EU Cloud only.
 
 Cluster Version::
 Confirm that the Kubernetes version of your OpenShift cluster supports the Runtime Fabric operator version that you want to install. A newer operator version doesn't appear in OperatorHub if the cluster's Kubernetes version is below the operator's minimum. See xref:runtime-fabric::install-openshift.adoc#kubernetes-version-compatibility[Kubernetes Version Compatibility]. Managed Omni Gateway requires Runtime Fabric 2.11.0 or later.
@@ -58,7 +58,7 @@ Network Access::
 Confirm that the cluster can reach the Anypoint Platform control plane hosts and ports. See xref:gateway::review-prerequisites.adoc[]. If the cluster connects through a forward proxy, confirm that the proxy doesn't inspect TLS traffic (SSL passthrough) to the control plane and other mTLS endpoints.
 
 Namespace Resource Quotas::
-Size the resource quotas for the Runtime Fabric, gateway, and agent network namespaces to fit the gateway, every broker, and every MCP server. If a quota is too low, Kubernetes can't create the pods and the deployment fails with a timeout. Anypoint Code Builder deploys brokers with default CPU and memory settings. To set broker resources, deploy with the Anypoint CLI. See xref:2.0@agent-network::agent-network-deploy-targets.adoc#rtf-resource-requirements[Resource Requirements for Runtime Fabric Targets].
+Size the resource quotas for the Runtime Fabric, gateway, and agent network namespaces to fit the gateway, every broker, and every MCP server. If a quota is too low, Kubernetes can't create the pods and the deployment fails with a timeout. Anypoint Code Builder deploys brokers with default CPU and memory settings. To set broker resources, deploy with the Anypoint CLI. See agent-network-deploy-targets.adoc#rtf-resource-requirements[Resource Requirements for Runtime Fabric Targets].
 +
 // ENG-REVIEW: Sizing is scoped to the defaults and how to configure them. Add a full sizing guide, including MCP servers and a recommended quota baseline, after Performance testing completes.
 
@@ -190,8 +190,8 @@ Both checks succeed without a certificate validation error. If the public host c
 == Step 6: Deploy the Agent Network
 
 . Confirm that the agent network namespace's resource quota has room for every broker. See <<before-you-begin>>.
-. If a broker connects to an internal LLM that uses OAuth, configure the `oauth2-client-credentials` authentication kind for the LLM connection. See xref:2.0@agent-network::agent-network-yaml-reference.adoc#llm-oauth2-client-credentials[Authenticate to an LLM with OAuth 2.0 Client Credentials]. The token request goes out through the gateway, so the token endpoint must also pass Steps 4 and 5.
-. Deploy the agent network to the Runtime Fabric target, and select the gateway from Step 2. Use Anypoint Code Builder (*Deploy Agent Network*) or, to set broker resources, the Anypoint CLI. See xref:2.0@agent-network::agent-network-deploy-targets.adoc[].
+. If a broker connects to an internal LLM that uses OAuth, configure the `oauth2-client-credentials` authentication kind for the LLM connection. See agent-network-yaml-reference.adoc#llm-oauth2-client-credentials[Authenticate to an LLM with OAuth 2.0 Client Credentials]. The token request goes out through the gateway, so the token endpoint must also pass Steps 4 and 5.
+. Deploy the agent network to the Runtime Fabric target, and select the gateway from Step 2. Use Anypoint Code Builder (*Deploy Agent Network*) or, to set broker resources, the Anypoint CLI. See agent-network-deploy-targets.adoc[].
 
 === Verify the Agent Network
 
@@ -203,7 +203,7 @@ oc get events -n <agent-network-namespace> --sort-by='.lastTimestamp'
 
 The deployment completes in Anypoint Code Builder or the Anypoint CLI. The broker pods are `Running` and ready, and no events show `FailedScheduling` or `FailedCreate`. If the broker pods crash-loop, check that the inbound TLS binding from <<step-3>> doesn't select the API instance on port `8082`.
 
-If the deployment fails with error `3018` (`commandTimeout`), check the namespace resource quota first. See xref:2.0@agent-network::agent-network-troubleshoot-errors.adoc#deploy-errors[Deploy Errors]. If requests through the gateway return `504 Gateway Timeout`, check the route timeout from Step 3.
+If the deployment fails with error `3018` (`commandTimeout`), check the namespace resource quota first. See agent-network-troubleshoot-errors.adoc#deploy-errors[Deploy Errors]. If requests through the gateway return `504 Gateway Timeout`, check the route timeout from Step 3.
 
 // ENG-REVIEW: 3018 is documented as an Anypoint CLI error code. Confirm how the same failure appears in Anypoint Code Builder.
 
@@ -227,7 +227,7 @@ The MCP server pods are `Running` and ready, and the broker reaches each MCP ser
 
 == See Also
 
-* xref:index.adoc[]
-* xref:2.0@agent-network::agent-network-deploy-targets.adoc[]
+* xref:agent-fabric::index.adoc[]
+* agent-network-deploy-targets.adoc[]
 * xref:runtime-fabric::install-openshift.adoc[]
 * xref:gateway::gateway-managed-set-up.adoc[]
