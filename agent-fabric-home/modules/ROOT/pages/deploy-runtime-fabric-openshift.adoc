@@ -198,7 +198,7 @@ Both checks succeed without a certificate validation error. If the public host c
 == Step 6: Deploy the Agent Network
 
 . Confirm that the agent network namespace's resource quota has room for every broker. See <<before-you-begin>>.
-. If a broker connects to an internal LLM that uses OAuth, configure the `oauth2-client-credentials` authentication kind for the LLM connection. See xref:2.0@agent-network::agent-network-yaml-reference.adoc[]. The token request goes out through the gateway, so the token endpoint must also pass Steps 4 and 5.
+. If a broker connects to an internal LLM that uses OAuth, configure the `oauth2-client-credentials` authentication kind for the LLM connection. See xref:2.0@agent-network::agent-network-yaml-reference.adoc#llm-oauth2-client-credentials[Authenticate to an LLM with OAuth 2.0 Client Credentials]. The token request goes out through the gateway, so the token endpoint must also pass Steps 4 and 5.
 . Deploy the agent network to the Runtime Fabric target, and select the gateway from Step 2. Use Anypoint Code Builder (*Deploy Agent Network*) or, to set broker resources, the Anypoint CLI. See xref:2.0@agent-network::agent-network-deploy-targets.adoc[].
 
 === Verify the Agent Network
