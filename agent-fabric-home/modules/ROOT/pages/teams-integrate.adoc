@@ -60,8 +60,7 @@ After the Microsoft admin deploys the MuleSoft plugin, users can connect to Mule
 +
 The plugin indicates whether the connection to MuleSoft Anypoint Platform is successful.
 +
-//TODO: "agent" terminology introduced for first time - are we talking about calling an agent or the plugin, and about calling an agent or a tool call? 
-When connected, this action opens a subagent called *MuleSoft* within Copilot Chat. Users can also use the tag `@MuleSoft` to call the agent directly. If a query is relevant, Copilot can also call the agent.
+When connected, this action opens declarative Copilot 365 agent called *MuleSoft* within Copilot Chat. Users can also use the tag `@MuleSoft` to call the agent directly. If a query is relevant, Copilot can also call the agent.
 
 
 === Prompt the MuleSoft Plugin from Copilot
@@ -106,10 +105,8 @@ To grant or request consent:
 . Go to *Notifications* > *Settings* > *Teams*.
 . In *Teams Setup*, click *Connect* in the *MuleSoft for Teams* card. 
 +
-//TODO: NOT CLEAR WHEN REQUEST SUBMISSION HAPPENS FOR A NON-ADMIN. NOT CLEAR WHO PICKS PERMISSIONS.
-//SOME STEPS AFTER CONNECT MAY NOT MAKE SENSE FOR A NON-ADMIN TO COMPLETE.
-If you're not a Microsoft admin, the app asks you to submit a request.
-. Accept _all_ the permission scopes listed in *Permissions requested*:
+If you're _not_ a Microsoft admin, the app asks you to submit a request for a Microsoft admin to review. Skip the next steps.
+. If you're a Microsoft admin, accept _all_ the permission scopes listed in *Permissions requested*:
 +
 * Submit application packages to your organization's catalog and cancel pending submissions.
 * Sign in and read your profile.
@@ -123,7 +120,6 @@ IMPORTANT: Removing permissions after installation can cause the app to malfunct
 +
 You return to *Notifications* > *Settings*. The *Teams Setup* section shows *Not Installed*, and the *MuleSoft for Teams* card shows *Submitted for review*. The integration remains inactive until a Teams admin <<approve-app, approves the app in Microsoft Teams admin center>>.
 
-//TODO: IS THIS NEEDED ANYMORE? IF SO, WHICH PARTS? ANYTHING ELSE? 
 [[approve-app]]
 === (2) Approve and Publish the App in Microsoft Teams Admin Center
 
@@ -149,7 +145,7 @@ You can now <<configure-notification-channels, add the app to channels in Teams>
 [[configure-notification-channels]]
 === (3) Connect the App to Channels in Teams
 
-After the MuleSoft for Teams app is installed, a MuleSoft admin connects the app to Team channels. 
+After the MuleSoft for Teams app is installed, a Microsoft admin connects the app to Team channels. 
 
 You can add only standard channels.
 
