@@ -24,7 +24,7 @@ image::af-rtf-openshift-architecture.png["Agent network on Runtime Fabric on Ope
 [calloutlist]
 . Clients and agents connect over HTTPS to the OpenShift route, which presents the cluster wildcard certificate. The `HTTPRouteTemplate` resource sets `reencrypt` TLS termination and the route timeout. See <<step-3>>.
 . The route re-encrypts traffic to the internal certificate of the gateway, which the `tls` inbound policy provides on port `8081`. See <<step-3>>.
-. The gateway connects to the LLM and other upstreams over TLS from port `8082`, through the forward proxy. The gateway's `Configuration` resource sets the proxy, and the `tls-outbound` policy provides the private CA that the gateway trusts. See <<step-4>> and <<step-5>>.
+. The gateway connects to the LLM and other upstreams over TLS from port `8082`, through the forward proxy. The gateway inherits the proxy from Runtime Fabric, and the `tls-outbound` policy provides the private CA that the gateway trusts. See <<step-4>> and <<step-5>>.
 
 // ENG-REVIEW: Confirm whether any LLM endpoint requires a client certificate (mTLS). Step 5 covers server certificate trust only.
 
@@ -81,7 +81,7 @@ Follow xref:runtime-fabric::install-openshift.adoc[], and apply these Agent Fabr
 ** `muleLicense`: your Base64-encoded Mule license key.
 ** `global.image.rtfRegistry` and `global.image.pullSecretName`: your registry and pull secret.
 ** `global.authorizedNamespaces`: `true`, if you configured authorized namespaces.
-** `proxy.http_proxy` and `proxy.http_no_proxy`: your forward proxy, if the cluster connects through one. These settings apply to the Runtime Fabric agent only. Managed Omni Gateway doesn't inherit them, so you configure its proxy in <<step-4>>.
+** `proxy.http_proxy` and `proxy.http_no_proxy`: your forward proxy, if the cluster connects through one. Managed Omni Gateway 1.15 and later inherits these settings, so you don't configure a separate proxy for the gateway. See <<step-4>>.
 . In Runtime Manager, associate the Runtime Fabric with each environment where you deploy the gateway and agent networks. You can't deploy to the Runtime Fabric from an environment that isn't associated with it. See xref:runtime-fabric::associate-environments.adoc[].
 
 // ENG-REVIEW: gateway-managed-set-up.adoc enables the ManagedFlexGateway CRD with `helm upgrade ... --set global.crds.flex.enabled=true`. Confirm the equivalent for operator installs (instance parameter, or enabled by default).
@@ -140,13 +140,11 @@ curl -v https://<public-hostname>
 A route exists for the gateway's public endpoint. Run `curl` from outside the cluster. The TLS handshake completes, and the response presents the cluster wildcard certificate, not the gateway's internal `*.svc.cluster.local` certificate. Port `8082` continues to serve HTTP.
 
 [[step-4]]
-== Step 4: Configure the Forward Proxy for the Gateway
+== Step 4: Verify the Forward Proxy for the Gateway
 
 Complete this step only if the cluster reaches the internet through a forward proxy.
 
-Managed Omni Gateway doesn't inherit the forward proxy settings of the cluster or of Runtime Fabric. Apply a `Configuration` resource to the gateway. See xref:gateway::managed-forward-proxy.adoc[].
-
-=== Verify the Forward Proxy
+Managed Omni Gateway 1.15 and later inherits the forward proxy settings of Runtime Fabric that you configured in <<step-1>>. You don't configure a proxy for each gateway. See xref:gateway::managed-forward-proxy.adoc[]. If you run an earlier gateway version, upgrade it to 1.15 or later.
 
 From the gateway pod, check the connection to an external host whose certificate is signed by a public CA:
 
