@@ -120,6 +120,8 @@ The gateway pod is `Running` and ready, and the gateway shows as connected in Ru
 
 On OpenShift, terminate external TLS at an OpenShift route that presents the cluster wildcard certificate, and re-encrypt the traffic to the gateway. Configure both resources in this step. Without the route template, the route can't connect to the gateway over HTTPS. Without the policy binding, external clients can't connect through the route with the cluster wildcard certificate.
 
+To learn more, see xref:gateway::managed-tls-config.adoc#runtime-fabric-openshift[Configure Inbound TLS on Runtime Fabric on OpenShift].
+
 . Create an `HTTPRouteTemplate` resource. The Runtime Fabric agent renders it into the OpenShift route for the gateway's public endpoint and keeps it reconciled, so don't create the `Route` resource directly. Configure these fields:
 +
 * `tls.termination`: `reencrypt`.
@@ -138,8 +140,6 @@ On OpenShift, terminate external TLS at an OpenShift route that presents the clu
 * Don't select all API instances with a `Selector` that has no labels. That also applies TLS to egress port `8082`, which the broker calls over HTTP, so the broker connections fail and the broker crash-loops.
 * If you delete or re-create the selected API instance, update the ID in the binding.
 ====
-
-For the full procedure, see xref:gateway::managed-tls-config.adoc#runtime-fabric-openshift[Configure Inbound TLS on Runtime Fabric on OpenShift].
 
 === Verify Inbound TLS
 
