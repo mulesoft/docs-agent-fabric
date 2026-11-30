@@ -86,6 +86,20 @@ When the policy is applied, the section shows a table with one row per environme
 
 If some environments show no policy binding, select *Check again* to retry the policy application for those environments only. The operation is safe to repeat.
 
+[[informatica-cdgc-scanner]]
+== Informatica Cloud Data Governance and Catalog (CDGC) Scanner
+
+The Informatica Cloud Data Governance and Catalog (CDGC) scanner behaves differently from service-import scanners. Instead of discovering agents, APIs, or MCP servers, it brings data services into the *Data* catalog. Data services can't be registered manually, so create an Informatica CDGC scanner to populate the *Data* catalog.
+
+When the scanner runs, it ingests this from CDGC and normalizes it into a data service model:
+
+* Dataset names, schemas, and owners
+* Classifications and regulatory tags, such as PII, PHI, confidential, GDPR, HIPAA, and PCI
+* Data quality scores and freshness metrics
+* Business glossary terms, classification rules, and asset-to-term associations, including the resulting field-level (column-level) PII tags
+
+For the required Informatica credentials, account, permissions, and setup, see xref:scanners-prerequisites-reference.adoc[].
+
 [[scanner-oauth-authorization]]
 == Scanner OAuth Authorization
 
@@ -223,7 +237,6 @@ For ongoing operations (pause, edit, or delete), see xref:scanners-manage.adoc[]
 * xref:scanners-prerequisites-reference.adoc[]
 * xref:akamai-risk-correlation.adoc[]
 * xref:services-connect-providers-to-add.adoc[]
-* xref:scanners-prerequisites-reference.adoc[]
 * xref:scanners-manage.adoc[]
 * xref:services-add-to-portfolio.adoc[]
 * xref:services-view-details.adoc[]

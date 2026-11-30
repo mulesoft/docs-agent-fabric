@@ -40,6 +40,9 @@ A view on the detail pages of agents, APIs, and MCP servers that shows complianc
 Cross-gateway conformance::
 A unified view of compliance status across APIs hosted on Anypoint Platform gateways and connected third-party provider gateways. Access cross-gateway conformance from the *Governed Services* tab of an active governance strategy. Use the *Any provider* filter to compare conformance by platform or focus on a specific provider.
 
+Data service::
+A dataset and its metadata ingested from Informatica Cloud Data Governance and Catalog (CDGC) into the portfolio, normalized into a model that includes name, type, source system, owner, classifications, quality score, and glossary terms. Data services appear in the *Data* catalog and are populated only by an Informatica CDGC scanner.
+
 Edge::
 A transition between nodes in an agent network 2.0 broker graph. Input data enters a node, and output data leaves on the edge to the next node.
 
@@ -107,13 +110,13 @@ Platform MCP server::
 The MCP server that exposes enhanced experience capabilities to MCP clients such as Claude Desktop and Slackbot. Use it to work with the portfolio and governance from a supported client. This server is also called the MuleSoft Platform MCP Server.
 
 Portfolio::
-The set of services registered or discovered in your organization, organized into catalogs for agents, APIs, MCP servers, model proxies, and gateways. Each catalog supports governance, monitoring, and instance management. In Agent Fabric, this inventory is also called the registry.
+The set of services registered or discovered in your organization, organized into catalogs for agents, APIs, MCP servers, model proxies, data services, and gateways. Each catalog supports governance, monitoring, and instance management. In Agent Fabric, this inventory is also called the registry.
 
 Provider::
 An external cloud platform connected to the enhanced experience for automated service discovery and import, or for an external vault. Configure providers under *Platform* > *Providers*.
 
 Registry::
-In Agent Fabric, another name for the portfolio, the inventory of agents, MCP servers, APIs, model proxies, and gateways. In an agent network project, the section of the project that defines the assets, connections, and policies used to build, execute, and govern a broker. Assets in that section publish to Exchange, and a graph can also reference Exchange assets that aren't defined in the registry section.
+In Agent Fabric, another name for the portfolio, the inventory of agents, MCP servers, APIs, model proxies, data services, and gateways. In an agent network project, the section of the project that defines the assets, connections, and policies used to build, execute, and govern a broker. Assets in that section publish to Exchange, and a graph can also reference Exchange assets that aren't defined in the registry section.
 
 Scanner::
 A configured connection between the enhanced experience and a supported cloud provider. When a scanner runs, it discovers services and registers them in the matching portfolio catalog. Scanners run on a schedule or on demand. A scanner is distinct from an external vault, which syncs secret metadata rather than discovering services.
