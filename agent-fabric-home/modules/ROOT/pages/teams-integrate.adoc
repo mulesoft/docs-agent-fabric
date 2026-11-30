@@ -8,7 +8,7 @@ Get alert notifications directly in Teams channels through the MuleSoft for Team
 * <<connect-teams-tenant, Teams App setup>>: Provides alerts from the enhanced MuleSoft experience to Teams channels
 
 [[mulesoft-plugin]]
-== Connect MuleSoft Copilot to the MuleSoft Platform MCP Server
+== Connect Microsoft Copilot to the MuleSoft Platform MCP Server
 
 Use the MuleSoft plugin to get access to the full capabilities of  MuleSoft Platform MCP Server from Microsoft Copilot Chat and Copilot Cowork.
 
