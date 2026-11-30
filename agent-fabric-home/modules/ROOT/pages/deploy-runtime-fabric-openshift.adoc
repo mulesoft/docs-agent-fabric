@@ -58,9 +58,9 @@ Network Access::
 Confirm that the cluster can reach the Anypoint Platform control plane hosts and ports. See xref:gateway::review-prerequisites.adoc[]. If the cluster connects through a forward proxy, confirm that the proxy doesn't inspect TLS traffic (SSL passthrough) to the control plane and other mTLS endpoints.
 
 Namespace Resource Quotas::
-Size the resource quotas for the Runtime Fabric, gateway, and agent network namespaces to fit the gateway, every broker, and every MCP server. If a quota is too low, Kubernetes can't create the pods and the deployment fails with a timeout. Anypoint Code Builder deploys brokers with default CPU and memory settings. To set broker resources, deploy with the Anypoint CLI. See xref:2.0@agent-network::agent-network-deploy-targets.adoc#deploy-cli[Deploy with the Anypoint CLI].
+Size the resource quotas for the Runtime Fabric, gateway, and agent network namespaces to fit the gateway, every broker, and every MCP server. If a quota is too low, Kubernetes can't create the pods and the deployment fails with a timeout. Anypoint Code Builder deploys brokers with default CPU and memory settings. To set broker resources, deploy with the Anypoint CLI. See xref:2.0@agent-network::agent-network-deploy-targets.adoc#rtf-resource-requirements[Resource Requirements for Runtime Fabric Targets].
 +
-// ENG-REVIEW: Add sizing guidance for MCP servers and a recommended quota baseline (depends on docs-code-builder PR #794, W-24167246).
+// ENG-REVIEW: Sizing is scoped to the defaults and how to configure them. Add a full sizing guide, including MCP servers and a recommended quota baseline, after Performance testing completes.
 
 TLS Certificates::
 +
