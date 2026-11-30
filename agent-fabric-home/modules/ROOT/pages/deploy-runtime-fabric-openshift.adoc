@@ -118,16 +118,36 @@ The gateway pod is `Running` and ready, and the gateway shows as connected in Ru
 [[step-3]]
 == Step 3: Configure Inbound TLS for the Gateway
 
-On OpenShift, terminate external TLS at an OpenShift route that presents the cluster wildcard certificate, and re-encrypt the traffic to the gateway. You must configure both resources together. If you configure only the route template, the route can't connect to the gateway over HTTPS. If you configure only the policy binding, external clients don't connect through the route with the cluster wildcard certificate.
+On OpenShift, terminate external TLS at an OpenShift route that presents the cluster wildcard certificate, and re-encrypt the traffic to the gateway. Configure both resources in this step. Without the route template, the route can't connect to the gateway over HTTPS. Without the policy binding, external clients can't connect through the route with the cluster wildcard certificate.
 
-. Create an `HTTPRouteTemplate` resource with `reencrypt` TLS termination. The Runtime Fabric agent renders the template into the OpenShift route for the gateway's public endpoint and keeps it reconciled. Don't create the `Route` resource directly. In the `tls` section of the template, set `termination` to `reencrypt`, and set `key` and `certificate` to the cluster wildcard certificate and key. Set `destinationCACertificate` to the CA certificate that signs the gateway's internal certificate, which the route uses to validate the gateway. Optionally, set `caCertificate` to the CA chain that issued the wildcard certificate.
-. Create a `PolicyBinding` resource in the gateway namespace for the `tls` inbound policy. Label it with the gateway ID from Runtime Manager (`rtf.mulesoft.com/target-id`). Select one API instance on the inbound port `8081` by its ID (`flex.mulesoft.com/apiinstance-id`), so that port `8081` serves HTTPS to the route. Find the API instance ID in API Manager.
+. Create an `HTTPRouteTemplate` resource. The Runtime Fabric agent renders it into the OpenShift route for the gateway's public endpoint and keeps it reconciled, so don't create the `Route` resource directly. Configure these fields:
 +
-Inbound TLS applies to the port of each API instance that the binding selects, and to all other API instances that share that port. Don't select all API instances with a `Selector` that has no labels. That also applies TLS to the egress port `8082`, which the broker calls over HTTP, and the broker connections fail and the broker crash-loops. If you delete or re-create the selected API instance, update the ID in the binding.
+[cols="1,2",options="header"]
+|===
+| Field | Value
+| `tls.termination` | `reencrypt`
+| `tls.key` and `tls.certificate` | The cluster wildcard certificate and key.
+| `tls.destinationCACertificate` | The CA certificate that signs the gateway's internal certificate. The route uses it to validate the gateway.
+| `tls.caCertificate` | Optional. The CA chain that issued the wildcard certificate.
+| `haproxy.router.openshift.io/timeout` annotation | A value higher than the gateway timeouts. The route timeout is 30 seconds by default, which is shorter than many LLM responses. See xref:gateway::managed-timeout.adoc#openshift-timeouts[Timeouts for Managed Omni Gateway on Runtime Fabric on OpenShift].
+|===
+. Create a `PolicyBinding` resource for the `tls` inbound policy in the gateway namespace. Configure these fields:
++
+[cols="1,2",options="header"]
+|===
+| Field | Value
+| `rtf.mulesoft.com/target-id` label | The gateway ID from Runtime Manager.
+| `flex.mulesoft.com/apiinstance-id` selector | The ID of one API instance on inbound port `8081`, so that port `8081` serves HTTPS to the route. Find the ID in API Manager.
+|===
++
+[IMPORTANT]
+====
+* Inbound TLS applies to the port of the selected API instance, and to all other API instances that share that port.
+* Don't select all API instances with a `Selector` that has no labels. That also applies TLS to egress port `8082`, which the broker calls over HTTP, so the broker connections fail and the broker crash-loops.
+* If you delete or re-create the selected API instance, update the ID in the binding.
+====
 
-See xref:gateway::managed-inbound-tls-config.adoc#runtime-fabric-openshift[Configure Inbound TLS on Runtime Fabric on OpenShift].
-
-The OpenShift route has its own timeout, 30 seconds by default, which is shorter than many LLM responses. Set the `haproxy.router.openshift.io/timeout` annotation in the route template to a value higher than the gateway timeouts. See xref:gateway::managed-timeout.adoc#openshift-timeouts[Timeouts for Managed Omni Gateway on Runtime Fabric on OpenShift].
+For the full procedure, see xref:gateway::managed-tls-config.adoc#runtime-fabric-openshift[Configure Inbound TLS on Runtime Fabric on OpenShift].
 
 === Verify Inbound TLS
 
@@ -160,7 +180,7 @@ The check succeeds. Testing a publicly trusted host confirms that the proxy rout
 
 Complete this step if your LLM or other upstream services use certificates signed by a private or corporate CA.
 
-Managed Omni Gateway doesn't inherit the cluster CA bundle, such as the `trustedCA` bundle in the OpenShift cluster `Proxy` resource. Provide the CA in a `tls-outbound` policy binding on the gateway. See xref:gateway::managed-outbound-tls-config.adoc#private-ca-rtf[Trust Upstreams Signed by a Private CA on Runtime Fabric].
+Managed Omni Gateway doesn't inherit the cluster CA bundle, such as the `trustedCA` bundle in the OpenShift cluster `Proxy` resource. Provide the CA in a `tls-outbound` policy binding on the gateway. See xref:gateway::managed-tls-config.adoc#private-ca-rtf[Trust Upstreams Signed by a Private CA on Runtime Fabric].
 
 The CA that you configure replaces the default CA bundle for the upstreams that the binding matches. Include the complete CA chain for every matched upstream.
 
