@@ -122,23 +122,15 @@ On OpenShift, terminate external TLS at an OpenShift route that presents the clu
 
 . Create an `HTTPRouteTemplate` resource. The Runtime Fabric agent renders it into the OpenShift route for the gateway's public endpoint and keeps it reconciled, so don't create the `Route` resource directly. Configure these fields:
 +
-[cols="1,2",options="header"]
-|===
-| Field | Value
-| `tls.termination` | `reencrypt`
-| `tls.key` and `tls.certificate` | The cluster wildcard certificate and key.
-| `tls.destinationCACertificate` | The CA certificate that signs the gateway's internal certificate. The route uses it to validate the gateway.
-| `tls.caCertificate` | Optional. The CA chain that issued the wildcard certificate.
-| `haproxy.router.openshift.io/timeout` annotation | A value higher than the gateway timeouts. The route timeout is 30 seconds by default, which is shorter than many LLM responses. See xref:gateway::managed-timeout.adoc#openshift-timeouts[Timeouts for Managed Omni Gateway on Runtime Fabric on OpenShift].
-|===
+* `tls.termination`: `reencrypt`.
+* `tls.key` and `tls.certificate`: the cluster wildcard certificate and key.
+* `tls.destinationCACertificate`: the CA certificate that signs the gateway's internal certificate. The route uses it to validate the gateway.
+* `tls.caCertificate`: optional. The CA chain that issued the wildcard certificate.
+* `haproxy.router.openshift.io/timeout` annotation: a value higher than the gateway timeouts. The route timeout is 30 seconds by default, which is shorter than many LLM responses. See xref:gateway::managed-timeout.adoc#openshift-timeouts[Timeouts for Managed Omni Gateway on Runtime Fabric on OpenShift].
 . Create a `PolicyBinding` resource for the `tls` inbound policy in the gateway namespace. Configure these fields:
 +
-[cols="1,2",options="header"]
-|===
-| Field | Value
-| `rtf.mulesoft.com/target-id` label | The gateway ID from Runtime Manager.
-| `flex.mulesoft.com/apiinstance-id` selector | The ID of one API instance on inbound port `8081`, so that port `8081` serves HTTPS to the route. Find the ID in API Manager.
-|===
+* `rtf.mulesoft.com/target-id` label: the gateway ID from Runtime Manager.
+* `flex.mulesoft.com/apiinstance-id` selector: the ID of one API instance on inbound port `8081`, so that port `8081` serves HTTPS to the route. Find the ID in API Manager.
 +
 [IMPORTANT]
 ====
