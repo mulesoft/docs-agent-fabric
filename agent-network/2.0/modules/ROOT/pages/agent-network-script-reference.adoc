@@ -504,35 +504,40 @@ Agent network and Agent Script support these node types.
 
 Use this table to decide which node type fits your use case.
 
-[%header,cols="1,1,1,1,1"]
+[%header,cols="1,1,1,1,1,1"]
 |===
 |
 |Subagent
 |Orchestrator
 |Generator
 |Executor
+|Handoff
 
 |*Uses an LLM*
 |Yes (reasoning loop)
 |Yes (reasoning loop)
 |Yes (single call)
 |No
+|No
 
 |*Calls actions (A2A/MCP)*
-|Yes--LLM chooses when and how
-|Yes--LLM coordinates multiple agents/tools
+|Yes—LLM chooses when and how
+|Yes—LLM coordinates multiple agents/tools
 |No
-|Yes--deterministic, fully-bound arguments
+|Yes—deterministic, fully-bound arguments
+|Yes—exactly one A2A action
 
 |*Number of LLM iterations*
 |Multiple (configurable loop)
 |Multiple (configurable loop)
 |Exactly one
 |Zero
+|Zero
 
 |*Slot filling (`...`)*
 |Yes
 |Yes
+|No
 |No
 |No
 
@@ -541,12 +546,14 @@ Use this table to decide which node type fits your use case.
 |Yes
 |Yes
 |No
+|No
 
 |*Best for*
 |Single-task reasoning: classification, extraction, semantic routing, human-in-the-loop decisions
 |Multi-agent coordination: delegating to several agents/tools to achieve a complex goal
 |One-shot text generation: summaries, formatting, templated responses
 |Deterministic execution: calling actions with known arguments, setting variables, no LLM judgment needed
+|Deterministic A2A calls that need the downstream agent's unmodified response or a multi-turn conversation with the same downstream task
 
 |===
 
