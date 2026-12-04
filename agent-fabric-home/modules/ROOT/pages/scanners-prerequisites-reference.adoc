@@ -308,7 +308,7 @@ a|
 
 *Authentication:* Client-credentials *OAuth* only.
 
-*Setup:* The scanner reads MCP server metadata from the Microsoft 365 Copilot catalog through the Microsoft Graph Package Management API. By default, the scanner discovers only sideloaded (custom) MCP servers. The scanner does not call the discovered MCP servers or run their tools.
+*Setup:* The scanner reads MCP server metadata from the Microsoft 365 Copilot catalog through the Microsoft Graph Package Management API. By default, the scanner discovers first-party and sideloaded (custom) MCP servers. The scanner does not call the discovered MCP servers or run their tools.
 
 | Snowflake MCP Server
 | MCP
