@@ -150,6 +150,13 @@ To authorize the connection:
 The OAuth (Authorization Code) flow opens a provider sign-in popup. If your browser blocks popups, authorization can't complete and scanner setup stays in the authorizing state.
 ====
 
+[[amazon-trace-scanning]]
+== Trace Scanning for Amazon Scanners
+
+Amazon scanners include a *Trace Scanning* option that samples trace and span data from Amazon's tracing service to build runtime lineage for the agents, MCP servers, and APIs that the scanner discovers. Trace Scanning runs separately from the scanner's base discovery and requires read permissions for AWS X-Ray, Amazon CloudWatch, and Amazon CloudWatch Logs.
+
+You can turn on Trace Scanning when you add an Amazon scanner or for an existing one. For the permissions and steps, see xref:agent-lineage.adoc#turn-on-trace-scanning[Turn On Trace Scanning for Runtime Lineage].
+
 [[kong-gateway-scanner]]
 == Kong Gateway Scanner
 

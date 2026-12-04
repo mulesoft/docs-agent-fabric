@@ -43,7 +43,8 @@ Before you view lineage, check that:
 
 * Your administrator has enabled Agent Lineage for your organization.
 * An Informatica CDGC scanner has run successfully. This is required to see dataset nodes from Informatica CDGC. See xref:scanners-add-from-providers.adoc[] and xref:scanners-prerequisites-reference.adoc[].
-* The service is discovered from Amazon. This is required to see runtime lineage from trace scanning. Trace scanning isn't available for other providers.
+* To see runtime lineage, the service is discovered by an Amazon scanner that has *Trace Scanning* turned on. Trace Scanning applies to agents, MCP servers, and APIs, and isn't available for other providers. The scanner's AWS access key must have read permissions for AWS X-Ray, Amazon CloudWatch, and Amazon CloudWatch Logs. See <<turn-on-trace-scanning>>.
+* To use *Scan for traces*, you're an administrator.
 
 == How Lineage Is Detected
 
@@ -53,6 +54,46 @@ Lineage is one of two types:
 
 * *Runtime (observed in traces)*: The connection was seen in runtime traffic.
 * *Design-time (declared)*: The connection was read from registration or configuration metadata, such as an Anypoint MCP Bridge configuration that maps each MCP tool to its backend API operation.
+
+[[turn-on-trace-scanning]]
+== Turn On Trace Scanning for Runtime Lineage
+
+Runtime lineage comes from Trace Scanning. Trace Scanning samples trace and span data from Amazon's tracing service to build lineage for the agents, MCP servers, and APIs that an Amazon scanner discovers. It runs separately from the scanner's base discovery.
+
+Trace Scanning is available only for Amazon scanners. After you turn it on, the *Scan for traces* control appears in the *Lineage* tab of each service that the scanner discovers. The control doesn't appear for services from scanners that don't have Trace Scanning turned on.
+
+=== Required AWS Permissions
+
+The AWS access key that the scanner uses must have read permissions for these AWS services, in addition to the permissions that the scanner needs for discovery:
+
+// TODO: Add the exact IAM actions for trace scanning when the PM provides them.
+* AWS X-Ray (`xray`)
+* Amazon CloudWatch (`cloudwatch`)
+* Amazon CloudWatch Logs (`logs`)
+
+For the scanner's discovery permissions, see xref:scanners-prerequisites-reference.adoc[].
+
+=== Turn On Trace Scanning for a New Amazon Scanner
+
+. From *Platform* > *Providers*, select *Amazon*.
+. In *Connect to Provider*, under *Platform*, select the platform to scan, such as *Amazon API Gateway*, *Amazon Bedrock*, *Amazon Bedrock AgentCore Runtime (Agents)*, or *Amazon Bedrock AgentCore Runtime (MCP)*.
+. Enter connection values:
+* *AWS Access Key ID*: Enter the access key ID.
+* *AWS Secret Access Key*: Enter the secret access key.
+* *AWS Region*: Select the AWS region.
+. Turn on *Trace scanning*.
+. Click *Test Connection* and confirm the connection succeeds.
+. Click *Continue*, then name, schedule, and save the scanner to complete setup.
+
+=== Turn On Trace Scanning for an Existing Amazon Scanner
+
+. From *Platform* > *Providers*, select *Amazon*, and then select the scanner.
+. Select the *Settings* tab.
++
+*Trace scanning* shows whether Trace Scanning is *On* or *Off* for the scanner.
+. Click *Edit Settings*.
+. Turn on *Trace scanning*.
+. Click *Save Changes*.
 
 == View Lineage for a Service
 
@@ -97,12 +138,13 @@ Each edge shows the direction of the relationship. The line style shows how the 
 
 Hover over an edge to see its label.
 
+[[explore-lineage-in-detail]]
 == Explore Lineage in Detail
 
 The *Lineage* tab includes controls for working with larger graphs:
 
 * *Expand lineage*: Select the expand icon to open the lineage explorer in a fullscreen view.
-* *Scan for traces*: For supported providers, scans live traffic to add runtime connections to the graph. A message confirms when scanning starts, and results can take a few minutes to appear.
+* *Scan for traces*: Scans live traffic to add runtime connections to the graph. A message confirms when scanning starts, and results can take a few minutes to appear. This control appears only for services discovered by an Amazon scanner that has Trace Scanning turned on, and only administrators can use it. See <<turn-on-trace-scanning>>.
 * *Zoom controls*: Select zoom out or zoom in to adjust the graph scale. The current zoom percentage appears between the two controls.
 * *Node details*: Select a node to highlight its connected path and dim the rest of the graph. A drawer opens with details about the node.
 
