@@ -29,7 +29,6 @@ The page is organized into tabs. The table lists tabs, what they show, and wheth
 * *No* means the tab is omitted or you use another area of the experience for the same job (see the note after the table).
 
 Labels and fields inside a tab can differ by service type and release. For end-to-end portfolio tasks that reference these tabs, see xref:get-started.adoc#find-your-way-around[Find Your Way Around].
-tab can differ by service type and release. For end-to-end portfolio tasks that reference these tabs, see xref:index.adoc[].
 
 [cols="2,3,^.^,^.^,^.^,^.^,^.^",options="header"]
 |===
@@ -61,6 +60,8 @@ tab can differ by service type and release. For end-to-end portfolio tasks that 
 * *Instances* tab is available on *Agents*, *MCP Servers*, and *APIs*; *Model Proxies* and *Gateways* do not include an *Instances* tab.
 
 * *Conformance* on the detail page aligns with *Agents*, *APIs*, and *MCP Servers*; for gateways, compliance work is framed through *Governance* and related flows at the scope the system supports.
+
+* *Data* detail pages use a different set of tabs. See xref:data-assets-view.adoc[].
 ====
 
 == Open a Service Detail Page
@@ -102,3 +103,4 @@ For the full apply and management workflow, see xref:policies-apply-manage.adoc[
 * xref:instances-add.adoc[]
 * xref:services-monitor.adoc[]
 * xref:services-view-detailed-metrics.adoc[]
+* xref:data-assets-view.adoc[]

@@ -20,6 +20,7 @@
      *** xref:services-register-manually.adoc[]
      *** xref:instances-add.adoc[]
      *** xref:services-view-details.adoc[]
+     *** xref:data-assets-view.adoc[]
  ** xref:playground-overview.adoc[Test Services Using Playgrounds]
      *** xref:playground-api.adoc[]
      *** xref:playground-mcp.adoc[]
