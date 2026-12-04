@@ -521,11 +521,11 @@ Use this table to decide which node type fits your use case.
 |No
 
 |*Calls actions (A2A/MCP)*
-|Yes—LLM chooses when and how
-|Yes—LLM coordinates multiple agents/tools
+|Yes--LLM chooses when and how
+|Yes--LLM coordinates multiple agents/tools
 |No
-|Yes—deterministic, fully-bound arguments
-|Yes—exactly one A2A action
+|Yes--deterministic, fully-bound arguments
+|Yes--exactly one A2A action
 
 |*Number of LLM iterations*
 |Multiple (configurable loop)
@@ -971,7 +971,7 @@ The `do` block accepts a procedure (`->`) containing one or more of these statem
 
 The handoff node makes one deterministic call to a downstream A2A agent and passes the agent's complete response to later nodes. It doesn't use an LLM. If the downstream agent requires more input or authorization, the graph pauses, the agent's message is relayed to the client unchanged, and the same downstream task resumes when the client replies.
 
-TIP: Use `handoff` when you need the downstream agent's complete response, or when the conversation must continue with the same downstream task. Use `subagent` when an LLM should decide what to do.
+TIP: Use `handoff` when you need the downstream agent's complete response, or when the conversation must continue with the same downstream task. Use `subagent` when an LLM should decide what to do with the tool output.
 
 *Example*
 
@@ -986,7 +986,7 @@ handoff requestQuote:
    description: "Sends the quote request to the partner agent"
    target: @actions.partner_agent
    message: a2a.message({
-     role: "user",
+     role: "ROLE_USER",
      parts: [a2a.textPart("Request a quote for " + @variables.itemName)]
    })
    http_headers: {"X-Request-ID": "quote-request"}
@@ -1057,7 +1057,7 @@ The handoff node has these properties.
 
 |===
 
-NOTE: A plain dictionary without a `role` is sent with the `user` role. `a2a.message(...)` defaults to the `agent` role unless you set `role: "user"`.
+NOTE: A plain dictionary without a `role` is sent with the `ROLE_USER` role. `a2a.message(...)` defaults to `ROLE_AGENT` unless you set `role: "ROLE_USER"`. The `role` values `"user"` and `"agent"` are also accepted.
 
 NOTE: Don't declare `message` or `http_headers` in the `inputs` of a2a actions used by a handoff node. These fields are provided implicitly.
 
@@ -1098,7 +1098,16 @@ Other behavior to be aware of:
 * For a Task response, use `.output.task`, for example `@handoff.requestQuote.output.task.status.state`.
 * For a Message response, use `.output.message`, for example `@handoff.requestQuote.output.message.parts[0].text`.
 
-The node doesn't constrain which shape the agent returns. Check the shape your downstream agent sends. Check optional fields, such as `artifacts`, before you access their elements.
+Use `output.type` to check which shape the response has before you read it. Its value is `"task"` or `"message"`:
+
+[source,yaml]
+----
+executor checkResponse:
+   do: ->
+     set @variables.responseType = @handoff.requestQuote.output.type
+----
+
+The node doesn't constrain which shape the agent returns. Check optional fields, such as `artifacts`, before you access their elements.
 
 [[router-node]]
 === Router Node
@@ -1312,7 +1321,7 @@ The `a2a` namespace provides a set of functions that support A2A Task object cre
 
 |`a2a.message`
 |Builds an A2A Message object
-|`messageId: str` (required) `parts: list` (required, from `a2a.textPart/a2a.dataPart/a2a.filePart`) `role: str` (optional, default: "agent") `metadata: dict` (optional)
+|`messageId: str` (required) `parts: list` (required, from `a2a.textPart/a2a.dataPart/a2a.filePart`) `role: str` (optional, `"ROLE_AGENT"` or `"ROLE_USER"`; `"agent"` and `"user"` are also accepted; default: `"ROLE_AGENT"`) `metadata: dict` (optional)
 |`dict` (Message)
 |`a2a.message({messageId: uuid(), parts: [a2a.textPart("Hello")]})`
 
