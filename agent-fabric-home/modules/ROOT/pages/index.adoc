@@ -44,7 +44,7 @@ See where token spend goes, cap it, and stop paying frontier models for work sma
 
 The registry (Portfolio) is a single inventory of agents, MCP servers, APIs, and related services, regardless of which platform built them. Find what already exists, then keep the catalog current as new assets appear.
 
-Each asset type has its own catalog: *Agents*, *MCP Servers*, *Model Proxies*, *APIs* (REST and GraphQL), *Data* (data services imported from Informatica CDGC), and *Gateways* (Omni Gateway, external gateways, and unmanaged gateways).
+Each asset type has its own catalog: *Agents*, *MCP Servers*, *Model Proxies*, *APIs* (REST and GraphQL), *Data* (data assets imported from Informatica CDGC), and *Gateways* (Omni Gateway, external gateways, and unmanaged gateways).
 
 * <<registry>>
 * <<scanners>>

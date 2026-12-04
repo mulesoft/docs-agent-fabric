@@ -2,7 +2,7 @@
 :page-aliases: general::exp-portfolio-overview.adoc
 :keywords: portfolio overview, api management, integration monitoring, portfolio dashboard, mulesoft
 
-Use portfolio-level views to see how your agents, APIs, MCP servers, Model proxies, data services, and gateways fit together before you drill into a single service. These summaries help you spot gaps in registration, policy coverage, and health signals.
+Use portfolio-level views to see how your agents, APIs, MCP servers, Model proxies, data assets, and gateways fit together before you drill into a single service. These summaries help you spot gaps in registration, policy coverage, and health signals.
 
 The exact layout depends on how your administrator configured your tenant and which catalogs they enabled.
 include::_partials/exp-navigation-labels.adoc[tag=ExpNavigationLabels]

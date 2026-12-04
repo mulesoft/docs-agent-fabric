@@ -21,7 +21,7 @@ include::_partials/exp-services-add-to-portfolio-video.html[]
 |The Akamai API Security scanner doesn't import or register services. It correlates Akamai security data to existing services and surfaces risk scores, findings, and incidents in catalog views.
 
 |xref:scanners-add-from-providers.adoc#informatica-cdgc-scanner[Informatica CDGC Scanner]
-|The Informatica Cloud Data Governance and Catalog (CDGC) scanner behaves differently from service-import scanners. Instead of discovering agents, APIs, or MCP servers, it imports data services into the *Data* catalog. Data services can't be registered manually.
+|The Informatica Cloud Data Governance and Catalog (CDGC) scanner behaves differently from service-import scanners. Instead of discovering agents, APIs, or MCP servers, it imports data assets into the *Data* catalog. Data assets can't be registered manually.
 
 |xref:services-register-manually.adoc[]
 |You start an *Add …* workflow from *Home* or from the catalog for that service type. You supply metadata, specifications, endpoints, or cards to register the service without a provider scanner.
@@ -74,12 +74,13 @@ Register with an API specification, or connect an API provider so scans import A
 *Data*::
 Register data by creating an Informatica CDGC scanner. See xref:scanners-add-from-providers.adoc#informatica-cdgc-scanner[Informatica CDGC Scanner].
 +
-When the scanner runs, it imports this from Informatica Cloud Data Governance and Catalog (CDGC) into the *Data* catalog:
+When the scanner runs, it imports each Informatica Cloud Data Governance and Catalog (CDGC) catalog source into the *Data* catalog, including:
 +
-* Dataset names, schemas, and owners
-* Classifications and regulatory tags, such as PII, PHI, confidential, GDPR, HIPAA, and PCI
-* Data quality scores and freshness metrics
-* Business glossary terms, classification rules, and asset-to-term associations, including field-level (column-level) PII tags
+* Catalog source name, type, description, source, and owner
+* The hierarchy of databases, schemas, and tables in the catalog source
+* Sensitivity classifications and associated business glossary terms
++
+To browse data assets after the scanner runs, see xref:data-assets-view.adoc[].
 
 *Gateways*::
 Omni Gateway routes traffic to your services and enforces policies on it. You need an Omni Gateway to create a managed instance or a model proxy. Select *Add Gateway* to open Omni Gateway setup in Anypoint Platform. To choose a gateway type and deploy it, see xref:gateway::gateway-getting-started-overview.adoc[Get Started with Omni Gateway].

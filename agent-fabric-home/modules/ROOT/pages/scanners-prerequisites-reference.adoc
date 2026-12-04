@@ -321,7 +321,7 @@ a|
 
 *Account:* Informatica Intelligent Cloud Services (IICS) account with Cloud Data Governance and Catalog (CDGC) enabled, with access to the catalog sources you want to scan
 
-*Setup:* At least one CDGC catalog source registered (for example, a Snowflake connection) so that datasets, classifications, glossary terms, and quality metrics are available to ingest
+*Setup:* At least one CDGC catalog source registered (for example, a Snowflake connection) so that its databases, schemas, tables, sensitivity classifications, and glossary terms are available to import
 
 | Amazon (AWS Secrets Manager)
 | Vault
