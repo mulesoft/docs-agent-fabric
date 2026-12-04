@@ -115,6 +115,7 @@ See how agents, brokers, and MCP servers connect. Watch latency, errors, and vol
 - xref:services-monitor.adoc[Monitor Services in Your Portfolio]
 - xref:services-view-detailed-metrics.adoc[View Detailed Metrics]
 - xref:alerts-configure-notifications.adoc[Configure Notifications]
+- xref:agent-lineage.adoc[]
 - https://salesforce.vidyard.com/watch/T3gwcM44w5qpN5ze6WUwoK[Video: Monitor Services Health]
 - xref:monitoring::anypoint-insights-agentic.adoc[View Agent Metrics in Anypoint Monitoring]
 - xref:monitoring::logs-search-hf.adoc#search-agentic[Get Logs for Agentic Assets]

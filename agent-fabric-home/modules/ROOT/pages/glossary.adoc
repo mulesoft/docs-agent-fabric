@@ -19,6 +19,9 @@ An autonomous software component that uses goals, context, and available tools, 
 Agent card::
 A metadata file that describes an agent's capabilities, endpoint, and connection details. Upload an agent card during manual registration, or point to an A2A endpoint to fetch one automatically.
 
+Agent Lineage::
+A capability in Agent Fabric that builds a navigable dependency graph of how AI agents connect to the MCP servers, APIs, and other services they call, and to the data they reach through them. Agent Lineage builds the graph from scanners, design-time metadata, and trace scanning. When an Informatica Cloud Data Governance and Catalog (CDGC) scanner is set up, Context Catalog adds CDGC data assets to the graph. Available only when your administrator enables the feature.
+
 Agent network::
 A coordinated group of agents, brokers, LLMs, and MCP servers that defines, validates, and executes agentic processes across your enterprise. The project publishes to Anypoint Exchange as an agent network asset, which is a .zip of the project files. See xref:agent-network-home::index.adoc[].
 
@@ -39,6 +42,15 @@ A view on the detail pages of agents, APIs, and MCP servers that shows complianc
 
 Cross-gateway conformance::
 A unified view of compliance status across APIs hosted on Anypoint Platform gateways and connected third-party provider gateways. Access cross-gateway conformance from the *Governed Services* tab of an active governance strategy. Use the *Any provider* filter to compare conformance by platform or focus on a specific provider.
+
+Data asset::
+A catalog source, such as a database, and its metadata, ingested from Informatica Cloud Data Governance and Catalog (CDGC) by an Informatica CDGC scanner. A data asset includes the source's databases, schemas, tables, and columns, and their descriptions, sensitivity levels, classifications, and glossary terms. Data assets are listed in the *Data* catalog. See xref:data-catalog-overview.adoc[].
+
+Data catalog::
+The *Data* catalog in *Portfolio* that lists data assets from Informatica CDGC. Open a data asset to review its *Overview* and *Hierarchy* tabs. Available only when your administrator enables the feature.
+
+Data service::
+A dataset and its metadata ingested from Informatica Cloud Data Governance and Catalog (CDGC) into the Agent Fabric registry. The data is normalized into a model that includes name, type, source system, owner, classifications, and glossary terms. Data services appear in the *Data* catalog and appear as dataset nodes in Agent Lineage.
 
 Edge::
 A transition between nodes in an agent network 2.0 broker graph. Input data enters a node, and output data leaves on the edge to the next node.
@@ -79,6 +91,9 @@ Where a policy runs relative to the request and response (for example, request o
 Instance::
 A deployed version of a service on a specific gateway or runtime. Instances receive traffic on the Instance URL and proxy requests to the Target URL. Supported service types include APIs, agents, MCP servers, and model proxies.
 
+Lineage::
+A graph of directed relationships that connects an agent to the data services it consumes. The graph spans agents, MCP servers, APIs, and datasets. Agent Lineage detects lineage edges from scanners, runtime configuration, and traffic traces, and classifies each edge as runtime (observed in traces) or design-time (declared). View lineage from the *Lineage* tab on a service detail page. Runtime lineage from trace scanning is available only for services from Amazon.
+
 LLM::
 A large language model that an agent network broker uses for reasoning and planning. The LLM asset in Exchange records the provider and contract. You set the model and connection in the agent network file. Brokers support models from OpenAI, Azure OpenAI, Amazon Bedrock, and Gemini, and they can call OpenAI and Gemini through a model proxy.
 
@@ -107,7 +122,7 @@ Platform MCP server::
 The MCP server that exposes enhanced experience capabilities to MCP clients such as Claude Desktop and Slackbot. Use it to work with the portfolio and governance from a supported client. This server is also called the MuleSoft Platform MCP Server.
 
 Portfolio::
-The set of services registered or discovered in your organization, organized into catalogs for agents, APIs, MCP servers, model proxies, and gateways. Each catalog supports governance, monitoring, and instance management. In Agent Fabric, this inventory is also called the registry.
+The set of services registered or discovered in your organization, organized into catalogs for agents, APIs, MCP servers, model proxies, data services, and gateways. Each catalog supports governance, monitoring, and instance management. In Agent Fabric, this inventory is also called the registry.
 
 Provider::
 An external cloud platform connected to the enhanced experience for automated service discovery and import, or for an external vault. Configure providers under *Platform* > *Providers*.
