@@ -302,7 +302,7 @@ The MCP servers reflect only the routes present in the control plane gateway ser
 a|
 *Credentials:* Microsoft Entra app registration; tenant ID, client ID, client secret
 
-*Account:* Microsoft tenant with a Microsoft Agent 365 license, in the Microsoft global cloud. Government, DoD, and China clouds are not supported.
+*Account:* Microsoft tenant with a Microsoft Agent 365 license, in the Microsoft global cloud. US Government L4, US Government L5, and China clouds are not supported.
 
 *Permissions:* Admin consent for the `CopilotPackages.Read.All` Microsoft Graph application permission. This permission is read-only. Do not grant `CopilotPackages.ReadWrite.All`.
 
