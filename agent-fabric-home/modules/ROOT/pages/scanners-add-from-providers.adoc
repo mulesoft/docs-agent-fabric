@@ -86,6 +86,22 @@ When the policy is applied, the section shows a table with one row per environme
 
 If some environments show no policy binding, select *Check again* to retry the policy application for those environments only. The operation is safe to repeat.
 
+[[informatica-cloud-data-governance-and-catalog-cdgc-scanner]]
+== Informatica Cloud Data Governance and Catalog (CDGC) Scanner
+
+The Informatica Cloud Data Governance and Catalog (CDGC) scanner behaves differently from service-import scanners. Instead of discovering agents, APIs, or MCP servers, it brings *data services* into the *Data* catalog. It also adds them to Agent Lineage through Context Catalog, so you can see which data sources an agent can reach. Create an Informatica CDGC scanner to add dataset nodes to your agents' lineage graphs. Agent Lineage works without this scanner, but the graph shows no Informatica CDGC datasets until one runs. *Informatica* appears in the provider list only when your administrator has enabled Agent Lineage for your organization.
+
+When the scanner runs, it ingests the following from CDGC and normalizes it into a data service model:
+
+* Dataset names, schemas, and owners
+* Classifications and regulatory tags, such as personally identifiable information (PII), protected health information (PHI), confidential, General Data Protection Regulation (GDPR), Health Insurance Portability and Accountability Act (HIPAA), and Payment Card Industry (PCI)
+* Freshness metrics
+* Business glossary terms, classification rules, and asset-to-term associations, including the resulting field-level (column-level) PII tags
+
+The ingested data services and their classifications appear in the *Data* catalog. For how to browse them and review their hierarchy, see xref:data-catalog-overview.adoc[]. Agent Lineage then detects lineage edges, which are connections between services, such as an API reading from a dataset, from scanners, runtime configuration, and traffic traces. Runtime lineage from trace scanning is available only for services from Amazon. For how to view and interpret lineage, see xref:agent-lineage.adoc[].
+
+For the required Informatica credentials, account, permissions, and setup, see xref:scanners-prerequisites-reference.adoc[].
+
 [[scanner-oauth-authorization]]
 == Scanner OAuth Authorization
 
@@ -133,6 +149,13 @@ To authorize the connection:
 ====
 The OAuth (Authorization Code) flow opens a provider sign-in popup. If your browser blocks popups, authorization can't complete and scanner setup stays in the authorizing state.
 ====
+
+[[amazon-trace-scanning]]
+== Trace Scanning for Amazon Scanners
+
+Amazon scanners include a *Trace Scanning* option that samples trace and span data from Amazon's tracing service to build runtime lineage for the agents, MCP servers, and APIs that the scanner discovers. Trace Scanning runs separately from the scanner's base discovery and requires read permissions for AWS X-Ray, Amazon CloudWatch, and Amazon CloudWatch Logs.
+
+You can turn on Trace Scanning when you add an Amazon scanner or for an existing one. For the permissions and steps, see xref:agent-lineage.adoc#turn-on-trace-scanning[Turn On Trace Scanning for Runtime Lineage].
 
 [[kong-gateway-scanner]]
 == Kong Gateway Scanner
@@ -220,10 +243,10 @@ For ongoing operations (pause, edit, or delete), see xref:scanners-manage.adoc[]
 
 == See Also
 
+* xref:agent-lineage.adoc[]
 * xref:scanners-prerequisites-reference.adoc[]
 * xref:akamai-risk-correlation.adoc[]
 * xref:services-connect-providers-to-add.adoc[]
-* xref:scanners-prerequisites-reference.adoc[]
 * xref:scanners-manage.adoc[]
 * xref:services-add-to-portfolio.adoc[]
 * xref:services-view-details.adoc[]

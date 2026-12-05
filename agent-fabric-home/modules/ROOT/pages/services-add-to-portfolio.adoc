@@ -10,6 +10,8 @@ Watch this video to see how to register services in your portfolio:
 include::_partials/exp-services-add-to-portfolio-video.html[]
 ++++
 
+When your administrator enables Agent Lineage, a *Data* catalog also appears. Unlike the other catalogs, you don't register data services manually. To populate the catalog, create an Informatica CDGC scanner. See xref:scanners-add-from-providers.adoc[] and xref:agent-lineage.adoc[].
+
 [cols="1,2",options="header"]
 |===
 |Approach |What Happens
