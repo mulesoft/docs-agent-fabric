@@ -248,8 +248,7 @@ For ongoing operations (pause, edit, or delete), see xref:scanners-manage.adoc[]
 
 == See Also
 
-// TODO: After docs-exchange PR 406 merges, uncomment the Exchange Informatica scanner link.
-// * xref:exchange::adding-informatica-scanner.adoc[]
+* xref:exchange::adding-informatica-scanner.adoc[]
 * xref:scanners-prerequisites-reference.adoc[]
 * xref:akamai-risk-correlation.adoc[]
 * xref:services-connect-providers-to-add.adoc[]
