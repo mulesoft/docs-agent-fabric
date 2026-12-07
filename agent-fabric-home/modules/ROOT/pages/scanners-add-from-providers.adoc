@@ -101,6 +101,19 @@ To browse imported data assets and review their hierarchy, see xref:data-assets-
 
 For the required Informatica credentials, account, permissions, and setup, see xref:scanners-prerequisites-reference.adoc[].
 
+=== Add an Informatica CDGC Scanner
+
+. From *Platform* > *Providers*, select *Informatica*.
+. In *Connect to Provider*, under *Platform*, select *Informatica CDGC*.
++
+*Data* is selected as the service type, and *Username and Password* is selected as the authentication method.
+. Enter connection values:
+* *Region*: Select the region where your IICS organization is hosted, such as *North America (NA pod)*.
+* *Username*: Enter the IICS username.
+* *Password*: Enter the IICS password.
+. Click *Test Connection* and confirm the connection succeeds.
+. Click *Continue*, then name, schedule, and save the scanner to complete setup.
+
 [[scanner-oauth-authorization]]
 == Scanner OAuth Authorization
 
@@ -235,6 +248,8 @@ For ongoing operations (pause, edit, or delete), see xref:scanners-manage.adoc[]
 
 == See Also
 
+// TODO: After docs-exchange PR 406 merges, uncomment the Exchange Informatica scanner link.
+// * xref:exchange::adding-informatica-scanner.adoc[]
 * xref:scanners-prerequisites-reference.adoc[]
 * xref:akamai-risk-correlation.adoc[]
 * xref:services-connect-providers-to-add.adoc[]

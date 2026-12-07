@@ -207,6 +207,16 @@ Services might be registered in a different business group than you're currently
 
 If an Informatica CDGC scanner ran but data assets don't appear in the *Data* catalog, or a data asset has no hierarchy, see xref:data-assets-view.adoc#troubleshoot[Troubleshoot Data Assets].
 
+=== Can't Create the Informatica User or Group for the Scanner
+
+If the Informatica admin can't create the IICS user or group that the Informatica CDGC scanner uses, check these items in order:
+
+. The admin's role grants Read on the Role asset. This is the most common cause.
+. The role grants Read on the User and Group assets.
+. The role is assigned to the admin user or group. A role has no effect until it's assigned.
+
+For the required privileges, see xref:scanners-prerequisites-reference.adoc[].
+
 === Metrics Not Displaying
 
 If you expect to see metrics but they're not appearing:
