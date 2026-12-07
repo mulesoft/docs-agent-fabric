@@ -32,12 +32,13 @@ Start with how the registry, agent actions, governance, and cost control fit tog
 | image::reuse::lm_explore_1.png[""]
 [.lm-bold]##Register Agentic Services##
 
-Catalog agents, MCP servers, and APIs from any provider or registry, add model proxies and gateways, and create MCP servers. Discover services with scanners.
+Catalog agents, MCP servers, and APIs from any provider or registry, add model proxies and gateways, and create MCP servers. Discover services and import data assets with scanners.
 
 - xref:registry-overview.adoc[]
 - xref:services-add-to-portfolio.adoc[Add Services to Your Portfolio]
 ** xref:services-connect-providers-to-add.adoc[Connect to Service Providers]
 ** xref:scanners-add-from-providers.adoc[Enable Automated Service Discovery]
+** xref:data-assets-view.adoc[View Data Assets in the Data Catalog]
 ** xref:services-register-manually.adoc[Register Services Manually]
 ** https://salesforce.vidyard.com/watch/SUqMBGoqtj3yrXE68cET34[Video: Register Services in Your Portfolio]
 ** xref:instances-add.adoc[Create & Manage Instances of Services]
