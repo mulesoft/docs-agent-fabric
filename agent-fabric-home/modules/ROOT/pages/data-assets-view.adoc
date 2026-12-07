@@ -1,7 +1,7 @@
 = View Data Assets in the Data Catalog
 :keywords: data catalog, data assets, data, informatica, cdgc, hierarchy, schema, table, sensitivity, glossary terms, agent fabric
 
-The *Data* catalog in *Portfolio* lists the data assets in your organization alongside your agents, MCP servers, and APIs. A data asset is a catalog source, such as a database, and its metadata, imported from Informatica Cloud Data Governance and Catalog (CDGC). The metadata includes the source's databases, schemas, and tables, and the descriptions, sensitivity levels, and business glossary terms that CDGC applies to them.
+The *Data* catalog in *Portfolio* lists the data assets in your organization alongside your agents, MCP servers, and APIs. A data asset is a catalog source, such as a database, and its metadata, imported from Informatica Cloud Data Governance and Catalog (CDGC). The metadata includes the source's databases, schemas, and tables, along with the descriptions, sensitivity levels, and business glossary terms that CDGC applies to them.
 
 Use the *Data* catalog to see what data exists, where it lives, and how sensitive it is, without leaving Agent Fabric.
 
