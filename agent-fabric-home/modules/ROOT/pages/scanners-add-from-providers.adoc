@@ -89,7 +89,7 @@ If some environments show no policy binding, select *Check again* to retry the p
 [[informatica-cdgc-scanner]]
 == Informatica Cloud Data Governance and Catalog (CDGC) Scanner
 
-The Informatica Cloud Data Governance and Catalog (CDGC) scanner behaves differently from service-import scanners. Instead of discovering agents, APIs, or MCP servers, it brings data assets into the *Data* catalog. Data assets can't be registered manually, so create an Informatica CDGC scanner to populate the *Data* catalog.
+The Informatica Cloud Data Governance and Catalog (CDGC) scanner behaves differently from service-import scanners. Instead of discovering agents, APIs, or MCP servers, it brings data assets into the *Data* catalog. Data assets can't be registered manually, so you must create an Informatica CDGC scanner to populate the *Data* catalog.
 
 When the scanner runs, it imports each CDGC catalog source as a data asset, including:
 
