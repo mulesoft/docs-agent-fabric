@@ -309,7 +309,7 @@ a|
 | Informatica Cloud Data Governance and Catalog (CDGC)
 | Data
 a|
-*Credentials:* Region; Informatica username and password. The scanner uses your Informatica Intelligent Cloud Services (IICS) username and password to authenticate against the selected region's pod and exchanges them for a session token.
+*Credentials:* Region; Informatica username and password. The scanner uses your Informatica Intelligent Cloud Services (IICS) username and password to authenticate against the selected region's pod and exchanges these credentials for a session token.
 
 *Region options:*
 
