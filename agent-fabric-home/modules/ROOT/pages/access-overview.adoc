@@ -1,0 +1,109 @@
+= Access Management in the Enhanced Experience
+:keywords: access management, principals, users, connected apps, teams, business groups, capabilities
+// DRAFT. Based on the feature/access-management prototype (Demo view). See 00-writer-notes.md.
+// Target: docs-agent-fabric, component agent-fabric (agent-fabric-home/modules/ROOT/pages).
+//
+// DUPLICATED CONTENT CONVENTION (all pages in this set):
+// Enhanced-experience docs avoid partials, so concept text that already exists in the
+// Anypoint Platform Access Management docs (docs-access-management, component
+// access-management) is copied inline. Each copied block is wrapped in:
+//   // BEGIN DUPLICATED: <source page>, "<section>" ...
+//   // END DUPLICATED
+// The BEGIN comment names the source and lists any edits. When either copy changes,
+// check the other one. The source text is from docs-access-management `latest`, 2026-12-07.
+
+Manage who can do what in your organization directly from the enhanced experience. Access management in the enhanced experience brings users, connected apps, teams, and business groups together on one page, and describes access in business terms such as *Services: View* or *Policies: Manage* instead of product-specific permissions.
+
+The access you configure in the enhanced experience maps to the Anypoint Platform permissions that already enforce access across the platform. Existing users keep their current access. You don't have to set up permissions again.
+
+== Key Concepts
+
+Identities::
+Any identity that can hold access. An identity is either a *User* (a person) or a *Connected app* (an OAuth client, such as a CI/CD pipeline, an MCP client, or an agent).
+
+Teams::
+Groups of identities. Teams are the recommended way to grant permissions. Teams are nested under your organization's root team, *Everyone at <organization>*. A child team inherits all the permissions of its parent teams.
+// TODO(UX): The Anypoint Platform docs call the root team *Everyone at <Root Organization>*. Pick one label for both doc sets.
+
+Business groups::
+The parts of your organization that own resources, such as environments, runtimes, and APIs. Each business group has its own environments. When you grant a capability, you choose the business groups, and for some capabilities the environments, that the capability applies to.
++
+// BEGIN DUPLICATED: access-management::business-groups.adoc, intro (NOTE at line 10 and paragraph at line 12).
+// Changes: Combined the hierarchy paragraph with the 100-group limit from the NOTE. Shortened "each created business group" to "each business group."
+Within the root organization, business groups are arranged hierarchically. The root organization functions as the top-level business group, and each business group has a single parent and can have multiple child business groups. Organizations can have a maximum of 100 business groups.
+// END DUPLICATED
+
+Permissions::
+Business-level actions that a principal can perform, such as viewing services, applying policies, or using Cost Management. Permissions are grouped by product area, and each one has an access level: *View*, *Create*, or *Manage*. See xref:access-capabilities-grant.adoc#capability-reference[Capability Reference].
+
+Maintainers::
+Team members who can also manage the team's members and child teams. Making someone a maintainer doesn't give them any additional permissions.
+
+// NOTE FOR WRITERS: Don't copy role content from the Anypoint Platform docs. The enhanced experience has no roles.
+
+== How Principals Get Permissions
+
+A principal's effective permissions combine:
+
+* Permissions granted to each team the identity belongs to
+* Permissions that those teams inherit from their parent teams
+* Permissions granted directly to the identity
+
+On a user's or team's *Permissions* tab, an *Inherited from <team>* badge marks each inherited permission, so you can see which team the access comes from.
+
+// TODO(PM): Confirm whether direct grants to individual users stay in Phase 1. See writer notes, conflict 4.
+Grant permissions to teams whenever possible. Team-based access is easier to review and maintain than individual user access.
+
+== Lifecycle States
+
+Each identity has one of these states:
+
+Invited:: The user received an invitation and hasn't accepted it yet.
+Active:: The identity can sign in or request tokens.
+Suspended:: The identity is disabled and can't sign in. Their permissions stay assigned.
+Deprovisioned:: The identity no longer has access. The record stays for auditing.
+
+== Before You Begin
+
+// TODO(PM/eng): Confirm the required permissions, including the Business Group Administrator rules in PRD §1.4. The prototype doesn't gate any actions.
+Before getting started, make sure you have:
+
+* An Anypoint Platform account.
+* The Organization Administrator permission. Team maintainers can manage the members of the teams they maintain.
+
+For more information, see xref:get-started.adoc#permissions[Agent Fabric Permissions].
+
+== Open Access Management
+
+// NAV STEPS: Inline by design, and identical on every page in this set. Update all pages together.
+// TODO(UX): Confirm the gear icon label and placement.
+. Sign in to the enhanced experience through your organization's entry point.
+. At the bottom of the navigation, click the gear icon (*Access Management*).
++
+The *Access Management* page opens with the *Principals*, *Teams*, and *Business groups* tabs.
+
+Navigation labels can vary by catalog, enabled features, and release.
+// Inline copy of the agent-fabric partial exp-navigation-labels.adoc (tag ExpNavigationLabels).
+
+== Tasks Done in Anypoint Platform Access Management
+
+Do these tasks in Anypoint Platform Access Management:
+
+* Create, rename, or move business groups, and create or archive environments.
+* Allocate vCores, static IPs, and network resources to business groups.
+* Configure identity providers.
+* Exempt service accounts from multi-factor authentication.
+* Set the connected app authorization policy and manage the application allowlist.
+* View audit logs.
+// TODO(PM): Confirm this list. MFA exemptions and connected app authorization policies or allowlists aren't in the prototype. Inline links are left out to keep the list light. The matching pages are in See Also.
+
+== See Also
+
+* xref:access-management::business-groups.adoc[]
+* xref:access-management::managing-business-groups.adoc[]
+* xref:access-management::environments.adoc[]
+* xref:access-management::external-identity.adoc[]
+* xref:access-management::multi-factor-authentication.adoc#exempt-mfa-users[Exclude Exempt Accounts from Multi-Factor Authentication]
+* xref:access-management::connected-apps-org-admin.adoc[]
+* xref:access-management::audit-logging.adoc[]
+* xref:access-management::teams.adoc[]
