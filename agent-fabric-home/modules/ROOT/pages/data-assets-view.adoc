@@ -41,7 +41,7 @@ Check that an Informatica CDGC scanner has run successfully. See xref:scanners-a
 
 . From *Portfolio*, select *Data*.
 . Browse the list of data assets. Each card shows the asset's name, description, provider, and when it was last synced.
-. To narrow the list, do any of the following:
+. To narrow the list, do any of these:
 * Search for an asset by name.
 * Click *Filters*, and then filter by *Provider* or *Organizations*.
 * Sort the list, for example by name.
