@@ -95,7 +95,7 @@ You can ask about data assets in natural language from the MuleSoft Agent, Slack
 * _Show the tables in the orders database._
 * _What glossary terms are applied to the customer schema?_
 
-The assistant answers about one data asset at a time and can't change any metadata. It returns the asset's hierarchy, classifications, glossary terms, and PII status: *PII found*, *No PII*, *Unclassified* (CDGC hasn't classified the asset), or *Unknown*. See xref:ai-assistant-use.adoc[], xref:slack-integrate.adoc[], and xref:claude-desktop-connect.adoc[].
+The assistant focuses on one data asset at a time and can't change any metadata. It returns the asset's hierarchy, classifications, glossary terms, and PII status: *PII found*, *No PII*, *Unclassified* (CDGC hasn't classified the asset), or *Unknown*. See xref:ai-assistant-use.adoc[], xref:slack-integrate.adoc[], and xref:claude-desktop-connect.adoc[].
 
 [[troubleshoot]]
 == Troubleshoot Data Assets
