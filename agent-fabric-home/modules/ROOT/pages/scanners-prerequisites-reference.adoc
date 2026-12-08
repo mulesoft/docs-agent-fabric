@@ -148,7 +148,7 @@ a|
 
 *Setup:* Project endpoint URLs (discovery is project-specific)
 
-*Azure AI Search index name*: Optional. To publish the Azure AI Search index name for agents that use a Foundry IQ knowledge base, grant the app registration read-only access to the Azure AI Search service. For steps, see xref:scanners-add-from-providers.adoc#foundry-scanner[Microsoft Foundry Scanner].
+*Azure AI Search index name*: Optional. To publish the Azure AI Search index name for agents that use a Foundry IQ knowledge base, grant the app registration read-only access to the Azure AI Search service. For steps, see xref:scanners-add-from-providers.adoc#foundry-scanner[].
 
 | Salesforce Agentforce
 | Agent
