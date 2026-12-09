@@ -62,6 +62,7 @@ Make your existing APIs, applications, and agents available as tools. Start by e
 - xref:agent-network-home::index.adoc[Coordinate Services with Agent Networks]
 ** xref:2.0@agent-network::agent-network-overview.adoc[Build Agent Networks]
 ** xref:2.0@agent-network::agent-network-publish.adoc[Publish Agent Network Projects to Exchange]
+** xref:2.0@agent-network::agent-network-deploy-runtime-fabric-openshift.adoc[Deploy an Agent Network on Runtime Fabric on Red Hat OpenShift]
 - https://videos.mulesoft.com/watch/Dn9QXJKDzTxSJPNgra9LoM[Video: Expose APIs and MCPs Using MCP Bridge]
 
 |===
