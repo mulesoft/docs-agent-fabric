@@ -2,34 +2,34 @@
 :page-aliases: general::exp-glossary.adoc
 :keywords: agent fabric, enhanced experience, glossary, terminology, definitions, governance, cost control, registry, portfolio, enhanced experience, mulesoft platform, key terms
 
-Agent Fabric and the enhanced experience use a consistent set of terms across the registry, governance, security, cost control, instance management, and agentic experiences. Clear definitions help you apply the right concepts when registering assets, configuring strategies, setting budgets, and managing instances.
+Agent Fabric uses a consistent set of terms across the registry, governance, security, cost control, instance management, and agentic experiences. Clear definitions help you apply the right concepts when registering assets, configuring strategies, setting budgets, and managing instances.
 
 A2A bridge::
 An A2A-compliant server that fronts a non-A2A <<source-agent,source agent>>, translating between the A2A protocol and the agent's native protocol. It runs as a chain of policies on an Omni Gateway instance, so agents on platforms such as Salesforce Agentforce become discoverable and governable. See xref:services-create-a2a-bridge.adoc[].
 
 A2A bridge card::
-The A2A agent card that a bridge publishes. It's derived from the source agent's card plus any capabilities added by the bridge and any customizations you make. Bridge capabilities are set and locked by the platform so the card can't advertise a capability the bridge can't honor. See xref:services-create-a2a-bridge.adoc[].
+The A2A agent card that a bridge publishes. It's derived from the source agent's card plus any capabilities added by the bridge and any customizations you make. Bridge capabilities are set and locked by the platform, so the card can't advertise a capability the bridge can't honor. See xref:services-create-a2a-bridge.adoc[].
 
 A2A endpoint::
 An endpoint that exposes an agent's capabilities using the Agent-to-Agent (A2A) protocol. Point to an A2A endpoint during agent registration to fetch the agent card automatically. See xref:services-register-manually.adoc[].
 
 Activity log (policy operations)::
-The *Activity log* tab on an API instance, which lists recent policy operations and their status (running, completed, or failed). Use it to confirm what happened on the gateway, because policy changes on an external gateway run asynchronously. See xref:policies-activity-log.adoc[].
+The *Activity log* tab on an API instance, which lists recent policy operations and their status (running, completed, or failed). Use the activity log to confirm what happened on the gateway, because policy changes on an external gateway run asynchronously. See xref:policies-activity-log.adoc[].
 
 Agent::
 An autonomous software component that uses goals, context, and tools, often through an LLM, to act on behalf of a user or system. Register an agent in the Agents catalog through an A2A endpoint or agent card to govern it and manage its instances. See xref:services-register-manually.adoc[].
 
 Agent broker::
-The name most people use for a broker. The terms "agent broker" and "agent network" are often used interchangeably. See <<broker,broker>> and <<agent-network,agent network>>.
+The terms "agent broker", "broker", and "agent network" are often used interchangeably. See <<broker,broker>> and <<agent-network,agent network>>.
 
 Agent card::
-A metadata file that describes an agent's capabilities, endpoint, and connection details. Upload one during manual registration, or point to an A2A endpoint to fetch it automatically. See xref:services-register-manually.adoc[].
+A metadata file that describes an agent's capabilities, endpoint, and connection details. Upload an agent card during manual registration, or point to an A2A endpoint to fetch it automatically. See xref:services-register-manually.adoc[].
 
 [[agent-kill-switch]]Agent Kill Switch::
-A model proxy policy that blocks a quarantined agent's access to the model proxy. It uses the same *Agent Identity Selector* as Rogue Agent Detection, so the identity that detection flags is the one the kill switch blocks. Blocking is reversible. See xref:rogue-agents-detect-and-contain.adoc[].
+A model proxy policy that blocks a quarantined agent's access to the model proxy. It uses the same *Agent Identity Selector* as Rogue Agent Detection, so the identity that detection flags is the one the kill switch blocks until you review and unblock it. See xref:rogue-agents-detect-and-contain.adoc[].
 
 [[agent-network]]Agent network::
-A coordinated group of agents, brokers, LLMs, and MCP servers that defines, validates, and executes agentic processes across your enterprise. The terms "agent network" and "agent broker" are often used interchangeably. See xref:agent-network-home::index.adoc[].
+A coordinated group of agents, brokers, LLMs, and MCP servers that defines, validates, and executes agentic processes across your enterprise. The terms "agent network", "broker", and "agent broker" are often used interchangeably. See xref:agent-network-home::index.adoc[].
 
 Agent Script::
 The language you use to define a broker and its nodes. Each broker is stored in an `.agent` file that the `brokers` section of `agent-network.yaml` points to. See xref:2.0@agent-network::agent-network-script-reference.adoc[].
@@ -38,7 +38,7 @@ Akamai security findings::
 Security issues detected by Akamai API Security through live traffic inspection and shown in the *Conformance* tab of a governance strategy alongside governance rule results. Critical and High findings map to violations, Medium to warnings, and Low and Info to informational findings. See <<risk-correlation,risk correlation>>, xref:akamai-risk-correlation.adoc[], and xref:governance-work-with-strategies.adoc[].
 
 API::
-A service defined by a formal specification and managed in the APIs catalog. Register APIs manually with a spec file or import them through provider scanners. See xref:services-register-manually.adoc[].
+A service defined by a formal specification and managed in the *APIs* catalog. Register APIs manually with a spec file or import them through provider scanners. See xref:services-register-manually.adoc[].
 
 [[automated-policy]]Automated Policy::
 A governance strategy type that enforces requirements at the gateway or runtime layer by auto-attaching its policies to every API in the strategy's scope. Contrast with <<control,control>>, which validates and reports. See xref:governance-create-strategy.adoc[].
@@ -47,31 +47,31 @@ A governance strategy type that enforces requirements at the gateway or runtime 
 Also called an agent broker. An agent that orchestrates other agents, MCP servers, and LLMs to complete a task. In agent network 2.0, you define a broker as a graph of nodes in Agent Script, combining deterministic steps with LLM reasoning (<<guided-determinism,guided determinism>>). Each broker exposes an A2A interface. See xref:2.0@agent-network::agent-network-overview.adoc[].
 
 [[budget]]Budget::
-A recurring limit on a model wallet's usage of one LLM provider and model, measured in spend (US dollars) or tokens per day, week, or month. At the limit, the model proxy blocks further requests. Enforcement is approximate, so usage can briefly exceed a limit. See xref:costs-manage.adoc[] and xref:model-wallets-manage.adoc[].
+A recurring limit on a model wallet's usage of one LLM provider and model, measured in spend (US dollars) or tokens per day, week, or month. When the limit is reached, the model proxy blocks further requests. Enforcement is approximate, so usage can briefly exceed a limit. See xref:costs-manage.adoc[] and xref:model-wallets-manage.adoc[].
 
 [[catalog]]Catalog::
-A typed list in the registry that holds the services of one kind: *Agents*, *MCP Servers*, *Model Proxies*, *APIs*, *Data*, and *Gateways*. Services enter a catalog through discovery or manual registration. See xref:services-add-to-portfolio.adoc[].
+A typed list in the registry (*Portfolio*) that holds the services of one kind: *Agents*, *MCP Servers*, *Model Proxies*, *APIs*, *Data*, and *Gateways*. Services are added to a catalog through discovery or manual registration. See xref:services-add-to-portfolio.adoc[].
 
 Conformance report::
-A view that shows how a service measures against the governance strategies that apply to it, in the *Conformance* tab of an agent, API, or MCP server. Results are grouped as violations, warnings, and informational findings, and each service is conformant, nonconformant, or pending. See xref:governance-work-with-strategies.adoc[].
+A view that shows how a service measures against the governance strategies that apply to it. The conformance report is in the *Conformance* tab of an agent, API, or MCP server. Results are grouped as violations, warnings, and informational findings, and each service is conformant, nonconformant, or pending. See xref:governance-work-with-strategies.adoc[].
 
 [[connection-agent-network]]Connection (agent network)::
-A definition in the `context` section that tells a broker how to reach an agent, MCP server, or LLM that it calls. Its kind is `a2a`, `mcp`, or `llm`. See <<context-section-agent-network,context section>> and xref:2.0@agent-network::agent-network-yaml-reference.adoc[].
+A definition for a connection in the `context` section of the `agent-network.yaml` file that tells a broker how to reach an agent, MCP server, or LLM that it calls. Its kind is `a2a`, `mcp`, or `llm`. See <<context-section-agent-network,context section>> and xref:2.0@agent-network::agent-network-yaml-reference.adoc[].
 
 [[context-section-agent-network]]Context section (agent network)::
 The `context` section of the `agent-network.yaml` file. It holds reusable definitions that the file uses but doesn't publish to the registry, mainly <<connection-agent-network,connections>> and policies. See xref:2.0@agent-network::agent-network-yaml-reference.adoc[].
 
 [[control]]Control::
-A governance strategy type that validates services against rulesets and reports the results in conformance reports. In the enhanced experience, existing Anypoint governance profiles appear as controls. The interface and MCP tools also call this type a guardrail. Contrast with <<automated-policy,automated policy>>. See xref:governance-create-strategy.adoc[].
+A governance strategy type that validates services against rulesets and reports the results in conformance reports. In the enhanced experience, existing Anypoint Platform governance profiles appear as controls. The interface and MCP tools also call this type a guardrail. Contrast with <<automated-policy,automated policy>>. See xref:governance-create-strategy.adoc[].
 
 [[cost-control]]Cost control::
-The Agent Fabric capabilities for managing what AI traffic costs: seeing spend (<<model-costs,model costs>>, *Cost Management*, <<token-usage-report,token usage reports>>), reducing it (<<optimization-policy,optimization policies>>, <<semantic-caching,semantic caching>>, <<semantic-routing-service,semantic routing>>), capping it (<<model-wallet,model wallets>> and <<budget,budgets>>), and containing anomalies (<<rogue-agent-detection,Rogue Agent Detection>> and the <<agent-kill-switch,Agent Kill Switch>>). The model proxy is the enforcement point, so traffic that bypasses one isn't covered. Cost control is related to, but separate from, <<governance,governance>>. See xref:costs-manage.adoc[] and xref:use-case-cost-management.adoc[].
+The Agent Fabric capabilities for managing what AI traffic costs, including seeing spend (model costs and token usage reports), reducing spend with optimization policies (<<semantic-caching,semantic caching>> and <<semantic-routing-service,semantic routing>>), capping spend with  <<model-wallet,model wallets>>, and adding <<budget,budgets>>. The model proxy is the enforcement point, so traffic that bypasses the model proxy isn't covered. Cost control is related to, but separate from, <<governance,governance>>. See xref:costs-manage.adoc[].
 
 Cost Management::
-The part of <<cost-control,cost control>> where you see what AI traffic costs and act on it: you set <<budget,budgets>> to cap spend and apply <<optimization-policy,optimization policies>> to reduce token use. In the UI, go to *Governance* > *Cost Management*, which has a *Budgets* tab for managed spend and an *Optimizations* tab for estimated savings. Dollar views require <<model-costs,model costs>>, and savings figures are directional. See xref:costs-manage.adoc[].
+Use *Governance > Cost Management* to see what AI traffic costs and act on it. Set budgets to cap spend and apply optimization policies to reduce token use. See xref:costs-manage.adoc[].
 
 Cross-gateway conformance::
-A unified view of compliance status across APIs hosted on Anypoint Platform gateways and connected third-party provider gateways. Access cross-gateway conformance from the *Governed Services* tab of an active governance strategy. Use the *Any provider* filter to compare conformance by platform or focus on a specific provider. See xref:governance-monitor-cross-gateway-conformance.adoc[].
+A unified view of compliance status across APIs hosted on Anypoint Platform gateways and connected third-party provider gateways. Access cross-gateway conformance from the *Governed Services* tab of an active governance strategy. See xref:governance-monitor-cross-gateway-conformance.adoc[].
 
 Custom LLM provider::
 An LLM provider that isn't built in, which you add by publishing an `llm-metadata.json` asset to Anypoint Exchange so model proxies can route to it. See xref:model-proxy-publish-custom-llm-metadata.adoc[].
@@ -92,7 +92,7 @@ Enhanced experience::
 The MuleSoft UI for managing your AI registry, including governance, instance management, observability, and agentic experiences. See xref:get-started.adoc[].
 
 External gateway provider::
-A third-party API gateway connected through a provider scanner whose policies you can manage from Anypoint. Supported providers include Google Apigee, Azure API Management, and Kong Gateway, with partial support for Amazon API Gateway. Policy management reuses the scanner connection's credentials. See xref:policies-apply-manage.adoc[].
+A third-party API gateway connected through a provider scanner whose policies you can manage from Anypoint Platform. Supported providers include Google Apigee, Azure API Management, and Kong Gateway, with partial support for Amazon API Gateway. Policy management reuses the scanner connection's credentials. See xref:policies-apply-manage.adoc[].
 
 External vault::
 A connection to your cloud secrets manager (AWS Secrets Manager, Microsoft Azure Key Vault, or HashiCorp Vault) configured under *Platform* > *Providers*. MuleSoft stores only secret metadata, such as names and paths, and resolves values from the vault when needed. Secret values are never stored, displayed, or logged. See xref:vaults-manage.adoc[].
@@ -101,10 +101,10 @@ Gateway::
 A runtime component that proxies traffic to backend services while enforcing policies. In the registry, the *Gateways* catalog lists the gateways you can use. Supported types include Anypoint Omni Gateway (managed or self-managed), external gateways, and unmanaged gateways. Gateways have no *Instances* tab. See xref:services-add-to-portfolio.adoc[].
 
 [[governance]]Governance::
-In Agent Fabric, define standards for your services once and apply them across the registry through governance strategies. Design-time governance validates services against your rules and reports conformance. Runtime governance enforces policies on live traffic at the gateway. It applies to agents, APIs, and MCP servers. <<security,Security>> and <<cost-control,cost control>> are related but separate capabilities. See xref:services-govern.adoc[] and xref:governance-work-with-strategies.adoc[].
+In Agent Fabric, define standards for your services once and apply them across the registry through governance strategies. Design-time governance validates services against your rules and reports conformance. Runtime governance enforces policies on live traffic at the gateway. It applies to agents, APIs, and MCP servers. <<security,Security>> and <<cost-control,cost control>> are related to governance, but they are separate capabilities. See xref:services-govern.adoc[] and xref:governance-work-with-strategies.adoc[].
 
 Governance coverage::
-The portion of the registry that at least one governance strategy governs. It appears as a summary card on the *Governance Strategies* page when available. Low coverage shows where services operate without conformance checks or policy enforcement. See xref:governance-manage-strategies.adoc[].
+The portion of the registry that at least one governance strategy governs. If a service has low governance coverage, it's operating without conformance checks or policy enforcement. See xref:governance-manage-strategies.adoc[].
 
 Governance strategy::
 A named, typed set of requirements that you apply to a defined group of services. A strategy has a type (<<control,control>> or <<automated-policy,automated policy>>), a scope, the rules or policies to apply, and a status of active, disabled, or draft. See xref:governance-work-with-strategies.adoc[], xref:governance-create-strategy.adoc[], and xref:governance-manage-strategies.adoc[].
@@ -122,10 +122,10 @@ Injection point::
 Where a policy runs relative to the request and response (for example, request or response on Apigee, or inbound, outbound, and backend on Azure API Management). Each policy template declares which injection points it allows. See xref:policies-provider-reference.adoc[].
 
 Instance::
-A deployed version of a service on a specific gateway or runtime. Instances receive traffic on the Instance URL and proxy requests to the Target URL. APIs, agents, and MCP servers can have instances, which you add from the service's *Instances* tab. A model proxy is a single deployed instance and has no *Instances* tab. See xref:instances-add.adoc[].
+A deployed version of a service on a specific gateway or runtime. Instances receive traffic on the Instance URL and proxy requests to the Target URL. APIs, agents, and MCP servers can have instances, which you add from the service's *Instances* tab. A <<model-proxy,model proxy>> is a single deployed instance and has no *Instances* tab. See xref:instances-add.adoc[].
 
 LLM::
-A large language model that an agent network broker uses for reasoning and planning. You declare it in the `registry.llms` section and set its URL and credentials in an `llm` <<connection-agent-network,connection>>. Brokers reach a model proxy only through a <<model-router,Model Router>>. See xref:2.0@agent-network::agent-network-overview.adoc[].
+A large language model that an agent network broker uses for reasoning and planning. You declare it in the `registry.llms` section of the `agent-network.yaml` file and set its URL and credentials in an `llm` connection. Brokers reach a model proxy only through a <<model-router,Model Router>>. See xref:2.0@agent-network::agent-network-overview.adoc[].
 
 [[llm-provider]]LLM provider::
 The vendor that hosts a large language model, such as OpenAI, Azure OpenAI, Google Gemini, Anthropic, or Amazon Bedrock. A model proxy route targets a provider and a model, and <<model-costs,model costs>>, <<budget,budgets>>, and spend breakdowns are tracked per provider and model. Don't confuse an LLM provider with a <<provider,provider>> connection, which links the enhanced experience to a platform for discovery or secrets. See xref:model-proxy-create-model-proxy.adoc[].
