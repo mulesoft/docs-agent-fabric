@@ -163,6 +163,61 @@ To authorize the connection:
 The OAuth (Authorization Code) flow opens a provider sign-in popup. If your browser blocks popups, authorization can't complete and scanner setup stays in the authorizing state.
 ====
 
+[[amazon-api-gateway-scanner]]
+== Amazon API Gateway Scanner
+
+The Amazon API Gateway scanner discovers, imports, and syncs REST and HTTP APIs from Amazon API Gateway into the *APIs* catalog. Choose which types to scan in *API Types*:
+
+* *REST APIs*: API Gateway REST APIs.
+* *HTTP APIs*: API Gateway HTTP APIs (API Gateway v2). Each HTTP API publishes to Exchange as a REST API asset, one asset for each API and stage.
+
+The scanner skips WebSocket APIs.
+
+New connections scan both types by default. Connections created before *API Types* was available scan REST APIs only until you select *HTTP APIs*. REST APIs that those connections already discovered keep their asset IDs and behavior.
+
+// TODO(W-24282719): Confirm where to select HTTP APIs on an existing connection (for example,
+// the scanner's Settings tab or the provider connection) and document the steps there.
+
+=== Add an Amazon API Gateway Scanner
+
+. From *Platform* > *Providers*, select *Amazon*.
+. In *Connect to Provider*, under *Platform*, select *Amazon API Gateway*.
+. Enter connection values:
+* *AWS Access Key ID*: Enter the access key ID.
+* *AWS Secret Access Key*: Enter the secret access key.
+. Under *Scan Type*, select *Single account scan* or *Multi account scan*.
++
+For a single account scan, the access key's user or role must be in the AWS account that owns the APIs. For a multi account scan, you also enter the hub role, spoke role, external ID, accounts, and regions. See xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[Scan Multiple AWS Accounts].
+. In *AWS Region*, select the region of the APIs.
+. In *API Types*, select the API types to scan: *REST APIs*, *HTTP APIs*, or both. Both are selected by default.
++
+The access key needs read permissions only for the API types you select. If a permission is missing for a selected type, *Test Connection* fails. For the permissions, see the *Setup Instructions* panel on the page or xref:scanners-prerequisites-reference.adoc[].
++
+If you later clear a type on a connection that scanned it, the next complete scan removes that type's published APIs from Exchange.
+. Click *Test Connection* and confirm the connection succeeds.
++
+*Test Connection* checks `apigateway:GET` only. A successful test doesn't confirm the other permissions.
+. Click *Continue*, then name, schedule, and save the scanner to complete setup.
+
+=== What the Scanner Imports
+
+For each API and stage, the scanner publishes:
+
+* The API's OpenAPI contract
+* Custom domain URLs
+* API Gateway tags
+* Throttling, logging, metrics, CORS, authorization, and integration timeout policies
+
+Policies on HTTP APIs are read-only. Policy write supports REST APIs only. See xref:policies-provider-reference.adoc#aws-specific-behavior[Amazon API Gateway Specific Behavior].
+
+=== Partial Scans
+
+If the scanner can't read an HTTP API, for example because its contract export fails or the `/apis*` permission is missing, the scan records a warning and completes as partial. A partial scan never removes assets, so APIs already published to Exchange stay there. Check the scan's *Activity Log* for the warning. See xref:scanners-view-details.adoc[].
+
+// TODO(W-24282719): Partial-scan behavior for HTTP APIs is covered by unit tests but hasn't been
+// observed against a real AWS account. Confirm the user-facing status label and where the
+// warning appears.
+
 [[kong-gateway-scanner]]
 == Kong Gateway Scanner
 
@@ -237,10 +292,13 @@ On the *Kong Gateway (APIs)* platform, the scanner assigns a service type to a s
 
 Regardless of entry point, adding a scanner establishes trust and scope. You specify which provider platform to reach, how the system authenticates, and how you validate connectivity. You also name and schedule the scanner—or configure another trigger—so discovery runs on the cadence your team expects. Saving the configuration activates the scanner for the catalogs and features your administrator enabled.
 
-For Amazon Bedrock, Microsoft Copilot Studio, and Microsoft Foundry, a scanner can also cover more than one account, environment, or subscription. For Amazon providers, choose *Single account scan* or *Multi-account scan* under *Scan type*. For setup steps, see xref:scanners-scan-multiple-accounts.adoc[].
+Amazon (AWS) and Microsoft scanners can also cover more than one account, tenant, environment, or subscription:
 
-// TODO(W-24282719): Confirm which AWS platforms show Scan type, and whether Microsoft providers
-// get a Scan type choice too. Update the sentence above to match.
+* *Amazon Bedrock*, *Amazon Bedrock AgentCore Runtime (Agents)*, *Amazon Bedrock AgentCore Runtime (MCP)*, and *Amazon API Gateway*: Under *Scan Type*, select *Multi account scan*.
+* *Microsoft Copilot Studio*: Leave *Scope* empty, or enter more than one tenant ID.
+* *Microsoft Foundry*: Leave *Project Endpoint* empty.
+
+For setup steps, see xref:scanners-scan-multiple-accounts.adoc[].
 
 For API gateway providers that support policy write, supply connection credentials that include the provider's write scope during setup. If the connection has only read access, the scanner discovers and reads policies, but the affected APIs appear as *Read-Only* and policy actions are unavailable until the connection's identity is granted the provider's write scope. For provider-specific read and write scopes, see xref:scanners-prerequisites-reference.adoc[].
 

@@ -44,11 +44,13 @@ a|
 
 *Setup:* Agents must have an alias linked to a version and an invocable URL
 
-*Multi-account scan (optional):* A hub IAM role that the scanner's credentials can assume; a spoke IAM role with the same name and the permissions listed here in each account to scan; an external ID on each spoke role's trust policy. For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
+*Multi-account scan (optional):*
 
-// TODO(W-24282719): Add the hub role permissions (sts:AssumeRole on the spoke roles, plus any
-// AWS Organizations permissions auto-discovery needs) after the AWS PRD confirms them. If
-// multi-account scanning applies to other AWS platforms, add this entry to their rows too.
+* The access key's IAM user or role: `sts:AssumeRole` on the hub role
+* Hub role: `sts:AssumeRole` on the spoke role in each target account, plus `organizations:ListAccounts` if you leave *Account IDs* empty for auto-discovery
+* Spoke role, with the same name in each account to scan: the permissions listed here, and a trust policy that requires the external ID
+
+For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
 
 | Amazon Bedrock AgentCore Runtime
 | Agent
@@ -68,6 +70,14 @@ a|
 * `bedrock:ListAgents`
 
 *Setup:* Agents must be published with an active endpoint/version
+
+*Multi-account scan (optional):*
+
+* The access key's IAM user or role: `sts:AssumeRole` on the hub role
+* Hub role: `sts:AssumeRole` on the spoke role in each target account, plus `organizations:ListAccounts` if you leave *Account IDs* empty for auto-discovery
+* Spoke role, with the same name in each account to scan: the permissions listed here, and a trust policy that requires the external ID
+
+For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
 
 | Anthropic Claude Managed Agents
 | Agent
@@ -198,12 +208,23 @@ a|
 a|
 *Credentials:* Access key ID and secret access key; AWS region
 
-*Permissions:* IAM read-only policy for API Gateway:
+*Permissions:* IAM read-only policy for API Gateway, `apigateway:GET`, on the AWS account that owns the APIs:
 
-* *Read permission:* `apigateway:GET`
-* *Read action group:* `apigateway:GET*` on REST and HTTP API resources
-* *Resource scope (REST APIs):* `arn:aws:apigateway:{region}::/restapis/*`
-* *Resource scope (HTTP APIs):* `arn:aws:apigateway:{region}::/apis/*`
+* *REST APIs:* `arn:aws:apigateway:{region}::/restapis*`
+* *HTTP APIs:* `arn:aws:apigateway:{region}::/apis*`
+* *Custom domain URLs (REST and HTTP APIs):* `arn:aws:apigateway:{region}::/domainnames*`
+
+Granting `apigateway:GET` on `arn:aws:apigateway:*::/*` covers all three. You need the permissions only for the API types you select in *API Types* (*REST APIs*, *HTTP APIs*, or both). If a permission is missing for a selected type, *Test Connection* fails. During a scan, an API type that can't be read produces a warning and a partial scan, which doesn't remove already-published APIs.
+
+For a single account scan, the access key's user or role is in the account that owns the APIs, in the region you select in *AWS Region*. *Test Connection* calls `apigateway:GET` and shows the AWS error, such as `AccessDenied`, when the call is denied. A successful test doesn't confirm the other permissions.
+
+*Multi-account scan (optional):*
+
+* The access key's IAM user or role: `sts:AssumeRole` on the hub role
+* Hub role: `sts:AssumeRole` on the spoke role in each target account, plus `organizations:ListAccounts` if you leave *Account IDs* empty for auto-discovery
+* Spoke role, with the same name in each account to scan: `apigateway:GET` on `/restapis*`, `/apis*`, and `/domainnames*` for the API types you select, and a trust policy that requires the external ID
+
+For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
 
 *Write scope (policy apply):* IAM write permissions for API Gateway, in addition to the read permissions. The connected account must be able to read, change, and deploy the API:
 
@@ -287,6 +308,14 @@ a|
 * `bedrock-agentcore:InvokeAgentRuntime`
 
 *Policy read permissions:* Runtime read actions, including `bedrock-agentcore:ListAgentRuntimes` and `bedrock-agentcore:GetAgentRuntime`
+
+*Multi-account scan (optional):*
+
+* The access key's IAM user or role: `sts:AssumeRole` on the hub role
+* Hub role: `sts:AssumeRole` on the spoke role in each target account, plus `organizations:ListAccounts` if you leave *Account IDs* empty for auto-discovery
+* Spoke role, with the same name in each account to scan: the permissions listed here, and a trust policy that requires the external ID
+
+For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
 
 | Azure API Management MCP Server
 | MCP
