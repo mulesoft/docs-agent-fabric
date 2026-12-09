@@ -185,7 +185,7 @@ New connections scan both types by default. Connections created before *API Type
 . Enter connection values:
 * *AWS Access Key ID*: Enter the access key ID.
 * *AWS Secret Access Key*: Enter the secret access key.
-. Under *Scan Type*, select *Single account scan* or *Multi account scan*.
+. Under *Scan Type*, select *Single account* or *Multiple accounts*.
 +
 For a single account scan, the access key's user or role must be in the AWS account that owns the APIs. For a multi account scan, you also enter the hub role, spoke role, external ID, accounts, and regions. See xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[Scan Multiple AWS Accounts].
 . In *AWS Region*, select the region of the APIs.
@@ -294,7 +294,7 @@ Regardless of entry point, adding a scanner establishes trust and scope. You spe
 
 Amazon (AWS) and Microsoft scanners can also cover more than one account, tenant, environment, or subscription:
 
-* *Amazon Bedrock*, *Amazon Bedrock AgentCore Runtime (Agents)*, *Amazon Bedrock AgentCore Runtime (MCP)*, and *Amazon API Gateway*: Under *Scan Type*, select *Multi account scan*.
+* *Amazon Bedrock*, *Amazon Bedrock AgentCore Runtime (Agents)*, *Amazon Bedrock AgentCore Runtime (MCP)*, and *Amazon API Gateway*: Under *Scan Type*, select *Multiple accountsz*.
 * *Microsoft Copilot Studio*: Leave *Scope* empty, or enter more than one tenant ID.
 * *Microsoft Foundry*: Leave *Project Endpoint* empty.
 
