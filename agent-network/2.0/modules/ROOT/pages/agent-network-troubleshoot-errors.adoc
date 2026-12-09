@@ -624,8 +624,8 @@ If the quota and node capacity are sufficient, check that the Runtime Fabric age
 
 * *Code:* 3050
 ** *Name:* `deploymentFileReadError`
-** *What it means:* The deployment settings file couldn't be read.
-** *How to fix:* Verify the file path and permissions.
+** *What it means:* The file passed to `--deployment-properties-file` couldn't be read, or its top-level YAML isn't a mapping.
+** *How to fix:* Verify the file path and permissions. The top-level key must be `brokers:`, followed by setting names and values.
 
 * *Code:* 3051
 ** *Name:* `deploymentSettingsMalformedEntry`
@@ -634,8 +634,9 @@ If the quota and node capacity are sufficient, check that the Runtime Fabric age
 
 * *Code:* 3052
 ** *Name:* `deploymentSettingsInvalid`
-** *What it means:* Deployment settings failed semantic validation.
-** *How to fix:* Fix the reported setting.
+** *What it means:* A deployment setting failed validation. The cause is an unknown key, a wrong type or out-of-range value, or a setting that doesn't apply to your deployment target. The message names the key, or lists the allowed values for an enum.
+** *How to fix:* Fix the setting named in the message. For `replicas`, use an unquoted integer of at least `1`, such as `brokers:replicas:3` or `replicas: 3` in YAML. A quoted value such as `replicas: "3"` or a value of `0` is rejected.
+// TODO: Add examples of wrong-target settings once applicability is confirmed.
 
 * *Code:* 3053
 ** *Name:* `runtimeVersionNotFound`

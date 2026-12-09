@@ -140,6 +140,8 @@ If you run operations within a CI/CD environment, use Anypoint CLI plugin to set
 
 include::partial$af-configure-broker-resources.adoc[]
 
+include::partial$af-scale-broker-replicas.adoc[]
+
 [[resolve-issues]]
 == Resolve Agent Network Deployment Errors in Anypoint Code Builder
 

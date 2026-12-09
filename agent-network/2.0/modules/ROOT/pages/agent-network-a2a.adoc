@@ -41,7 +41,7 @@ However, brokers don't use streaming when communicating with downstream brokers 
 [[concurrent-request-handling]]
 == How Agent Brokers Handle Concurrent Requests
 
- In an agent network, most of a request's time is spent waiting on an LLM, an MCP tool, or another agent to respond. Rather than holding a thread idle during that wait, agent brokers use a non-blocking execution engine that frees the broker to make progress on other in-flight requests. Each request resumes as soon as its response arrives. As a result, a broker processes many requests concurrently rather than one at a time.
+ In an agent network, most of a request's time is spent waiting on an LLM, an MCP tool, or another agent to respond. Rather than holding a thread idle during that wait, agent brokers use a non-blocking execution engine that frees the broker to make progress on other in-flight requests. Each request resumes as soon as its response arrives. As a result, a broker processes many requests concurrently rather than one at a time. To add capacity, run more instances of the broker. See xref:agent-network-deploy-targets.adoc#scale-brokers-horizontally[Scale Agent Brokers Horizontally].
 
 [[conversational-memory]]
 == Creating Conversational Memory with `contextId`
