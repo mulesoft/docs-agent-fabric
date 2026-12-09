@@ -1,0 +1,49 @@
+[[scale-brokers-horizontally]]
+== Scale Agent Brokers Horizontally
+
+Scale an agent broker horizontally by setting its number of replicas. Each replica is an additional running instance of the broker, so the broker can handle more concurrent requests.
+
+Use replicas to add capacity. To change the size of each instance instead, use the resource settings in <<configure-broker-resources>>.
+
+Replicas apply to agent brokers on CloudHub 2.0 and Runtime Fabric.
+
+To set the number of replicas, use `--deployment-property` with the `brokers` scope:
+
+----
+--deployment-property brokers:replicas:3
+----
+
+For example:
+
+[source,bash]
+----
+agent-network project deploy --deployment-property brokers:replicas:3
+----
+
+To set the number of replicas in a deployment configuration file:
+
+. Create a `deployment-config.yaml` file with the replica count:
++
+[source,yaml]
+----
+brokers:
+  replicas: 3
+----
+. Pass the file to the deploy command with `--deployment-properties-file`:
++
+----
+--deployment-properties-file=/path/to/deployment-config.yaml
+----
+
+Keep these rules in mind:
+
+* The replica count is an integer of at least `1`. The default is `1`.
+* Use a number, not a quoted string. For example, `replicas: "3"` is rejected.
+* Use either `--deployment-property` or `--deployment-properties-file` in a deploy command, not both.
+* Replicas scale the agent broker only. Gateways aren't scaled.
+* Your deployment target's quotas and available capacity still apply.
+* Deployment completion doesn't guarantee that every requested replica is running.
+
+// TODO: Add where users can confirm the running replica count.
+
+// TODO: Confirm whether redeploying without `brokers:replicas` resets a scaled broker to 1. If so, add a warning here.

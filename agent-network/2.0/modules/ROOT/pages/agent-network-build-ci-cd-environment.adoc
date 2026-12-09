@@ -56,3 +56,5 @@ include::anypoint-cli::partial$agent-fabric.adoc[tag=summary]
 include::anypoint-cli::partial$agent-fabric.adoc[tag=commands]
 
 include::partial$af-configure-broker-resources.adoc[]
+
+include::partial$af-scale-broker-replicas.adoc[]
