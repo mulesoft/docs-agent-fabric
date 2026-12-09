@@ -1,10 +1,6 @@
 = Scanning Multiple Accounts and Environments
 :keywords: scanners, multi-account scan, cross-account scanning, auto-discovery, amazon bedrock, amazon bedrock agentcore, amazon api gateway, multi-tenant, hub role, spoke role, microsoft copilot studio, microsoft foundry, azure ai foundry, power platform environments, azure subscriptions
 
-// TODO(W-24282719): UI isn't final. UI labels in this topic come from the mulesoft-omni-app
-// branch provider/multi-account-scanning (en.json, Sep 2026). Recheck every bolded label
-// against the shipped UI before publishing.
-
 A single scanner can discover services across more than one account in a provider instead of only the account, environment, or project its credential points to. Use a multi-account scan when your organization spreads services across many AWS accounts, Microsoft tenants and Power Platform environments, or Azure subscriptions and you want one scanner to keep the *Portfolio* catalogs current for all of them.
 
 Multi-account scanning is available for the Amazon (AWS) and Microsoft scanners. What counts as an account, and how you turn on a multi-account scan, depends on the provider:
@@ -17,7 +13,7 @@ Multi-account scanning is available for the Amazon (AWS) and Microsoft scanners.
 
 | Amazon Bedrock, Amazon Bedrock AgentCore Runtime (Agents), Amazon Bedrock AgentCore Runtime (MCP), and Amazon API Gateway
 | AWS accounts, in one or more AWS regions
-| Under *Scan Type*, select *Multi account scan*. See <<aws-multi-account>>.
+| Under *Scan Type*, select *Multiple accounts*. See <<aws-multi-account>>.
 
 | Microsoft Copilot Studio
 | Power Platform environments, in one or more Microsoft tenants
@@ -126,7 +122,7 @@ Grant the spoke role the scanner permissions for your platform, the same permiss
 . From *Platform* > *Providers*, select *Amazon*.
 . In *Connect to Provider*, under *Platform*, select the platform to scan: *Amazon Bedrock*, *Amazon Bedrock AgentCore Runtime (Agents)*, *Amazon Bedrock AgentCore Runtime (MCP)*, or *Amazon API Gateway*.
 . Enter the *AWS Access Key ID* and *AWS Secret Access Key*.
-. Under *Scan Type*, select *Multi account scan*.
+. Under *Scan Type*, select *Multiple accounts*.
 . Enter the role details:
 * *Hub Role ARN*: The Amazon Resource Name (ARN) of the hub role, for example, `arn:aws:iam::123456789012:role/HubRoleName`.
 * *Spoke Role Name*: The name of the spoke role you created in each target account.
@@ -139,17 +135,12 @@ Grant the spoke role the scanner permissions for your platform, the same permiss
 * To scan only the hub's region, leave the field empty.
 . In *AWS Region*, select the region.
 +
-// TODO(W-24282719): Confirm that the hub's region is the region selected in AWS Region.
 . For Amazon API Gateway, select the API types to scan in *API Types*.
 . Click *Test Connection* and confirm the connection succeeds.
 +
 *Test Connection* assumes the hub role, then the spoke role, and then makes a test call, such as `apigateway:GET` for Amazon API Gateway. If a call is denied, it shows the AWS error, such as `AccessDenied`. A successful test doesn't confirm the other permissions.
 . Click *Continue*, then name, schedule, and save the scanner to complete setup.
 
-// TODO(W-24282719): Field labels and order come from the Amazon API Gateway screen (Dec 2026).
-// Confirm that the Amazon Bedrock and AgentCore screens match, and which test call each makes.
-// TODO(W-24282719): Confirm which accounts auto-discovery includes (for example, all active
-// accounts in the AWS organization).
 
 [[copilot-studio-multi-environment]]
 == Scan Multiple Power Platform Environments for Microsoft Copilot Studio
