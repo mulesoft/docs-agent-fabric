@@ -162,6 +162,55 @@ To authorize the connection:
 The OAuth (Authorization Code) flow opens a provider sign-in popup. If your browser blocks popups, authorization can't complete and scanner setup stays in the authorizing state.
 ====
 
+[[copilot-studio-draft-agents]]
+== Include Draft Agents from Microsoft Copilot Studio
+
+By default, the Microsoft Copilot Studio scanner imports only published agents. To get visibility into agents earlier in their lifecycle, configure the scanner to also import draft agents, which are agents that exist in Copilot Studio but haven't been published yet.
+
+Including draft agents helps you:
+
+* Find agents that makers build in development or personal environments before they go live.
+* Review agents for governance before they're published.
+* Identify abandoned drafts and their owners for cleanup. Copilot Studio creates a Microsoft Entra Agent ID for each agent when the agent is created, so drafts can hold identities even if they're never published.
+
+Copilot Studio considers an agent a draft if it has no published date. Draft agents can't be called because Copilot Studio doesn't expose an endpoint for an agent until it's published.
+
+=== Turn On Draft Agent Discovery
+
+. From *Platform* > *Providers*, select *Microsoft*.
+. In *Connect to Provider*, under *Platform*, select *Microsoft Copilot Studio*.
+. Select an authentication scheme and enter the connection values. For details, see <<scanner-oauth-authorization>>.
+. In *Include Draft Agents*, select *Yes*.
++
+The default is *No*, which imports only published agents.
+. Click *Test Connection* and confirm the connection succeeds.
+. Click *Continue*, then name, schedule, and save the scanner.
+
+The scanner imports draft agents on its next run.
+
+To turn on draft agent discovery for an existing scanner, edit the scanner's connection, set *Include Draft Agents* to *Yes*, and save your changes. For more information, see xref:scanners-manage.adoc[].
+
+=== How Draft Agents Appear in Portfolio
+
+Draft agents appear in the *Agents* catalog with the same metadata the scanner captures for published agents, where Copilot Studio provides it.
+
+To see an agent's status, open the agent in *Portfolio* > *Agents*. On the *Overview* tab, the *Agent configuration* section shows the *Agent status* field. Draft agents show `draft`, and published agents show `published`.
+
+The scanner also adds the agent status as a tag, so you can search for `draft` in *Portfolio* to find draft agents.
+
+When a draft agent is published in Copilot Studio, the scanner updates the existing agent and changes its *Agent status* to `published` on the next scan. It doesn't create a duplicate agent.
+
+A draft agent might not have any instances because it isn't running yet.
+
+=== How the Scanner Keeps Draft Agents in Sync
+
+* *Draft deleted in Copilot Studio*
++
+When *Include Draft Agents* is set to *Yes* and a draft agent is deleted in Copilot Studio, the scanner removes the agent from *Portfolio* on the next scan, the same as for any other scanned agent.
+* *Include Draft Agents turned off*
++
+If you change *Include Draft Agents* to *No*, the scanner stops importing new draft agents. Draft agents that are already in *Portfolio* aren't removed. To remove them, delete them manually.
+
 [[kong-gateway-scanner]]
 == Kong Gateway Scanner
 
