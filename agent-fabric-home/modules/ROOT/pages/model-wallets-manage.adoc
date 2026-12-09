@@ -140,7 +140,7 @@ A model wallet can have more than one budget. Each model wallet, provider, and m
 
 Spend-based budgets depend on model costs. To track dollar spend accurately, set a cost for each model on the *Models* page. Models without configured costs show zero spend. See xref:models-costs-manage.adoc[Setting Model Costs for Spend Tracking].
 
-When usage reaches the budget limit, the model proxy blocks requests for that provider and model and returns a 429 response. Fallback routing is not supported for model wallet budget limits.
+When usage reaches the budget limit, the model proxy blocks requests for that provider and model, and returns a 429 response. Fallback routing is not supported for model wallet budget limits.
 
 Budgets are approximate rather than a real-time hard cutoff. The model proxy tracks total token consumption across routes as a governance and cost-awareness tool. Usage can briefly exceed a limit before the model proxy blocks requests.
 
