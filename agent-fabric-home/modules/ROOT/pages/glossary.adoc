@@ -125,10 +125,10 @@ Instance::
 A deployed version of a service on a specific gateway or runtime. Instances receive traffic on the Instance URL and proxy requests to the Target URL. APIs, agents, and MCP servers can have instances, which you add from the service's *Instances* tab. A <<model-proxy,model proxy>> is a single deployed instance and has no *Instances* tab. See xref:instances-add.adoc[].
 
 LLM::
-A large language model that an agent network broker uses for reasoning and planning. You declare it in the `registry.llms` section of the `agent-network.yaml` file and set its URL and credentials in an `llm` connection. Brokers reach a model proxy only through a <<model-router,Model Router>>. See xref:2.0@agent-network::agent-network-overview.adoc[].
+A large language model (LLM) is a foundational AI model trained on massive text datasets to recognize patterns, generate human-like text, and perform complex reasoning. Within automated workflows, LLMs enable software agents to interpret context, make decisions, and coordinate multi-step tasks.
 
 [[llm-provider]]LLM provider::
-The vendor that hosts a large language model, such as OpenAI, Azure OpenAI, Google Gemini, Anthropic, or Amazon Bedrock. A model proxy route targets a provider and a model, and <<model-costs,model costs>>, <<budget,budgets>>, and spend breakdowns are tracked per provider and model. Don't confuse an LLM provider with a <<provider,provider>> connection, which links the enhanced experience to a platform for discovery or secrets. See xref:model-proxy-create-model-proxy.adoc[].
+The vendor that hosts an LLM, such as OpenAI, Azure OpenAI, Google Gemini, Anthropic, or Amazon Bedrock. A model proxy route targets a provider and a model, and <<model-costs,model costs>>, <<budget,budgets>>, and spend breakdowns are tracked per provider and model. Don't confuse an LLM provider with a <<provider,provider>> connection, which links the enhanced experience to a platform for discovery or secrets. See xref:model-proxy-create-model-proxy.adoc[].
 
 LLM Token Rate Limit policy::
 A policy you apply to a model proxy to limit token usage. Use it to limit consumption directly at the proxy, in addition to wallet budgets. The Rate Limiting SLA policy isn't supported on model proxies. See xref:model-proxy-token-reports.adoc[].
@@ -170,10 +170,10 @@ Node::
 A step in a broker graph. Subagent, orchestrator, and generator nodes use an LLM. Executor, handoff, and router nodes run deterministically, and an echo node sends a response to the client. Each node moves to the next with a transition. See xref:2.0@agent-network::agent-network-script-reference.adoc[].
 
 Observability::
-A section that aggregates organization-wide dashboards, reports, and notifications when your administrator enables and connects the observability backend for your business group. Use Observability to compare service-level monitoring signals with broader traffic patterns. See xref:services-monitor.adoc[].
+The ability to understand the health and behavior of your services across the organization, not just one service at a time. Observability brings together dashboards, reports, and notifications so you can compare a service's monitoring signals with broader traffic patterns. It requires your administrator to connect an observability backend. See xref:services-monitor.adoc[].
 
 Omni Gateway::
-Anypoint Omni Gateway, the runtime that puts authentication, monitoring, and policy in the request path for agents, MCP servers, APIs, and LLM traffic. It can be managed (hosted by MuleSoft) or self-managed. Model proxies require one running in Connected Mode. See xref:get-started.adoc[].
+Sits in front of your agents, MCP servers, APIs, and LLM traffic and enforces authentication, monitoring, and policies on every request. It's the enforcement point for Agent Fabric. You deploy it as a managed or self-managed gateway. A managed gateway runs on CloudHub 2.0 or Runtime Fabric and is deployed from Runtime Manager. MuleSoft handles its maintenance and infrastructure. A self-managed gateway is one you install and operate on your own infrastructure, in either Connected Mode or Local Mode. Model proxies require a gateway in Connected Mode. See xref:get-started.adoc[] and xref:gateway::index.adoc[].
 
 [[open-policy]]Open policy::
 A provider-agnostic policy you configure once and apply across gateway providers such as Google Apigee, Azure API Management, Kong Gateway, Amazon API Gateway, and Omni Gateway. MuleSoft translates it into each provider's native policy, so after you apply it only native policies remain. Earlier procedures and tool names call it a universal policy or a canonical policy. See xref:policies-open.adoc[].
@@ -185,7 +185,7 @@ Platform MCP server::
 The MCP server that exposes enhanced experience capabilities to MCP clients such as Claude Desktop and Slackbot. Use it to work with the registry and governance from a supported client. This server is also called the MuleSoft Platform MCP Server. See xref:claude-desktop-connect.adoc[].
 
 Playground::
-A built-in way to test a registered service from the registry, without a separate client. The API playground sends requests to REST APIs that have a deployed instance, and the MCP playground lets you try an MCP server's tools. Open it from the *Playground* tab on the service's detail page. See xref:playground-overview.adoc[].
+A built-in way to test a registered service from the registry, without a separate client. The API playground sends requests to REST APIs that have a deployed instance, and the MCP playground lets you try an MCP server's tools. See xref:playground-overview.adoc[].
 
 Policy Library::
 The catalog of open policies, grouped by domain such as access and security, compliance and observability, data privacy and integrity, and performance and cost. Open it from an instance's *Apply Policy* action to apply a policy to specific instances, or from a governance strategy to apply it to every service in the strategy's scope. See xref:governance-policy-library-apply.adoc[].
@@ -197,19 +197,19 @@ Prompt topic::
 A named group of example prompts (utterances) that a semantic routing service matches requests against. A route can be tied to a topic to send matching requests to a chosen model, and a semantic prompt guard can use topics to block requests. See xref:model-proxy-semantic-service.adoc[].
 
 [[provider]]Provider::
-An external cloud platform connected to the enhanced experience for automated service discovery and import, or for an external vault. Configure providers under *Platform* > *Providers*. In model proxy pages, "provider" instead means an <<llm-provider,LLM provider>>. See xref:providers-manage.adoc[].
+An external cloud platform connected to Agent Fabric for automated service discovery and import, or for an external vault. Configure providers under *Platform* > *Providers*. In model proxy pages, "provider" instead means an <<llm-provider,LLM provider>>. See xref:providers-manage.adoc[].
 
 Quarantine::
 The action that stops a flagged agent by blocking its access to every model proxy that uses the Agent Kill Switch policy. Quarantine starts only after a person reviews the flag, and you can reverse it by restoring the agent's model access. The action is recorded in an audit log. See xref:rogue-agents-detect-and-contain.adoc[].
 
 [[registry]]Registry::
-This is also called the Portfolio. It's a single inventory of the agents, MCP servers, APIs, model proxies, data assets, and gateways in your organization, regardless of which platform built them. Services enter through discovery by scanners or manual registration, and each type has its own <<catalog,catalog>>. The enhanced experience UI labels the registry *Portfolio*. Don't confuse it with the <<registry-section-agent-network,registry section>> of an agent network project. See xref:registry-overview.adoc[].
+This is also called the Portfolio. It's a single inventory of the agents, MCP servers, APIs, model proxies, data assets, and gateways in your organization, regardless of which platform built them. Services enter through discovery by scanners or manual registration, and each type has its own <<catalog,catalog>>. Don't confuse it with the <<registry-section-agent-network,registry section>> of an agent network project. See xref:registry-overview.adoc[].
 
 [[registry-section-agent-network]]Registry section (agent network)::
 The `registry` section of `agent-network.yaml` defines the agents, MCP servers, and LLMs that a project creates and publishes to Exchange. Connections and policies go in the <<context-section-agent-network,context section>>. This is different from the Agent Fabric <<registry,registry>>. See xref:2.0@agent-network::agent-network-yaml-reference.adoc[].
 
 [[risk-correlation]]Risk correlation::
-The mapping of external security findings, risk scores, and incidents from Akamai API Security onto services already in the registry. The Akamai scanner correlates data and doesn't import services. It depends on a correlation policy on the gateway that stamps headers so Akamai can match traffic to the right API. See xref:akamai-risk-correlation.adoc[].
+The mapping of external security findings, risk scores, and incidents from Akamai API Security onto services already in the registry. The Akamai scanner correlates data and doesn't import services. It depends on a correlation policy on the gateway that stamps headers, so Akamai can match traffic to the right API. See xref:akamai-risk-correlation.adoc[].
 
 Rogue agent::
 A compromised, misconfigured, or malfunctioning agent that can leak sensitive data, take unauthorized actions, or run up costs. Agent Fabric detects rogue agent behavior with the Rogue Agent Detection policy and contains it with the Agent Kill Switch policy. See xref:rogue-agents-detect-and-contain.adoc[].
@@ -218,13 +218,13 @@ A compromised, misconfigured, or malfunctioning agent that can leak sensitive da
 A model proxy policy that checks agent traffic against anomaly rules, such as PII leaks or prompt injection, and flags risky behavior for human review. Detection never acts on its own. The policy uses extra inference calls, so it increases token usage. See xref:rogue-agents-detect-and-contain.adoc[].
 
 Ruleset::
-A set of rules that a control evaluates a service against. A control can combine Anypoint rulesets (custom or out of the box) with others, and you can author rulesets as code from an IDE. See xref:governance-create-strategy.adoc[].
+A set of rules that a control evaluates a service against. A control can combine rulesets (custom or out of the box) with others, and you can author rulesets as code from an IDE. See xref:governance-create-strategy.adoc[].
 
 Scanner::
 A configured connection between Agent Fabric and a supported cloud provider. When it runs, on a schedule or on demand, it discovers <<service,services>> and registers them in the matching catalog. The Akamai API Security scanner instead correlates risk data to existing services, and the Informatica CDGC scanner imports data assets only. See xref:scanners-add-from-providers.adoc[].
 
 Secret::
-A credential stored in your external vault, such as an API key. Agent Fabric tracks secret metadata (name, path, usage, and last-rotated time) and can reference a secret from a model proxy's authentication configuration, so keys stay in your secrets manager. See xref:vaults-manage.adoc[].
+A credential stored in your external vault, such as an API key. Agent Fabric tracks secret metadata (name, path, usage, and last-rotated time) and can reference a secret from a model proxy's authentication configuration, so keys stay in your external secrets manager. See xref:vaults-manage.adoc[].
 
 [[security]]Security::
 Protection against leaked credentials, open vulnerabilities, and compromised agents. In Agent Fabric, security includes external vaults, risk correlation with Akamai API Security, and rogue agent detection and containment. The *Governance* > *Security* page holds the review queue of flagged agents. You can apply security policies through governance strategies, but security is a separate capability from governance. See xref:services-secure.adoc[].
@@ -257,7 +257,7 @@ Token::
 The unit that LLMs use to measure input and output. Token counts drive usage reports, spend (when you set <<model-costs,model costs>>), and token budgets. *Token Usage* reports show tokens consumed per model, broken down by business group or application. See xref:model-proxy-token-reports.adoc[].
 
 [[token-usage-report]]Token usage report::
-A report that shows the number of tokens consumed per model, by business group or application. Open it from your profile menu under *Usage Reports* with the Model Proxy product. For hourly request, violation, error, and latency metrics, use the API Manager *LLM Summary* page. See xref:model-proxy-token-reports.adoc[].
+A report that shows the number of tokens consumed per model, by business group or application. For hourly request, violation, error, and latency metrics, use the API Manager *LLM Summary* page. See xref:model-proxy-token-reports.adoc[].
 
 Trigger::
 The entry point of a broker graph. It references a broker interface with a `brokers://<brokerName>/<interfaceName>` URI, runs `on_message` when that interface receives a request, and transitions to the first node. A2A is the only trigger kind. See xref:2.0@agent-network::agent-network-script-reference.adoc[].
@@ -266,4 +266,4 @@ Unmanaged instance::
 A lighter-weight instance deployment that doesn't route traffic through Omni Gateway. The UI calls it an *Unmanaged Target*: a basic record of an endpoint that you can bring under management later. Choose unmanaged instances when a full managed path doesn't match your operating model. See xref:instances-add.adoc[].
 
 View-only policy::
-A discovered policy that you can view but can't create or edit, such as one whose template Anypoint doesn't recognize, that's scoped above the instance, or that has conditional rules. Depending on the provider, you can still remove, enable, or disable it. See xref:policies-apply-manage.adoc[].
+A discovered policy that you can view but can't create or edit, such as one whose template Anypoint Platform doesn't recognize, that's scoped above the instance, or that has conditional rules. Depending on the provider, you can still remove, enable, or disable it. See xref:policies-apply-manage.adoc[].
