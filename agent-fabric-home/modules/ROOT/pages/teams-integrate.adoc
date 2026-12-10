@@ -5,7 +5,9 @@ Get alert notifications directly in Teams channels through the MuleSoft for Team
 
 * <<mulesoft-plugin, Plugin setup>>: Provides Copilot Cowork and Chat access to the MuleSoft Platform MCP Server
 
-* <<connect-teams-tenant, Teams App setup>>: Provides alerts from the enhanced MuleSoft experience to Teams channels
+* <<connect-teams-tenant, Teams App setup>> (Limited Availablity Beta): Provides alerts from the enhanced MuleSoft experience to Teams channels
++
+IMPORTANT: MuleSoft for Teams is a Beta feature available upon request through your account executive.
 
 [[mulesoft-plugin]]
 == Connect Microsoft Copilot to the MuleSoft Platform MCP Server
@@ -77,6 +79,8 @@ Examples: `Use MuleSoft` to get a list of common MuleSoft prompts or `Use MuleSo
 
 The MuleSoft for Teams app sends alert notifications from the enhanced MuleSoft experience to Microsoft Teams channels.
 
+IMPORTANT: MuleSoft for Teams is a Beta feature available upon request through your account executive.
+
 A Microsoft admin makes the app available to Teams by completing these steps:
 
 * <<grant-admin-consent>>
@@ -86,10 +90,6 @@ A Microsoft admin makes the app available to Teams by completing these steps:
 NOTE: Each MuleSoft organization can connect to only one Microsoft Teams tenant, and each tenant can connect to only one MuleSoft organization.
 
 Admins can also <<disconnect-teams, disconnect the MuleSoft for Teams app.>>. To fully uninstall the app, a Microsoft admin uses Microsoft Graph.
-[IMPORTANT]
-====
-MuleSoft Agent is a limited availability feature. To request access, contact your account executive.
-====
 
 [[grant-admin-consent]]
 === (1) Grant or Request Admin Consent to the MuleSoft for Teams App
