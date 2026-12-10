@@ -3,9 +3,9 @@
 
 Get alert notifications directly in Teams channels through the MuleSoft for Teams app, and use the MuleSoft plugin to manage APIs, agents, LLMs, MCP servers, governance strategies, policies, gateways, observability, and cost optimization across Agent Fabric and Anypoint Platform in Microsoft Copilot. The plugin provides full capabilities of the xref:mulesoft-mcp-server::reference-mcp-tools-platform.adoc[MuleSoft Platform MCP Server].
 
-* <<mulesoft-plugin, Plugin setup>>: Provides Copilot Cowork and Chat access to the MuleSoft Platform MCP Server
+* <<mulesoft-plugin, MuleSoft plugin setup>>: Provides Copilot Cowork and Chat access to the MuleSoft Platform MCP Server
 
-* <<connect-teams-tenant, Teams App setup>> (Limited Availablity Beta): Provides alerts from the enhanced MuleSoft experience to Teams channels
+* <<connect-teams-tenant, MuleSoft for Teams app setup>> (Limited Availablity Beta): Provides alerts from the enhanced MuleSoft experience to Teams channels
 +
 IMPORTANT: MuleSoft for Teams is a Beta feature available upon request through your account executive.
 
