@@ -32,7 +32,7 @@ A model proxy policy that blocks a quarantined agent's access to the model proxy
 A coordinated group of agents, brokers, LLMs, and MCP servers that defines, validates, and executes agentic processes across your enterprise. The terms "agent network", "broker", and "agent broker" are often used interchangeably. An `agent-network.yaml` file contains a registry section that defines Exchange assets used in an agent network project and a context section that defines connections and policies for the project. See xref:agent-network-home::index.adoc[]. 
 
 Agent Script::
-The language you use to define a broker and its nodes. Each broker is stored in an `.agent` file that the `brokers` section of `agent-network.yaml` points to. See xref:2.0@agent-network::agent-network-script-reference.adoc[].
+The language you use to define a broker and its nodes. Agent Script files contain broker and node definitions and configurations that enable multi-agent orchestration in a project. See xref:2.0@agent-network::agent-network-script-reference.adoc[].
 
 Akamai security findings::
 Security issues detected by Akamai API Security through live traffic inspection and shown in the *Conformance* tab of a governance strategy alongside governance rule results. Critical and High findings map to violations, Medium to warnings, and Low and Info to informational findings. See <<risk-correlation,risk correlation>>, xref:akamai-risk-correlation.adoc[], and xref:governance-work-with-strategies.adoc[].
