@@ -29,7 +29,7 @@ A metadata file that describes an agent's capabilities, endpoint, and connection
 A model proxy policy that blocks a quarantined agent's access to the model proxy. It uses the same *Agent Identity Selector* as Rogue Agent Detection, so the identity that detection flags is the one the kill switch blocks until you review and unblock it. See xref:rogue-agents-detect-and-contain.adoc[].
 
 [[agent-network]]Agent network::
-A coordinated group of agents, brokers, LLMs, and MCP servers that defines, validates, and executes agentic processes across your enterprise. The terms "agent network", "broker", and "agent broker" are often used interchangeably. See xref:agent-network-home::index.adoc[].
+A coordinated group of agents, brokers, LLMs, and MCP servers that defines, validates, and executes agentic processes across your enterprise. The terms "agent network", "broker", and "agent broker" are often used interchangeably. An `agent-network.yaml` file contains a registry section that defines Exchange assets used in an agent network project and a context section that defines connections and policies for the project. See xref:agent-network-home::index.adoc[]. 
 
 Agent Script::
 The language you use to define a broker and its nodes. Each broker is stored in an `.agent` file that the `brokers` section of `agent-network.yaml` points to. See xref:2.0@agent-network::agent-network-script-reference.adoc[].
