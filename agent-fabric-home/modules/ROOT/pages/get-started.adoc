@@ -100,7 +100,7 @@ Most day-to-day work on a registered service happens on its detail page. In *Por
 
 * *Instances*
 +
-Create managed instances on Omni Gateway for stronger governance and monitoring, or unmanaged instances when you don't need Omni Gateway in the request path. Available for agents, MCP servers, model proxies, and APIs. Gateways and Model Proxiesdon't include an *Instances* tab.
+Create managed instances on Omni Gateway for stronger governance and monitoring, or unmanaged instances when you don't need Omni Gateway in the request path. Available for agents, MCP servers, model proxies, and APIs. Gateways and Model Proxies don't include an *Instances* tab.
 * *Policies*
 +
 Apply policies to the service or to one of its instances.
