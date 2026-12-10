@@ -1,10 +1,10 @@
 = Troubleshoot Agent Networks
-:page-aliases: anypoint-code-builder::af-troubleshoot-agent-networks.adoc, anypoint-code-builder::af-troubleshoot-anypoint-code-builder.adoc
+:page-aliases: agent-network::af-troubleshoot-agent-networks.adoc, agent-network::af-troubleshoot-anypoint-code-builder.adoc
 
 Resolve common agent network errors and connectivity issues by enabling verbose logging, message logging policies, and distributed tracing. Using logs and distributed traces, you can observe agents and MCP servers and see how requests flow through brokers, which tools and policies apply, and where failures or latency originate.
 
 [NOTE]
-Use Agent Visualizer to xref:agent-visualizer::troubleshoot-agent-network.adoc[view metrics, logs, and traces] for agents and MCP servers in your network.
+Use Agent Visualizer to xref:agent-fabric::agent-viz-troubleshoot-agent-network.adoc[view metrics, logs, and traces] for agents and MCP servers in your network.
 
 == Enable Logging to Debug Agent Brokers
 
@@ -187,6 +187,58 @@ To resolve this error:
 
 NOTE: A protocol version mismatch surfaces as an authentication (401) error, not as a version error. Verify the protocol version whenever a downstream agent call fails with `401` even if you've correctly configured the the egress auth policy.
 
+[[request-timeout]]
+=== Issue: Requests to a Slow Agent Time Out
+
+If a broker's `a2a:send_message` call to a downstream agent consistently fails after 60 seconds, the agent's response time is longer than the timeout on the Omni Gateway. This commonly happens with agents that run long queries, such as Looker agents.
+
+When you create an Omni Gateway with `agent-network setup gateways`, the default for upstream response timeouts is 60 seconds. Agent Script `a2a:send_message` actions don't have a timeout property of their own, so you need to raise the timeout on the gateway. If the node that calls the agent also sets a timeout, raise that too.
+
+* *Omni Gateway*: Set the timeout above the agent's worst-case response time (for example, a Looker agent's worst-case query time) using one of these options:
++
+** To change the timeout for the entire gateway, in Runtime Manager, go to *Omni Gateways* > <Your_Gateway> > *Runtime Configurations* > *Timeouts*, and set *Upstream Response Timeout*.
+** To change the timeout for only one agent, apply the Response Timeout policy (`response-timeout-flex`) to that agent's API instance, and set the timeout in seconds. This value overrides the gateway-level value for that instance.
+* *Agent broker*: Set `a2a.client.read.timeout` to a value that is longer than the agent's worst-case response time. This setting controls how long the broker waits for responses from all downstream agents. Declare the setting in the `metadata.variables` section of your `exchange.json` file, and set its value when you deploy the agent network.
+* *Agent broker node*: In the subagent or orchestrator node that calls the A2A agent, increase `reasoning.task_timeout_secs`. This setting limits the total execution time of the node, so it must be longer than the agent's worst-case response time.
+
+==== Configure the Broker Read Timeout
+
+Declare `a2a.client.read.timeout` in the `metadata.variables` section of your `exchange.json` file:
+
+[source,json]
+----
+"a2a.client.read.timeout": {
+  "description": "Broker to agent read timeout in seconds",
+  "secret": false,
+  "default": "60"
+}
+----
+
+The Agent Fabric CLI ignores properties that you don't declare in `exchange.json`.
+
+When you deploy the agent network, set the timeout in seconds. For example, to set a timeout of 180 seconds:
+
+[source,bash]
+----
+--property a2a.client.read.timeout:180
+----
+
+Alternatively, set the property in the Anypoint Platform UI. Select your broker, then select *Settings* > *Properties*.
+
+==== Choose a Timeout Value
+
+Set `a2a.client.read.timeout` slightly higher than the longest time that an agent normally takes to respond. For example, if an agent typically takes two minutes, set the timeout to 150 or 180 seconds. Avoid very large values because users wait until the timeout expires when an agent stops responding.
+
+Use a positive value. If the value is missing or invalid, the broker uses the default timeout of 60 seconds. If you set `AGENT_TURN_TIMEOUT_SECONDS` for the broker, set it to a value higher than `a2a.client.read.timeout` so that it doesn't end the request first.
+
+==== Agents That Take More Than Five Minutes
+
+On CloudHub 2.0, requests time out after five minutes by default. To support agents that take longer, set the following values higher than `a2a.client.read.timeout`:
+
+* *Private space response timeout*: Increase the response timeout for the private space. For instructions, see xref:cloudhub-2::ps-config-advanced.adoc#configure-http-requests-and-read-response-timeout[Configure HTTP Requests and Read Response Timeout]. This change applies only to applications deployed after you change the setting. Redeploy each downstream agent and the Flex Gateway. You don't need to redeploy the broker.
+* *Omni Gateway Stream Idle timeout*: Increase the stream idle timeout. For instructions, see xref:gateway::local-env-variables.adoc[Configure Omni Gateway Environment Variables in Local Mode]. This change applies automatically within a few minutes and doesn't require a redeployment.
+
+After you change the broker configuration, rebuild, republish, and redeploy the agent network.
 
 == See Also
 

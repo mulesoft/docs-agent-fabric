@@ -187,7 +187,7 @@ If a scanner ran successfully, but services aren't appearing:
 .. Check for any error messages in the scan history.
 
 . Review catalog filters:
-.. From *Portfolio*, check that you're viewing the correct catalog (APIs, Agents, MCP Servers, Model Proxies, or Gateways).
+.. From *Portfolio*, check that you're viewing the correct catalog (APIs, Agents, MCP Servers, Model Proxies, Data, or Gateways).
 .. Clear any filters that might be hiding the services.
 .. Try using the search function to find specific services by name.
 
@@ -202,6 +202,20 @@ Some resources might not be imported if they don't meet the criteria for the cat
 +
 Services might be registered in a different business group than you're currently viewing.
 .. Switch business groups if needed to find the services.
+
+=== Data Assets Not Showing
+
+If an Informatica CDGC scanner ran but data assets don't appear in the *Data* catalog, or a data asset has no hierarchy, see xref:data-assets-view.adoc#troubleshoot[Troubleshoot Data Assets].
+
+=== Can't Create the Informatica User or Group for the Scanner
+
+If the Informatica admin can't create the IICS user or group that the Informatica CDGC scanner uses, check these items in order:
+
+. The admin's role grants Read on the Role asset. This is the most common cause.
+. The role grants Read on the User and Group assets.
+. The role is assigned to the admin user or group. A role has no effect until it's assigned.
+
+For the required privileges, see xref:scanners-prerequisites-reference.adoc[].
 
 === Metrics Not Displaying
 
@@ -409,5 +423,6 @@ If these troubleshooting steps don't resolve your issue:
 * xref:ai-assistant-troubleshoot.adoc[]
 * xref:providers-manage.adoc[]
 * xref:scanners-manage.adoc[]
+* xref:data-assets-view.adoc[]
 * xref:general::browser-support.adoc[]
 include::release-notes::partial$release-notes/rn-known-issues.adoc[tag=knownIssuesSeeAlsoLink]

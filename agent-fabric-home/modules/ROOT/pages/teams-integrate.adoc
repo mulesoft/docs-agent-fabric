@@ -86,6 +86,10 @@ A Microsoft admin makes the app available to Teams by completing these steps:
 NOTE: Each MuleSoft organization can connect to only one Microsoft Teams tenant, and each tenant can connect to only one MuleSoft organization.
 
 Admins can also <<disconnect-teams, disconnect the MuleSoft for Teams app.>>. To fully uninstall the app, a Microsoft admin uses Microsoft Graph.
+[IMPORTANT]
+====
+MuleSoft Agent is a limited availability feature. To request access, contact your account executive.
+====
 
 [[grant-admin-consent]]
 === (1) Grant or Request Admin Consent to the MuleSoft for Teams App

@@ -1,5 +1,5 @@
 = Define Your Agent Network
-:page-aliases: anypoint-code-builder::af-define-your-agent-network-specification.adoc
+:page-aliases: agent-network::af-define-your-agent-network-specification.adoc
 
 After you create your agent network project, configure your network by editing `agent-network.yaml`, the `.agent` files in the `/brokers` directory, and `exchange.json`. As you edit, use the read-only visual canvas alongside the code editor to verify the structure of your network and to navigate quickly between graph nodes and the code that defines them.
 
@@ -56,7 +56,7 @@ The canvas renders all graphs in the project from left to right. Each broker app
 With the canvas open beside the code editor, edit your project files. The visual canvas updates with your changes as you save your work.
 
 . Edit `agent-network.yaml` to declare assets in the *registry* section and to define connections and policies in the *context* section.
-. In the Explorer, navigate to the `/brokers` directory and open the `.agent` file for the broker you want to edit (for example, `broker1.agent`). Edit the `.agent` file to define the broker, its nodes (trigger, subagent, orchestrator, generator, executor, echo, router), and the transitions between them.
+. In the Explorer, navigate to the `/brokers` directory and open the `.agent` file for the broker you want to edit (for example, `broker1.agent`). Edit the `.agent` file to define the broker, its nodes (trigger, subagent, orchestrator, generator, executor, handoff, echo, router), and the transitions between them.
 +
 To understand the schema and expected values for each file, see xref:agent-network-project-files.adoc[Agent Network Project File Reference].
 . Update `exchange.json` to manage Anypoint Exchange dependencies by using the *Add Exchange Assets* action rather than editing it by hand. See <<add-exchange-assets>>.
@@ -147,13 +147,13 @@ After you add dependencies, their asset names are available as values in auto-co
 [[use-llm-proxy]]
 == Use an LLM Proxy in Your Agent Network
 
-You can use an xref:gateway::flex-gateway-llm-proxy.adoc[Omni Gateway LLM Proxy] as the LLM connection for your agent broker. The LLM Proxy must use the OpenAI or Gemini format. For supported models, see xref:agent-network-overview.adoc#llm-support[Large Language Models].
+You can use an Omni Gateway LLM Proxy as the LLM connection for your agent broker. The LLM Proxy must use the OpenAI, Anthropic, or Gemini format. For a complete configuration example, see xref:agent-network-model-router.adoc[]. For supported models, see xref:agent-network-overview.adoc#llm-support[Large Language Models].
 
 === Create and Activate the LLM Model Proxy
 
 Create an LLM Model Proxy in Omni Gateway and verify that it is active in Anypoint Exchange before adding it to your agent network.
 
-. xref:general::model-proxy-create-model-proxy.adoc[Create an LLM Model Proxy in Omni Gateway]. The proxy format must be OpenAI or Gemini.
+. xref:general::model-proxy-create-model-proxy.adoc[Create an LLM Model Proxy in Omni Gateway]. The proxy format must be OpenAI, Anthropic, or Gemini.
 . xref:exchange::to-request-access.adoc[Request access to the LLM Model Proxy asset] in Anypoint Exchange and verify that the proxy status is *Active*.
 . Note the client ID and client secret, as you need these to authenticate with the proxy when you deploy your agent network. 
 

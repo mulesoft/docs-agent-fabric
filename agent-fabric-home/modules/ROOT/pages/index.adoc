@@ -44,7 +44,7 @@ See where token spend goes, cap it, and stop paying frontier models for work sma
 
 The registry (Portfolio) is a single inventory of agents, MCP servers, APIs, and related services, regardless of which platform built them. Find what already exists, then keep the catalog current as new assets appear.
 
-Each asset type has its own catalog: *Agents*, *MCP Servers*, *Model Proxies*, *APIs* (REST and GraphQL), and *Gateways* (Omni Gateway, external gateways, and unmanaged gateways).
+Each asset type has its own catalog: *Agents*, *MCP Servers*, *Model Proxies*, *APIs* (REST and GraphQL), *Data* (data assets imported from Informatica CDGC), and *Gateways* (Omni Gateway, external gateways, and unmanaged gateways).
 
 * <<registry>>
 * <<scanners>>
@@ -292,10 +292,10 @@ A compromised, misconfigured, or malicious agent can leak data, take unauthorize
 Learn more: xref:rogue-agents-detect-and-contain.adoc[] and xref:policies-apply-manage.adoc[]
 * External vaults: Register an external vault in *Platform* > *Providers* so credentials stay in AWS Secrets Manager, Azure Key Vault, or HashiCorp Vault. MuleSoft never stores, displays, or logs secret values. A model proxy can reference a vault secret instead of storing a key. 
 +
-Learn more: xref:vaults-manage.adoc[] and xref:exp-providers-add.adoc[]
+Learn more: xref:vaults-manage.adoc[] and xref:providers-manage.adoc[]
 * Akamai risk correlation: Connect Akamai in *Platform* > *Providers* to correlate security findings to APIs and MCP services you've already discovered, so you can triage risk before it becomes an incident. 
 +
-Learn more: xref:akamai-risk-correlation.adoc[] and xref:exp-providers-add.adoc[]
+Learn more: xref:akamai-risk-correlation.adoc[] and xref:providers-manage.adoc[]
 
 
 ////
@@ -429,7 +429,7 @@ Confirm your credentials and the permissions your administrator assigned, as des
 Sign in through your entry path and land on *Home*. Scan *Portfolio* catalogs, *Governance*, *Observability*, and *Platform* so you know where to register assets, apply policies, read health signals, and manage providers. For AI assistant usage, see xref:ai-assistant-use.adoc[].
 . Register assets in Portfolio
 +
-Under *Portfolio*, open *Agents*, *MCP Servers*, *Model Proxies*, *APIs*, or *Gateways*. Add assets to work with. Register manually or use connected providers under *Platform* > *Providers* if your organization enables discovery flows.
+Under *Portfolio*, open *Agents*, *MCP Servers*, *Model Proxies*, *APIs*, *Data*, or *Gateways*. Add assets to work with. Register manually or use connected providers under *Platform* > *Providers* if your organization enables discovery flows.
 . Create and manage instances
 +
 On *Agents*, *MCP Servers*, *Model Proxies*, and *APIs*, open *Instances* to create managed or unmanaged deployments that match your needs. Managed instances run on Omni Gateway and give you stronger governance and monitoring. *Gateways* and *Model Proxies* don't include an *Instances* tab.
@@ -445,7 +445,7 @@ On *Monitoring*, review live metrics such as latency, error rates, and request v
 
 . Manage cost
 +
-Under *Governance*, open *Cost Management* to study token usage and related sUnder *Governance*, open *Cost Management* to study token usage and related spend signals. Apply the cost reduction strategies your organization adopted, such as MCP Tool Mapping, Clean Payloads, or Semantic Caching.
+Under *Governance*, open *Cost Management* to study token usage and related spend signals. Apply the cost reduction strategies your organization adopted, such as MCP Tool Mapping, Clean Payloads, or Semantic Caching.
 . Operate and tune the portfolio
 +
 Coordinate agents, APIs, gateways, MCP servers, and Model proxies so traffic, policies, and integrations stay aligned. Open *Versions* when you need configuration history before you change instances or policies. Adjust policies, instances, or registrations when monitoring and governance insights show drift or new risk.

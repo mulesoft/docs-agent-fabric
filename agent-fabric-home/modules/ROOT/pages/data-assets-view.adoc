@@ -1,0 +1,127 @@
+= View Data Assets in the Data Catalog
+:keywords: data catalog, data assets, data, informatica, cdgc, hierarchy, schema, table, sensitivity, glossary terms, agent fabric
+
+The *Data* catalog in *Portfolio* lists the data assets in your organization alongside your agents, MCP servers, and APIs. A data asset is a catalog source, such as a database, and its metadata, imported from Informatica Cloud Data Governance and Catalog (CDGC). The metadata includes the source's databases, schemas, and tables, along with the descriptions, sensitivity levels, and business glossary terms that CDGC applies to them.
+
+Use the *Data* catalog to see what data exists, where it lives, and how sensitive it is, without leaving Agent Fabric.
+
+== How Data Assets Get into the Catalog
+
+You don't register data assets manually. An Informatica CDGC scanner brings them into the catalog:
+
+. Create an Informatica CDGC scanner to connect to your Informatica catalog. See xref:scanners-add-from-providers.adoc#informatica-cdgc-scanner[Informatica CDGC Scanner].
+. When the scanner runs, it imports catalog sources and their metadata from CDGC.
+. The assets appear in the *Data* catalog with *Informatica CDGC* as the provider.
+
+Each later scan refreshes the metadata. Each asset shows when it was last synced.
+
+CDGC remains the system of record. You can't edit descriptions, sensitivity levels, or glossary terms in Agent Fabric. To change them, update them in Informatica CDGC, and then wait for the next scan or run the scanner again.
+
+== What a Data Asset Contains
+
+A data asset is organized as a hierarchy:
+
+* *Catalog source*: The catalog source in CDGC, such as a database system
+* *Database*
+* *Schema*
+* *Table*
+
+For each level, the catalog shows the metadata that CDGC supplies: a description, a sensitivity level, and glossary terms.
+
+* *Sensitivity*: How sensitive the data is, shown as *Low*, *Medium*, or *High*.
+* *Glossary Terms*: Business glossary terms from CDGC that describe what the data means, such as _Customer_ or _Order_.
+
+If CDGC hasn't classified an item, the catalog shows no sensitivity for it. That doesn't mean the item contains no sensitive data.
+
+== Before You Begin
+
+Check that an Informatica CDGC scanner has run successfully. See xref:scanners-add-from-providers.adoc#informatica-cdgc-scanner[Informatica CDGC Scanner] and xref:scanners-prerequisites-reference.adoc[].
+
+== Find a Data Asset
+
+. From *Portfolio*, select *Data*.
+. Browse the list of data assets. Each card shows the asset's name, description, provider, and when it was last synced.
+. To narrow the list, do any of these:
+* Search for an asset by name.
+* Click *Filters*, and then filter by *Provider* or *Organizations*.
+* Sort the list, for example by name.
+* Switch between grid and list views.
+. Select a data asset to open its detail page.
+
+== Review the Overview Tab
+
+The header of the detail page shows the asset's name, description, *Provider*, *Source*, and when it was last *Updated*.
+
+The *Overview* tab shows *Key Details* for the asset:
+
+[%header,cols="1,3"]
+|===
+| Field | Description
+| *Catalog Source Name* | Name of the catalog source in CDGC.
+| *Catalog Source Type* | Type of the asset in CDGC.
+| *Source* | Source system that the catalog source represents.
+| *Source Owner* | Owner of the source in CDGC.
+| *Last Updated* | Date and time when the asset was last updated.
+| *Reference* | Reference for the asset in CDGC, if one is available.
+|===
+
+== Explore the Hierarchy Tab
+
+The *Hierarchy* tab shows the asset as a tree, from the catalog source down to its databases, schemas, and tables. A summary above the tree shows the number of tables and the number of schemas they're spread across.
+
+. Select the *Hierarchy* tab.
+. To expand or collapse a level, click the arrow next to its name.
++
+The number next to an item is the count of its child items.
+. Review the columns of the tree:
++
+[%header,cols="1,3"]
+|===
+| Column | Description
+| *Name* | Name of the catalog source, database, schema, or table.
+| *Type* | Level in the hierarchy, such as *Catalog Source* or *Database*.
+| *Description* | Description from CDGC.
+| *Sensitivity* | Sensitivity level from CDGC: *Low*, *Medium*, or *High*.
+| *Glossary Terms* | Business glossary terms that CDGC applies to the item.
+|===
++
+A dash (*—*) means that CDGC supplied no value.
+
+== Ask About Data Assets with AI
+
+You can ask about data assets in natural language from the MuleSoft Agent, Slack, or a connected MCP client. For example:
+
+* _Which data assets contain PII?_
+* _Show the tables in the orders database._
+* _What glossary terms are applied to the customer schema?_
+
+The assistant focuses on one data asset at a time and can't change any metadata. It returns the asset's hierarchy, classifications, glossary terms, and PII status: *PII found*, *No PII*, *Unclassified* (CDGC hasn't classified the asset), or *Unknown*. See xref:ai-assistant-use.adoc[], xref:slack-integrate.adoc[], and xref:claude-desktop-connect.adoc[].
+
+[[troubleshoot]]
+== Troubleshoot Data Assets
+
+// TODO: Confirm that the UI messages quoted in this table match the GA UI.
+[%header,cols="1,2"]
+|===
+| Issue | What to do
+| The catalog shows *No Data found*.
+| No Informatica CDGC scanner has run successfully yet. From *Platform* > *Providers*, check the scanner's scan history for errors. See xref:scanners-view-details.adoc[].
+
+| The *Hierarchy* tab shows *No hierarchy available for this asset*.
+| CDGC didn't supply hierarchy metadata for the asset. Check the asset in Informatica CDGC, and then wait for the next scan.
+
+| The *Hierarchy* tab shows *This asset is missing required connection details, so its hierarchy cannot be displayed*.
+| The asset's connection details in CDGC are incomplete. Update the catalog source in Informatica CDGC, and then wait for the next scan.
+
+| Descriptions, sensitivity, or glossary terms are missing or out of date.
+| The catalog shows the metadata from the most recent scan. Update the metadata in Informatica CDGC, and then wait for the next scan or run the scanner again.
+|===
+
+== See Also
+
+* xref:scanners-add-from-providers.adoc[]
+* xref:scanners-prerequisites-reference.adoc[]
+* xref:scanners-manage.adoc[]
+* xref:services-view-details.adoc[]
+* xref:troubleshoot.adoc[]
+* xref:glossary.adoc[]

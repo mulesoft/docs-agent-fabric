@@ -32,12 +32,13 @@ Start with how the registry, agent actions, governance, and cost control fit tog
 | image::reuse::lm_explore_1.png[""]
 [.lm-bold]##Register Agentic Services##
 
-Catalog agents, MCP servers, and APIs from any provider or registry, add model proxies and gateways, and create MCP servers. Discover services with scanners.
+Catalog agents, MCP servers, and APIs from any provider or registry, add model proxies and gateways, and create MCP servers. Discover services and import data assets with scanners.
 
 - xref:registry-overview.adoc[]
 - xref:services-add-to-portfolio.adoc[Add Services to Your Portfolio]
 ** xref:services-connect-providers-to-add.adoc[Connect to Service Providers]
 ** xref:scanners-add-from-providers.adoc[Enable Automated Service Discovery]
+** xref:data-assets-view.adoc[View Data Assets in the Data Catalog]
 ** xref:services-register-manually.adoc[Register Services Manually]
 ** https://salesforce.vidyard.com/watch/SUqMBGoqtj3yrXE68cET34[Video: Register Services in Your Portfolio]
 ** xref:instances-add.adoc[Create & Manage Instances of Services]
@@ -59,8 +60,8 @@ Make your existing APIs, applications, and agents available as tools. Start by e
 - xref:services-create-a2a-bridge.adoc[Make an Agent A2A Compliant with A2A Bridge]
 - xref:a2a-connector::index.adoc[Add A2A Support to a Mule App with A2A Connector]
 - xref:agent-network-home::index.adoc[Coordinate Services with Agent Networks]
-** xref:agent-network::agent-networks-overview.adoc[Build Agent Networks]
-** xref:agent-network::agent-network-publish.adoc[Publish Agent Network Projects to Exchange]
+** xref:2.0@agent-network::agent-network-overview.adoc[Build Agent Networks]
+** xref:2.0@agent-network::agent-network-publish.adoc[Publish Agent Network Projects to Exchange]
 - https://videos.mulesoft.com/watch/Dn9QXJKDzTxSJPNgra9LoM[Video: Expose APIs and MCPs Using MCP Bridge]
 
 |===
