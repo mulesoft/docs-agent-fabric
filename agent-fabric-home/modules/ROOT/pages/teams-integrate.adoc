@@ -127,7 +127,7 @@ You return to *Notifications* > *Settings*. The *Teams Setup* section shows *Not
 [[approve-app]]
 === (2) Approve and Publish the App in Microsoft Teams Admin Center
 
-After the app is submitted for review, a Microsoft admin approves and publishes it so users in your organization can add it.
+After the MuleSoft for Teams app is submitted for review, a Microsoft admin approves and publishes it so users in your organization can add it.
 
 . Log in to Microsoft Teams admin center.
 . Go to *Teams apps* > *Manage apps*.
