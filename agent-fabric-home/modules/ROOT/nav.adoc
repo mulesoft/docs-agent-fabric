@@ -12,6 +12,7 @@
 * xref:registry-overview.adoc[Populate Your Portfolio]
   ** xref:scanners-add-from-providers.adoc[]
      *** xref:scanners-prerequisites-reference.adoc[]
+     *** xref:scanners-scan-multiple-accounts.adoc[]
      *** xref:scanners-view-details.adoc[]
      *** xref:scanners-manage.adoc[]
      *** xref:providers-manage.adoc[]

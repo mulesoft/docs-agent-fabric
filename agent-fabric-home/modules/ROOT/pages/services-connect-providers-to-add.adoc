@@ -8,7 +8,7 @@ Start the flow from *Home* or from a specific catalog in *Portfolio*. To see how
 
 [NOTE]
 ====
-Amazon, Microsoft, and HashiCorp use this same *Connect to a Provider* flow to register an external vault (AWS Secrets Manager, Microsoft Azure Key Vault, or HashiCorp Vault). A vault syncs secret metadata rather than discovering services, so it doesn't create a scanner or register anything in a *Portfolio* catalog. For the vault registration flow, see xref:vaults-manage.adoc[].
+Amazon, Microsoft, and HashiCorp use this same *Connect to Provider* flow to register an external vault (AWS Secrets Manager, Microsoft Azure Key Vault, or HashiCorp Vault). A vault syncs secret metadata rather than discovering services, so it doesn't create a scanner or register anything in a *Portfolio* catalog. For the vault registration flow, see xref:vaults-manage.adoc[].
 ====
 
 == Before You Begin

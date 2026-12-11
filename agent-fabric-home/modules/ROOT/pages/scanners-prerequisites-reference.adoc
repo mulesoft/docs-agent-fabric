@@ -44,6 +44,14 @@ a|
 
 *Setup:* Agents must have an alias linked to a version and an invocable URL
 
+*Multi-account scan (optional):*
+
+* The access key's IAM user or role: `sts:AssumeRole` on the hub role
+* Hub role: `sts:AssumeRole` on the spoke role in each target account, plus `organizations:ListAccounts` if you leave *Account IDs* empty for auto-discovery
+* Spoke role, with the same name in each account to scan: the permissions listed here, and a trust policy that requires the external ID
+
+For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
+
 | Amazon Bedrock AgentCore Runtime
 | Agent
 a|
@@ -62,6 +70,14 @@ a|
 * `bedrock:ListAgents`
 
 *Setup:* Agents must be published with an active endpoint/version
+
+*Multi-account scan (optional):*
+
+* The access key's IAM user or role: `sts:AssumeRole` on the hub role
+* Hub role: `sts:AssumeRole` on the spoke role in each target account, plus `organizations:ListAccounts` if you leave *Account IDs* empty for auto-discovery
+* Spoke role, with the same name in each account to scan: the permissions listed here, and a trust policy that requires the external ID
+
+For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
 
 | Anthropic Claude Managed Agents
 | Agent
@@ -135,6 +151,11 @@ If the security role doesn't have `Read` permission on the `systemuser` table, t
 
 *Setup:* App added as an Application User in Power Platform; scope set to Dataverse environment URL, `https://<org-id>.crm.dynamics.com`
 
+*Multi-environment scan (optional):* Leave the scope empty to discover all enabled Power Platform environments the app can see. Add the app as an Application User with the Copilot Studio Scanner role in each environment to scan; the scanner skips environments where it isn't one. For details, see xref:scanners-scan-multiple-accounts.adoc#copilot-studio-multi-environment[].
+
+// TODO(W-24282719): Add the Entra ID directory role or API permission the app needs to list
+// Power Platform environments for auto-discovery.
+
 For setup steps, see xref:scanners-add-from-providers.adoc#scanner-oauth-authorization[Scanner OAuth Authorization].
 
 | Microsoft Foundry
@@ -147,6 +168,11 @@ a|
 *Role:* Azure AI Developer
 
 *Setup:* Project endpoint URLs (discovery is project-specific)
+
+*Multi-subscription scan (optional):* Leave the project endpoint URLs empty to discover projects across all enabled subscriptions the service principal can access. Requires the Reader role on each subscription to scan, plus the Azure AI Developer role on each project. For details, see xref:scanners-scan-multiple-accounts.adoc#foundry-multi-subscription[].
+
+// TODO(W-24282719): Confirm the scope for the Azure AI Developer role assignment when projects
+// are auto-discovered, and update "discovery is project-specific" above if auto-discovery ships.
 
 | Salesforce Agentforce
 | Agent
@@ -182,12 +208,23 @@ a|
 a|
 *Credentials:* Access key ID and secret access key; AWS region
 
-*Permissions:* IAM read-only policy for API Gateway:
+*Permissions:* IAM read-only policy for API Gateway, `apigateway:GET`, on the AWS account that owns the APIs:
 
-* *Read permission:* `apigateway:GET`
-* *Read action group:* `apigateway:GET*` on REST and HTTP API resources
-* *Resource scope (REST APIs):* `arn:aws:apigateway:{region}::/restapis/*`
-* *Resource scope (HTTP APIs):* `arn:aws:apigateway:{region}::/apis/*`
+* *REST APIs:* `arn:aws:apigateway:{region}::/restapis*`
+* *HTTP APIs:* `arn:aws:apigateway:{region}::/apis*`
+* *Custom domain URLs (REST and HTTP APIs):* `arn:aws:apigateway:{region}::/domainnames*`
+
+Granting `apigateway:GET` on `arn:aws:apigateway:*::/*` covers all three. You need the permissions only for the API types you select in *API Types* (*REST APIs*, *HTTP APIs*, or both). If a permission is missing for a selected type, *Test Connection* fails. During a scan, an API type that can't be read produces a warning and a partial scan, which doesn't remove already-published APIs.
+
+For a single account scan, the access key's user or role is in the account that owns the APIs, in the region you select in *AWS Region*. *Test Connection* calls `apigateway:GET` and shows the AWS error, such as `AccessDenied`, when the call is denied. A successful test doesn't confirm the other permissions.
+
+*Multi-account scan (optional):*
+
+* The access key's IAM user or role: `sts:AssumeRole` on the hub role
+* Hub role: `sts:AssumeRole` on the spoke role in each target account, plus `organizations:ListAccounts` if you leave *Account IDs* empty for auto-discovery
+* Spoke role, with the same name in each account to scan: `apigateway:GET` on `/restapis*`, `/apis*`, and `/domainnames*` for the API types you select, and a trust policy that requires the external ID
+
+For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
 
 *Write scope (policy apply):* IAM write permissions for API Gateway, in addition to the read permissions. The connected account must be able to read, change, and deploy the API:
 
@@ -271,6 +308,14 @@ a|
 * `bedrock-agentcore:InvokeAgentRuntime`
 
 *Policy read permissions:* Runtime read actions, including `bedrock-agentcore:ListAgentRuntimes` and `bedrock-agentcore:GetAgentRuntime`
+
+*Multi-account scan (optional):*
+
+* The access key's IAM user or role: `sts:AssumeRole` on the hub role
+* Hub role: `sts:AssumeRole` on the spoke role in each target account, plus `organizations:ListAccounts` if you leave *Account IDs* empty for auto-discovery
+* Spoke role, with the same name in each account to scan: the permissions listed here, and a trust policy that requires the external ID
+
+For details, see xref:scanners-scan-multiple-accounts.adoc#aws-multi-account[].
 
 | Azure API Management MCP Server
 | MCP
