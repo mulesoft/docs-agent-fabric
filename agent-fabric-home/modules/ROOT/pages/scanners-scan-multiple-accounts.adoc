@@ -49,13 +49,6 @@ You leave the target list empty. The scanner finds every account, environment, o
 
 Auto-discovery attempts every target that the credential can see, including targets where it isn't authorized to read agents. If your credential can see many targets but reads agents in only a few, scans take longer. To keep scans fast, list specific targets, or limit what the credential can see in the provider.
 
-// TODO(W-24282719): Confirm whether the scanner picks up new accounts, environments, or
-// subscriptions automatically on later scheduled runs when it uses auto-discovery.
-
-// TODO(W-24282719): Confirm whether you can change the scan type, accounts, or regions after you
-// create the scanner (Settings tab). If yes, document in scanners-manage.adoc and
-// scanners-view-details.adoc.
-
 === Skipped Targets and Partial Scans
 
 If the scanner can't access a target, it skips that target and continues with the rest:
@@ -65,11 +58,6 @@ If the scanner can't access a target, it skips that target and continues with th
 * The scanner retries targets that return rate-limiting errors. It doesn't retry targets that return permission errors, because those errors don't resolve until you fix the permissions in the provider.
 
 To find skipped targets, check the scan's *Activity Log*. For more information, see xref:scanners-view-details.adoc[].
-
-// TODO(W-24282719): Confirm the user-facing status label for a partial scan (backend status is
-// PARTIALSUCCESS) and whether skipped targets appear anywhere other than the Activity Log.
-// The Microsoft engineering doc describes this behavior for Copilot Studio and Foundry. Confirm
-// that AWS multi-account scans behave the same way.
 
 [[aws-multi-account]]
 == Scan Multiple AWS Accounts
@@ -95,8 +83,6 @@ For Amazon API Gateway, policy write isn't supported on APIs discovered through 
 +
 Grant the spoke role the scanner permissions for your platform, the same permissions a single account scan needs. See your platform's entry in xref:scanners-prerequisites-reference.adoc[].
 +
-// TODO(W-24282719): Confirm whether the PRD recommends deploying spoke roles with
-// AWS CloudFormation StackSets, and whether MuleSoft provides a template.
 . In each spoke role's trust policy, trust the hub role and require your external ID.
 +
 // TODO(W-24282719): Verify this example trust policy with engineering before publishing.
@@ -134,7 +120,6 @@ Grant the spoke role the scanner permissions for your platform, the same permiss
 * To scan specific regions, select one or more regions.
 * To scan only the hub's region, leave the field empty.
 . In *AWS Region*, select the region.
-+
 . For Amazon API Gateway, select the API types to scan in *API Types*.
 . Click *Test Connection* and confirm the connection succeeds.
 +
@@ -167,15 +152,6 @@ If the app isn't an Application User in an environment, the scanner skips that e
 * To scan one environment, enter its Dataverse environment URL.
 * To use auto-discovery, leave the field empty.
 . To scan more than one Microsoft tenant, enter each tenant ID in *Tenant ID*.
-+
-// TODO(W-24282719): Confirm how to enter several tenant IDs (one field, comma-separated, or
-// press Enter after each), and whether the app registration must be multi-tenant and consented
-// in each tenant.
-
-// TODO(W-24282719): Confirm that auto-discovery works only with the OAuth (client credentials)
-// scheme. Scope is required for OAuth (Authorization Code), so that scheme seems to support a
-// single environment only.
-// TODO(W-24282719): Confirm whether Scope accepts more than one Dataverse URL.
 
 During auto-discovery, the scanner scans only environments that are enabled and that have a Dataverse database. In each environment, it discovers only published copilots and skips Microsoft system bots.
 
@@ -203,8 +179,6 @@ The scanner discovers only subscriptions where the service principal has a role 
 . Choose the projects to scan in *Project Endpoint*:
 * To scan a specific project, enter its project endpoint URL.
 * To use auto-discovery, leave the field empty.
-
-// TODO(W-24282719): Confirm whether Project Endpoint accepts more than one URL.
 
 During auto-discovery, the scanner scans only enabled subscriptions and only Azure AI Services and Azure OpenAI resources that have an endpoint.
 

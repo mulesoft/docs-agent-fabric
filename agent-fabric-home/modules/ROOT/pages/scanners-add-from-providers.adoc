@@ -146,7 +146,6 @@ To authorize the connection:
 *** *Client ID*: OAuth 2.0 client ID from your Azure app registration.
 *** *Client Secret*: OAuth 2.0 client secret from your Azure app registration.
 *** *Scope*: Dataverse environment URL, for example, `https://<your-environment>.api.crm.dynamics.com`. Required for *OAuth (Authorization Code)*; optional for *OAuth*. With *OAuth*, leave *Scope* empty to scan all the Power Platform environments the app can access. See xref:scanners-scan-multiple-accounts.adoc#copilot-studio-multi-environment[].
-// TODO(W-24282719): Confirm that an empty Scope triggers multi-environment auto-discovery.
 ** For *Google Vertex AI*:
 +
 *** *GCP Project ID*: Google Cloud project ID that hosts the Vertex AI resources. Required for *Service Account Key*.
@@ -174,9 +173,6 @@ The Amazon API Gateway scanner discovers, imports, and syncs REST and HTTP APIs 
 The scanner skips WebSocket APIs.
 
 New connections scan both types by default. Connections created before *API Types* was available scan REST APIs only until you select *HTTP APIs*. REST APIs that those connections already discovered keep their asset IDs and behavior.
-
-// TODO(W-24282719): Confirm where to select HTTP APIs on an existing connection (for example,
-// the scanner's Settings tab or the provider connection) and document the steps there.
 
 === Add an Amazon API Gateway Scanner
 
@@ -214,9 +210,6 @@ Policies on HTTP APIs are read-only. Policy write supports REST APIs only. See x
 
 If the scanner can't read an HTTP API, for example because its contract export fails or the `/apis*` permission is missing, the scan records a warning and completes as partial. A partial scan never removes assets, so APIs already published to Exchange stay there. Check the scan's *Activity Log* for the warning. See xref:scanners-view-details.adoc[].
 
-// TODO(W-24282719): Partial-scan behavior for HTTP APIs is covered by unit tests but hasn't been
-// observed against a real AWS account. Confirm the user-facing status label and where the
-// warning appears.
 
 [[kong-gateway-scanner]]
 == Kong Gateway Scanner
@@ -294,7 +287,7 @@ Regardless of entry point, adding a scanner establishes trust and scope. You spe
 
 Amazon (AWS) and Microsoft scanners can also cover more than one account, tenant, environment, or subscription:
 
-* *Amazon Bedrock*, *Amazon Bedrock AgentCore Runtime (Agents)*, *Amazon Bedrock AgentCore Runtime (MCP)*, and *Amazon API Gateway*: Under *Scan Type*, select *Multiple accountsz*.
+* *Amazon Bedrock*, *Amazon Bedrock AgentCore Runtime (Agents)*, *Amazon Bedrock AgentCore Runtime (MCP)*, and *Amazon API Gateway*: Under *Scan Type*, select *Multiple accounts*.
 * *Microsoft Copilot Studio*: Leave *Scope* empty, or enter more than one tenant ID.
 * *Microsoft Foundry*: Leave *Project Endpoint* empty.
 
