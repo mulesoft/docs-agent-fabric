@@ -996,7 +996,7 @@ Reference types used in the Registry section have these properties.
 [[context-section]]
 == Context Section
 
-This section is for reusable entities scoped to the graphs defined in the `agent-network.yaml` file. It holds definitions that are used by the document (for example, connections, policies) but are not published to the agent registry. 
+This section is for reusable entities scoped to the graphs defined in the `agent-network.yaml` file. It holds definitions that are used by the document (for example, connections, policies) but are not published to the agent registry. By default, these entities are available only to the project that defines them. To let other agent network projects reuse a connection, set `access: shared` on the connection. See <<shared-connections,Shared Connections>>.
 
 *Example*
 
@@ -1144,6 +1144,11 @@ The runtime adds the `/v1/messages` path to the Anthropic URL and the `/anthropi
 |`SecretRef`. See <<reference-types,Reference Types>>.
 |
 
+|`access`
+|Whether other agent network projects can reference this connection. Set to `shared` to let projects that depend on this project reference the connection. The default is `internal`. See <<shared-connections,Shared Connections>>.
+|`shared` or `internal`
+|No
+
 |`card`
 |Configuration for fetching the target agent's agent card. Valid only when `kind` is `a2a`. See <<a2a-connection-card,A2A Connection Card>>.
 |Object
@@ -1182,6 +1187,25 @@ context:
 ----
 
 You can attach policies to connection objects by referencing their policy identifier or by defining an inline policy binding. See the <<policies,policies object>> for field definitions.
+
+[[shared-connections]]
+==== Shared Connections
+
+Set `access: shared` on a connection to let other agent network projects reference it. The default value is `internal`, which keeps the connection available only to the project that defines it.
+
+[source,yaml]
+----
+context:
+  connections:
+    slack_mcp:
+      access: shared
+      kind: mcp
+      ref:
+        name: slack-mcp
+      url: https://mcp.example.com/slack
+----
+
+A consuming project references a shared connection from Agent Script by using the producer project's `assetId` in the `target` URI, for example `mcp://<assetId>/slack_mcp`. The producer project must be listed in the `dependencies` of the consuming project's `exchange.json`. For the complete procedure and URI forms, see xref:agent-network-define-specification.adoc#share-connections[Share Connections Across Agent Network Projects].
 
 [[a2a-connection-card]]
 ==== A2A Connection Card
@@ -2330,7 +2354,7 @@ These key-value pairs are important for your agent network configuration:
 
 * groupId: ID of the Anypoint business group that owns your agent network and all the assets derived from it.
 * assetId: Unique identifier for the agent network project.
-* dependencies: Existing assets that this network needs to reference. The `groupId` and `version` values for platform-provided LLM assets, such as `anthropic` and `bedrockanthropic`, vary by environment. Use the values for your environment.
+* dependencies: Existing assets that this network needs to reference. The `groupId` and `version` values for platform-provided LLM assets, such as `anthropic` and `bedrockanthropic`, vary by environment. Use the values for your environment. To reference a shared connection from another agent network project, add that project as a dependency. See xref:agent-network-define-specification.adoc#use-a-shared-connection[Use a Shared Connection].
 * variables: Nested in the metadata section, defines all the variables whose values shouldn't be hardcoded in the `agent-network.yaml` file. Enter these values when publishing the agent network. Each variable has a description value, a default value, and a secret value that indicates whether it's treated as sensitive or not.
 +
 The `anthropic.url` and `bedrock.url` variables supply the URLs used by the corresponding LLM connections in `agent-network.yaml`. Add the Anthropic API key as a secret variable. Amazon Bedrock uses AWS Signature Version 4 authentication, so add the `bedrock.awsAccessKeyId` and `bedrock.awsSecretAccessKey` variables as secrets, and set `bedrock.awsRegion` to the Region of your Bedrock endpoint.

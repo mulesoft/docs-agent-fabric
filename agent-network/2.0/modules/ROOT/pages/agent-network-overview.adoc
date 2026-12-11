@@ -45,7 +45,7 @@ This structure allows brokers to apply high-level LLM intelligence where complex
 
 Agent networks use LLMs for reasoning and planning and integrate with Anypoint Connector for MCP (Model Context Protocol) and Anypoint Connector for Agent2Agent (A2A) communication.
 
-You define a broker and its nodes in Agent Script. Nodes connect in a graph so each path runs in a specific order and can combine deterministic steps with LLM reasoning. After you publish the agent network, brokers appear as specialized agents in Anypoint Exchange, and other brokers can reuse them. Agents and MCP servers can be defined in this project or referenced from another agent network or elsewhere in your company.
+You define a broker and its nodes in Agent Script. Nodes connect in a graph so each path runs in a specific order and can combine deterministic steps with LLM reasoning. After you publish the agent network, brokers appear as specialized agents in Anypoint Exchange, and other brokers can reuse them. Agents and MCP servers can be defined in this project or referenced from another agent network or elsewhere in your company. A project can also share its connections so that other agent network projects reuse them instead of defining their own. See xref:agent-network-define-specification.adoc#share-connections[Share Connections Across Agent Network Projects].
 
 include::partial$af-shared.adoc[tags="agent-support"]
 

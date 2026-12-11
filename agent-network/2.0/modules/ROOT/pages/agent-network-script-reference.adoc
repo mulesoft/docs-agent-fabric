@@ -223,7 +223,7 @@ subagent accountUpdate:
 [[llm-section]]
 === LLM Section
 
-The `llm` element is where you define the LLMs to use for reasoning and generation. Each `target` must use the `llm://` URI scheme so the runtime binds to the correct governed connection.
+The `llm` element is where you define the LLMs to use for reasoning and generation. Each `target` must use the `llm://` URI scheme so the runtime binds to the correct governed connection. A `target` can also reference an LLM connection that another agent network project shares. See <<shared-connection-targets,Action Definitions>>.
 
 *Example*
 
@@ -423,6 +423,25 @@ NOTE: Authentication isn't configured in the `.agent` file. Configure it on the 
 === Action Definitions
 
 You define A2A and MCP actions in Agent Script under the top-level `actions` block. Each action `target` uses a URI whose scheme is the underlying protocol (for example `a2a://` or `mcp://`), so the runtime can route the connection correctly.
+
+[[shared-connection-targets]]
+A `target` can also reference a connection that another agent network project shares. Include the producer project's `assetId`, and its `groupId` if it belongs to a different business group, in the URI path:
+
+[%header,cols="2,3"]
+|===
+|Target URI |Connection Location
+
+|`mcp://<connection-name>`
+|A connection defined in this project.
+
+|`mcp://<assetId>/<connection-name>`
+|A shared connection in a producer project in the same business group.
+
+|`mcp://<groupId>/<assetId>/<connection-name>`
+|A shared connection in a producer project in a different business group.
+|===
+
+The same forms apply to the `a2a://` and `llm://` schemes. For the complete procedure, see xref:agent-network-define-specification.adoc#share-connections[Share Connections Across Agent Network Projects].
 
 ==== A2A Actions
 

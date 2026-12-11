@@ -305,6 +305,86 @@ Error codes are grouped into ranges by area:
 ** *What it means:* The Java executable under `JAVA_HOME` couldn't be launched.
 ** *How to fix:* Point `JAVA_HOME` to a valid JDK installation that contains `bin/java`.
 
+* *Code:* 1065
+** *Name:* `malformedConnectionUri`
+** *What it means:* A connection URI isn't a local name, a same-business-group `assetId/element`, or a cross-business-group `groupId/assetId/element`.
+** *How to fix:* Use `kind://<name>`, `kind://<assetId>/<element>`, or `kind://<groupId>/<assetId>/<element>`. See xref:agent-network-define-specification.adoc#use-a-shared-connection[Use a Shared Connection].
+
+* *Code:* 1066
+** *Name:* `selfReferencedExternalConnection`
+** *What it means:* A qualified connection URI points at this project.
+** *How to fix:* Use the local form `kind://<element>` for a connection defined in this project.
+
+* *Code:* 1067
+** *Name:* `externalConnectionNotDeclared`
+** *What it means:* The connection URI names a producer project that isn't in the `dependencies` of `exchange.json`.
+** *How to fix:* Add the producer project as a dependency in `exchange.json`.
+
+* *Code:* 1068
+** *Name:* `externalConnectionDependencyNotFetched`
+** *What it means:* The producer project is declared as a dependency, but its agent network definition isn't downloaded.
+** *How to fix:* Run the build so that project dependencies are downloaded, and then retry.
+
+* *Code:* 1069
+** *Name:* `externalConnectionNoSharedConnections`
+** *What it means:* The producer project doesn't define any connections.
+** *How to fix:* Publish a producer project version that defines the shared connection, or fix the URI.
+
+* *Code:* 1070
+** *Name:* `externalConnectionElementNotFound`
+** *What it means:* The named connection doesn't exist in the producer project.
+** *How to fix:* Use the connection name from the producer project's `context.connections`.
+
+* *Code:* 1071
+** *Name:* `externalConnectionKindMismatch`
+** *What it means:* The connection's `kind` in the producer project doesn't match the scheme in the URI.
+** *How to fix:* Reference the connection with the scheme that matches its `kind` in the producer project. For example, use `mcp://` for a connection with `kind: mcp`.
+
+* *Code:* 1072
+** *Name:* `externalConnectionNotShared`
+** *What it means:* The connection in the producer project doesn't set `access: shared`.
+** *How to fix:* Set `access: shared` on the connection in the producer project, and then republish the producer project.
+
+* *Code:* 1073
+** *Name:* `externalConnectionDependencyUnparseable`
+** *What it means:* The downloaded producer project's agent network YAML can't be parsed.
+** *How to fix:* Rebuild to download the dependency again, or fix the published asset.
+
+* *Code:* 1074
+** *Name:* `externalConnectionMissingRef`
+** *What it means:* The connection in the producer project has no `ref.name`.
+** *How to fix:* Fix the connection definition in the producer project.
+
+* *Code:* 1075
+** *Name:* `externalConnectionIdCollision`
+** *What it means:* A local connection targets the same asset and element as a shared connection that your project references.
+** *How to fix:* Rename the local connection so that deployment and undeployment can't confuse the two.
+
+* *Code:* 1076
+** *Name:* `externalConnectionUnsafeCoordinates`
+** *What it means:* A dependency's `groupId`, `assetId`, or `version` isn't a single path segment.
+** *How to fix:* Use one path segment for each coordinate. A segment can contain `.` (for example, `com.example`). It can't be empty, `.`, or `..`, and it can't contain `/`, `\`, or a null character.
+
+* *Code:* 1077
+** *Name:* `externalConnectionDescriptorUnreadable`
+** *What it means:* A producer project's `exchange.json` couldn't be read when starting a local run.
+** *How to fix:* Rebuild the producer project, or fix its `exchange.json`, and then retry.
+
+* *Code:* 1078
+** *Name:* `externalConnectionUnsafeDependencyPath`
+** *What it means:* A dependency coordinate isn't a single path segment, or the dependency's `main` path points outside the dependency directory.
+** *How to fix:* Use one path segment for each coordinate. The `main` value can be a relative path inside the dependency, such as `src/agent-network.yaml`. It can't be an absolute path or use `..` to leave the dependency directory.
+
+* *Code:* 1079
+** *Name:* `connectionEnvNameCollision`
+** *What it means:* Two connection names become the same environment variable name after non-alphanumeric characters are replaced with `_`.
+** *How to fix:* Rename one connection so that its name stays unique. For example, a qualified URI `group/asset/conn` collides with a local connection named `group_asset_conn`.
+
+* *Code:* 1080
+** *Name:* `externalConnectionDependencyCycle`
+** *What it means:* A local run would include two versions of the same agent network project, such as a dependency that refers back to your project at a different version.
+** *How to fix:* Keep a single version of each agent network project in the dependency tree.
+
 [NOTE]
 ====
 *Code collision (1020–1024) — known defect.* Codes 1020 through 1024 are each assigned to *two* different errors: a broker-interface error and an MCP-introspection error. The `errorMessage` text identifies the error as either a broker-interface error or a `server.json` or MCP YAML error. Match the message instead of the number alone.
@@ -716,6 +796,21 @@ If the quota and node capacity are sufficient, check that the Runtime Fabric age
 ** *Name:* `outboundPolicyUpstreamLabelNotFound`
 ** *What it means:* An outbound policy was bound to a labeled upstream (`agent` or `card`) that API Manager didn't return.
 ** *How to fix:* Redeploy so upstreams and routing match the desired set. If the error persists, then open a support case with the `requestId`.
+
+* *Code:* 3076
+** *Name:* `externalConnectionNotDeployed`
+** *What it means:* A shared connection that your network references isn't deployed on this environment's egress gateway at the producer project version that your network was built against. The version must match exactly. This deployment doesn't create the producer project's connection.
+** *How to fix:* If nothing is deployed, rebuild and redeploy the producer project at the version listed in your `exchange.json` dependencies, on the same egress gateway, and then retry. If the error message names a different deployed version, update the dependency version in your `exchange.json` and rebuild, or redeploy the producer project at the version that your network depends on.
+
+* *Code:* 3077
+** *Name:* `externalConnectionOnDifferentGateway`
+** *What it means:* The shared connection is deployed, but on a different gateway and deployment target than this deployment.
+** *How to fix:* Redeploy the producer project on this deployment's egress gateway, or deploy your network to the producer project's deployment target.
+
+* *Code:* 3078
+** *Name:* `externalConnectionLookupFailed`
+** *What it means:* API Manager returned a 404 error while listing the API instances of the producer project's asset.
+** *How to fix:* Check that you selected the correct environment and that your account can list APIs. A 404 error doesn't mean that the producer project isn't deployed.
 
 [[gateway-setup-errors]]
 === Gateway Setup Errors

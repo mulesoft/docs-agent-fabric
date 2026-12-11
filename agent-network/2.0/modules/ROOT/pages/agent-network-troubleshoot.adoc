@@ -96,6 +96,18 @@ After any source file change, run the full pipeline:
 . Publish
 . Deploy
 
+[[shared-connection-not-deployed]]
+=== Error: Shared Connection Not Deployed (Errors 3076 and 3077)
+
+If your deployment fails with error `3076` or `3077`, a connection that your network references from another agent network project isn't deployed where your network expects it.
+
+* *Error 3076*: The producer project's connection isn't deployed in this environment at the version that your network depends on. The version must match exactly. To resolve this error, choose one of these options:
+** If the producer project isn't deployed, rebuild and redeploy it at the version listed in your `exchange.json` dependencies, on the same egress gateway as your network.
+** If the error message names a different deployed version, update the dependency version in your `exchange.json` and rebuild, or redeploy the producer project at the version that your network depends on.
+* *Error 3077*: The connection is deployed, but on a different gateway and deployment target than your deployment. Redeploy the producer project on your network's egress gateway, or deploy your network to the producer project's deployment target.
+
+For more information, see xref:agent-network-deploy-targets.adoc#deploy-shared-connections[Deploy a Network That Uses Shared Connections] and xref:agent-network-troubleshoot-errors.adoc#deploy-errors[Deploy Errors].
+
 [[asset-belongs-to-another-project-error-2006]]
 === Error: "Asset belongs to another project" (Error 2006)
 

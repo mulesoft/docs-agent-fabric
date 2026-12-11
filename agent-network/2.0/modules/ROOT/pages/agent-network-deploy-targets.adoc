@@ -63,7 +63,7 @@ Make sure you review the xref:agent-network-get-started.adoc#before-you-begin[pr
 Redeploying an agent network to a different target or gateway (for example, switching between a shared space and a private space, or changing to a different gateway) is not supported and fails with a Runtime Manager error. To deploy to a different target or gateway, first manually delete the existing Runtime Manager application, then redeploy.
 ====
 
-When you deploy your agent network, the system deploys one instance for each connection defined in your agent network. If your agent network contains brokers, the system deploys one instance per broker.
+When you deploy your agent network, the system deploys one instance for each connection defined in your agent network. If your agent network contains brokers, the system deploys one instance per broker. The system doesn't deploy connections that your network references from another project. For more information, see <<deploy-shared-connections,Deploy a Network That Uses Shared Connections>>.
 
 [[deploy-dev-agent]]
 == Deploy Your Network Using MuleSoft Vibes
@@ -100,6 +100,19 @@ Deploy your agent network instance to a CloudHub 2.0 space or Runtime Fabric tar
 
 Next, discover your agent network assets in *Agents & Tools* in Exchange, view your agent network in Agent Visualizer, apply a governance policy in API Manager, or monitor your agent network activity in Anypoint Monitoring.
 ====
+
+[[deploy-shared-connections]]
+== Deploy a Network That Uses Shared Connections
+
+If your agent network references connections that other agent network projects share, the system doesn't deploy those connections. Your network points to the connections that the producer projects already deployed. Before you deploy your network, make sure that each producer project meets these requirements:
+
+* The producer project is deployed in the same environment.
+* The deployed version of the producer project is the same version listed in the `dependencies` of your `exchange.json`. If the versions differ, update the dependency version and rebuild, or redeploy the producer project at the version that your network depends on.
+* The producer project's connection is deployed on the same egress gateway that you select for your network. If it's deployed on a different gateway, redeploy the producer project on your network's egress gateway, or deploy your network to the producer project's deployment target.
+
+When you undeploy your network, the system removes only the instances that your network deployed. It doesn't remove the shared connections that the producer projects deployed.
+
+If a deployment fails, see xref:agent-network-troubleshoot.adoc#shared-connection-not-deployed[Error: Shared Connection Not Deployed]. For more information about sharing connections, see xref:agent-network-define-specification.adoc#share-connections[Share Connections Across Agent Network Projects].
 
 [[undeploy-dev-agent]]
 == Undeploy Your Network Using MuleSoft Vibes
