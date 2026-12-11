@@ -144,6 +144,97 @@ You can also start the *Add Exchange Assets* flow without opening the canvas:
 
 After you add dependencies, their asset names are available as values in auto-completion menus in the code editor. For example, after you add `test-agent` to `exchange.json`, the value `test-agent` is available in auto-completion menus in `agent-network.yaml` when you reference an agent.
 
+[[share-connections]]
+== Share Connections Across Agent Network Projects
+
+By default, a connection that you define in `context.connections` is available only to the agent network project that defines it. To reuse a connection in other projects instead of defining it again, mark the connection as shared in the project that defines it (the producer project). Other agent network projects that depend on the producer project (consuming projects) can then reference the shared connection by its path.
+
+You can share connections of any kind: `mcp`, `a2a`, or `llm`.
+
+=== How Shared Connections Work
+
+* The producer project deploys the connection. A consuming project doesn't deploy its own copy. Instead, it points to the connection that the producer project deployed, so traffic from the consuming project goes to the producer project's deployed connection.
+* A consuming project uses the connection exactly as the producer project defines it. You can't override the connection's URL, authentication, or policies in the consuming project.
+* A connection is `internal` by default. You can reference only connections that the producer project explicitly marks as `shared`.
+* Sharing isn't transitive. A consuming project can't share a connection that it references from another project. To use the connection, a downstream project must depend on the producer project directly.
+
+[[share-a-connection]]
+=== Share a Connection
+
+In the producer project, set `access` to `shared` on the connection that you want other projects to use.
+
+. Open `agent-network.yaml` in the producer project.
+. In `context.connections`, add `access: shared` to the connection:
++
+[source,yaml]
+----
+context:
+  connections:
+    slack_mcp:
+      access: shared
+      kind: mcp
+      ref:
+        name: slack-mcp
+      url: https://mcp.example.com/slack
+----
+. Publish the producer project to Anypoint Exchange so that other projects can depend on it. See xref:agent-network-publish.adoc[].
+. Deploy the producer project. Consuming projects can deploy only after the producer project is deployed. See xref:agent-network-deploy-targets.adoc#deploy-shared-connections[Deploy a Network That Uses Shared Connections].
+
+[[use-a-shared-connection]]
+=== Use a Shared Connection
+
+In the consuming project, add the producer project as a dependency and reference the shared connection in your `.agent` file.
+
+. Open `exchange.json` in the consuming project and add the producer project to `dependencies`. Use the `groupId`, `assetId`, and `version` of the published producer project:
++
+[source,json]
+----
+"dependencies": [
+  {
+    "groupId": "<producer-groupId>",
+    "assetId": "<producer-assetId>",
+    "version": "1.0.0"
+  }
+]
+----
+. In the `/brokers` directory, open the `.agent` file for the broker that uses the connection and set the `target` of the action or LLM to the path of the shared connection:
++
+[source,yaml]
+----
+actions:
+   send_slack_message:
+     target: "mcp://<producer-assetId>/slack_mcp"
+     kind: "mcp:tool"
+     tool_name: "send-message"
+----
+
+Don't add the shared connection to `context.connections` in the consuming project.
+
+The path in the `target` URI determines where the connection is defined:
+
+[%header,cols="2,3"]
+|===
+|URI Form |Connection Location
+
+|`mcp://<connection-name>`
+|A connection defined in this project.
+
+|`mcp://<assetId>/<connection-name>`
+|A shared connection in a producer project that belongs to the same business group as this project.
+
+|`mcp://<groupId>/<assetId>/<connection-name>`
+|A shared connection in a producer project that belongs to a different business group. `<groupId>` is the business group ID of the producer project.
+|===
+
+In the table, `<assetId>` is the `assetId` of the producer project in its `exchange.json`, and `<connection-name>` is the name of the connection under `context.connections` in the producer project. The same forms apply to the `a2a://` and `llm://` schemes.
+
+If the build fails when you reference a shared connection, see xref:agent-network-troubleshoot-errors.adoc#build-errors[Build Errors]. For example, the build fails if the producer project isn't listed in `dependencies`, the connection doesn't exist in the producer project, or the connection isn't marked `access: shared`.
+
+=== Deploy and Test Shared Connections
+
+* To deploy to a remote target, deploy the producer project first. The producer project's deployed version must match the version in the consuming project's dependency, and both projects must use the same gateway. See xref:agent-network-deploy-targets.adoc#deploy-shared-connections[Deploy a Network That Uses Shared Connections].
+* To test locally, deploy the consuming project locally. The producer projects that it references start automatically. See xref:agent-network-local-deploy-and-test.adoc#shared-connections-local[Deploy and Test a Network That Uses Shared Connections].
+
 [[use-llm-proxy]]
 == Use an LLM Proxy in Your Agent Network
 
