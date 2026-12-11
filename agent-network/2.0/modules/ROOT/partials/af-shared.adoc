@@ -41,6 +41,7 @@ a|
 
 * Deploy API Proxies
 * Manage Policies
+* API Manager Environment Administrator
 
 |Exchange
 |Exchange Contributor

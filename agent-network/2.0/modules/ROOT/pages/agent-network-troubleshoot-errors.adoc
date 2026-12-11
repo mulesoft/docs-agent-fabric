@@ -717,6 +717,16 @@ If the quota and node capacity are sufficient, check that the Runtime Fabric age
 ** *What it means:* An outbound policy was bound to a labeled upstream (`agent` or `card`) that API Manager didn't return.
 ** *How to fix:* Redeploy so upstreams and routing match the desired set. If the error persists, then open a support case with the `requestId`.
 
+* *Code:* 3083
+** *Name:* `amclReconcileError`
+** *What it means:* API Manager couldn't reconcile one or more instances during the reconcile call. A `Forbidden` status for `/apimanager/api/v1/organizations/{orgId}/environments/{environmentId}/apis` means that your user doesn't have the *API Manager Environment Administrator* permission.
+** *How to fix:* Fix the instances and status reported in the message, and then redeploy. For a `Forbidden` status, assign the *API Manager Environment Administrator* permission to your user. See xref:agent-network-troubleshoot.adoc#api-manager-forbidden-error[Error: "API Manager could not reconcile the following instances: Forbidden"].
+
+* *Code:* 3084
+** *Name:* `amclReconcileParseError`
+** *What it means:* API Manager's reconcile response wasn't valid JSON.
+** *How to fix:* Retry the deploy. If the error persists, then it's a platform issue. See <<api-manager,API Manager>>.
+
 [[gateway-setup-errors]]
 === Gateway Setup Errors
 
@@ -1333,6 +1343,11 @@ Backs API-instance and connection creation or patching, policy application, and 
 ** *Status or symptom:* empty or invalid (code 3031)
 ** *Likely cause:* A transient error or a bad policy GAV.
 ** *Fix:* Retry the request. If the error persists, then verify the policy GAV.
+
+* *Operation:* Reconcile instances (deploy)
+** *Status or symptom:* *`403 Forbidden` for `/apimanager/api/v1/organizations/{orgId}/environments/{environmentId}/apis` (code 3083)*
+** *Likely cause:* Your user doesn't have the *API Manager Environment Administrator* permission.
+** *Fix:* Assign the *API Manager Environment Administrator* permission to your user, and then redeploy. See xref:agent-network-get-started.adoc#platform-requirements[Anypoint Platform Requirements and Permissions].
 
 * *Operation:* Delete instance (undeploy)
 ** *Status or symptom:* `404`

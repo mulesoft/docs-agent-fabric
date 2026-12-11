@@ -106,6 +106,28 @@ To resolve this conflict:
 * In `agent-network.yaml`, rename the conflicting asset to a unique name.
 * Check the other project referenced in the error to verify which assets it owns. If you own the conflicting project, remove or rename the asset in that project before you republish.
 
+[[api-manager-forbidden-error]]
+=== Error: "API Manager could not reconcile the following instances: Forbidden"
+
+If the deploy command fails during the deployment stage with this error, your Anypoint Platform user doesn't have the *API Manager Environment Administrator* permission.
+
+[source,text]
+----
+Error: Error while executing deployment stage: API Manager could not reconcile the following instances:
+    Forbidden
+
+      You don't have permission to access url: /apimanager/api/v1/organizations/{orgId}/environments/{environmentId}/apis
+----
+
+Agent network deployments require this permission. The CLI reports this failure with error code `3083`. See xref:agent-network-troubleshoot-errors.adoc#deploy-errors[Deploy Errors].
+
+To resolve this error:
+
+. Ask an Anypoint Platform administrator to assign the *API Manager Environment Administrator* permission to your user for the environment where you deploy the agent network.
+. Redeploy the agent network.
+
+For the full list of required permissions, see xref:agent-network-get-started.adoc#platform-requirements[Anypoint Platform Requirements and Permissions].
+
 === Error: CrashLoopBackOff or Exit 139 with No Clear Error
 
 If your deployment keeps restarting without a clear error, the broker is most likely crashing on a bad upstream connection before your agent network configuration is parsed. Common causes include:
