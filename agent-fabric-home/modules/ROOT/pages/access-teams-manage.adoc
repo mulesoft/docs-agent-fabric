@@ -1,1 +1,54 @@
 = Manage Teams in Agent Fabric
+:keywords: teams, create team, team hierarchy, team members, maintainer, member, team permissions, bulk edit permissions, access management, agent fabric
+
+Organization Administrators and Team Maintainers create and manage teams in Agent Fabric to group users and connected apps that require the same set of permissions across business groups and environments.
+
+== Before You Begin
+
+* Make sure you have the Organization Administrator permission or are a Maintainer of the target team. See xref:get-started.adoc#permissions[Permissions].
+* Make sure you can sign in to Agent Fabric. See xref:get-started.adoc#access-agent-fabric[Access Agent Fabric].
+
+== Create a Team
+
+Create top-level or child teams to organize users and connected apps into a permission hierarchy.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Teams* tab, review the existing hierarchy of parent and child teams, member counts, assigned permissions, and last modified dates.
+. Click *+ Create Team*.
+. Enter a *Team Name*, an optional description, and select a *Parent Team* if you are creating a child team.
+. Click *Create Team*.
+
+== Edit Team Details and Manage Members
+
+Update a team's name or parent team, and add or review team members and maintainers.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Teams* tab, click a team name to open its detail page.
+. To edit team metadata, click *Actions* and update the team's name or parent team.
+. To manage team membership, open the *Members* tab:
+.. Review the assigned users and connected apps and their team role, such as *Maintainer* or *Member*.
+.. Click *+ Add Member* to add users or connected apps to the team.
+
+== Assign Permissions to a Team
+
+Assign or bulk-edit permissions for a team across business groups and environments so all team members inherit the same access levels.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Teams* tab, click a team name.
+. Open the *Permissions* tab.
+. To assign an individual permission, click the dropdown in the row for a business group or environment and select an access level, such as *Manage*, *Create*, *View*, or *None*.
+. To bulk-edit permissions across multiple scopes:
+.. Select two or more business groups or environments.
+.. In the action bar that appears, select *Choose Permissions* and select the permission to update.
+.. Select *Choose Level* and select the target access level.
+.. Click *Apply*.
+
+== See Also
+
+* xref:access-idp-groups-map.adoc[]
+* xref:access-users-manage.adoc[]
+* xref:access-management::teams.adoc[]
+* xref:access-overview.adoc[]
