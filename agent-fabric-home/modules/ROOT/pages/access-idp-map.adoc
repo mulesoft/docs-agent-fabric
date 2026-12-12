@@ -1,0 +1,33 @@
+= Map Identity Provider Groups to Teams in Agent Fabric
+:keywords: idp groups, identity provider, map idp group, sso, single sign-on, teams, team membership, maintainer, member, external idp groups, access management, anypoint platform, agent fabric
+
+Organization Administrators map identity provider (IdP) groups to teams in Agent Fabric so that single sign-on (SSO) users join the mapped team as a member or maintainer when they sign in. Mapping IdP groups keeps team membership in sync with your IdP.
+
+== Before You Begin
+
+* Make sure you have the Organization Administrator permission. See xref:get-started.adoc#permissions[Permissions].
+* Make sure you can sign in to Agent Fabric. See xref:get-started.adoc#access-agent-fabric[Access Agent Fabric].
+* Make sure you have an identity provider created in Anypoint Platform. 
++
+If you haven't configured an identity provider, click the *Anypoint Platform* link in the informational banner at the top of the tab to set up your IdP connection.
++
+For more information, see xref:access-management::external-identity-index.adoc[Managing External Identity Providers in Anypoint Platform]. 
+
+== Map an IdP Group
+
+Map external Identity Provider groups to MuleSoft teams so SSO users automatically receive the appropriate team memberships and permissions when they log in. 
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *External IdP Groups* tab, click *+ Add IdP Group*.
+. In *IdP Group* enter or select the information for the IdP group.
+.. *Group Name*: Enter the IdP group name exactly as it appears in your identity provider.
+.. *Provider Name*: Select the provider, for example, Okta.
+.. *Team*: Select the target team to map the group to.
+. Click *Add*.
+
+== See Also
+
+* xref:access-teams-manage.adoc[]
+* xref:access-management::external-identity-index.adoc[]
+* xref:access-management::index.adoc[]

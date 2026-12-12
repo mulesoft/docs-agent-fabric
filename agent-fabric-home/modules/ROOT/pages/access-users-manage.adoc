@@ -1,0 +1,68 @@
+= Manage Users and Permissions in Agent Fabric
+:keywords: users, invite users, user permissions, permissions matrix, bulk edit permissions, inherited permissions, portfolio, governance, runtime, access management, agent fabric
+
+Organization Administrators manage user accounts, team memberships, and granular permissions across business groups and environments in Agent Fabric.
+
+== Before You Begin
+
+* Make sure you have the Organization Administrator permission. See xref:get-started.adoc#permissions[Permissions].
+* Make sure you can sign in to Agent Fabric. See xref:get-started.adoc#access-agent-fabric[Access Agent Fabric].
+
+== Invite Users to Your Organization
+
+Invite new members to your Agent Fabric organization so they can sign in and access assigned resources.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Users* tab, click *Invite Users*.
+. Enter the email addresses and required details for the users you want to invite, and click *Send Invitation*.
+
+== Search, Filter, and Edit User Profiles
+
+View user status, update profile details, and manage team memberships.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Users* tab, locate a user by searching by name or email address, or by filtering by status (*Enabled*, *Disabled*, *Invited*, or *Deleted*).
+. Click a user's name to open their profile page.
+. Update user details or team assignments as needed:
+.. Edit the user's *First Name*, *Last Name*, or *Email* address.
+.. Review security and activity metadata, including multi-factor authentication (MFA) status, IP restriction exemptions, creation date, last login, and identity provider.
+.. In the team memberships section, view the teams the user belongs to and their role (such as *Member*), or click *+ Add to Team* to assign the user to additional teams.
+
+== Assign Permissions to a User
+
+Assign permissions to individual users across business groups and environments using the permissions table on their user profile.
+
+Permissions are organized by *Business Group or Environment* (rows) and functional areas across *Portfolio*, *Governance*, and *Runtime* (columns), such as Scanners, Services, Governance Strategies, Governance Reports, and Instances.
+
+[NOTE]
+The permissions table shows permissions relevant to Agent Fabric. To view or manage all Anypoint Platform permissions for a user, click *View this User in Anypoint Platform* in the informational banner on the *Permissions* tab.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Users* tab, click a user's name, and open the *Permissions* tab.
+. In the row for a business group or environment, click the dropdown in a permission column and select an access level, such as *Manage*, *Create*, *View*, or *None*.
+
+
+== Bulk-Edit User Permissions
+
+Update a permission level across multiple business groups or environments at the same time on a user's profile.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Users* tab, click a user's name and open the *Permissions* tab.
+. Select the business groups or environments.
+. In the action bar that appears, select *Choose Permissions* and choose the permissions to update.
+. Select *Choose Level* and select the target access level.
+. Click *Apply*.
+
+== See Also
+
+* xref:access-teams-manage.adoc[]
+* xref:access-connected-apps-manage.adoc[]
+* xref:access-business-groups-view.adoc[]
+* xref:access-idp-groups-map.adoc[]
+* xref:access-management::managing-users.adoc[]
+* xref:access-management::permissions.adoc[]
+* xref:access-overview.adoc[]
