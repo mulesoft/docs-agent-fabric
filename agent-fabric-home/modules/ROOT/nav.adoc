@@ -9,6 +9,14 @@
 * xref:agent-fabric-release-notes.adoc[Release Notes]
 * xref:get-started.adoc[]
 
+* xref:access-overview.adoc[]
+ ** xref:access-users-manage.adoc[Manage Users and Permissions]
+ ** xref:access-teams-manage.adoc[Manage Teams]
+ *** xref:access-idp-groups-view.adoc[Map Identity Provider Groups to Teams]
+ ** xref:access-connected-apps-apps.adoc[Manage Connected Apps]
+ ** xref:access-business-groups-view.adoc[View Business Groups and Environments]
+
+
 * xref:registry-overview.adoc[Populate Your Portfolio]
   ** xref:scanners-add-from-providers.adoc[]
      *** xref:scanners-prerequisites-reference.adoc[]
