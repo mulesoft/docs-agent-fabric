@@ -1,0 +1,48 @@
+= Manage Connected Apps in Agent Fabric
+:keywords: connected apps, oauth, client credentials, grant types, scopes, client id, client secret, lifecycle, access management, agent fabric
+
+Organization Administrators register and manage Connected Apps in Agent Fabric to enable external applications to integrate with MuleSoft APIs and services using OAuth 2.0 or client credentials.
+
+== Before You Begin
+
+Before you create or manage connected apps, confirm that:
+
+* You have the Organization Administrator permission. See xref:get-started.adoc#permissions[Permissions].
+* You can log in to Agent Fabric. See xref:get-started.adoc#access-agent-fabric[Access Agent Fabric].
+
+== Create a Connected App
+
+Organization Administrators can register a new connected app, select its OAuth 2.0 grant types, and assign the minimum required scopes.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Connected Apps* tab, click *+ Create Connected App*.
+. Enter a *Name* for the application.
+. Select the application *Type*:
+.. *App acts on behalf of a user*: Authorized by a user to act on their behalf.
+.. *App acts on its own behalf (client credentials)*: Acts on its own behalf without impersonating a user. This option is usable only within your organization.
+. Select the *Business group* the application belongs to.
+. Select the allowed *Grant Types*, such as *Authorization Code*, *Password*, or *JWT Bearer*.
+. Enter the *Website URL* and configure any required *Redirect URLs*.
+. Under *Who Can Use This Application*, specify whether only members of your organization or all Anypoint Platform users can authorize the app.
+. Under *Scopes*, select the minimum business group or environment permissions the application requires, such as Catalog, Policies, Monitoring, or MCP.
+. Click *Create Connected App*.
+
+== View Credentials and Manage Connected App Lifecycle
+
+Organization Administrators can inspect a connected app's configuration and credentials, or disable an app when it is no longer needed.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Connected Apps* tab, click the name of an existing connected app.
+. Review or update the application settings:
+.. View the *Owner*, *Business group*, *Grant types*, and assigned *Scopes*.
+.. Under *Credentials*, copy the *Client ID* and *Client Secret* for your integration configuration.
+.. Click *Edit* to modify the connected app's settings.
+.. In *Lifecycle*, click *Disable Connected App* to block new token issuance (existing tokens remain valid until they expire).
+
+== See Also
+
+* xref:access-teams-manage.adoc[Manage Teams in Agent Fabric]
+* xref:access-management::connected-apps-overview.adoc[]
+* xref:access-management::connected-apps-developers.adoc[]

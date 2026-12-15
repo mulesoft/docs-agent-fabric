@@ -1,0 +1,41 @@
+= View Business Groups and Environments in Agent Fabric
+:keywords: business groups, environments, vcores, client id, client secret, root organization, child business groups, access management, agent fabric
+
+Organization Administrators can view business group details, including the owner, client ID, and client secret, and the environments in each business group, including type, vCores, and status. Use this information to verify how resources and access scopes are separated across departments, regions, or product lines.
+
+[NOTE]
+Business group and environment structures are read-only in Agent Fabric. To create or modify business groups or environments, use Anypoint Platform Access Management.
+
+== Before You Begin
+
+Before you view business groups and environments, confirm that:
+
+* You have the Organization Administrator permission. See xref:get-started.adoc#permissions[Permissions].
+* You can log in to Agent Fabric. See xref:get-started.adoc#access-agent-fabric[Access Agent Fabric].
+
+== View Business Group Details and Credentials
+
+Organization Administrators can inspect the root business group and any nested child business groups, including their owners and client credentials.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Business Groups* tab, review the root business group, nested child business groups, and the total count of *Environments* in each.
+. Click a business group name to open its detail page.
+. On the *Overview* tab, view the *Name*, *Parent Business Group*, *Owner*, *Business Group ID*, *Client ID*, and any *Child Business Groups*.
+. Optional: Click *Show Secret* next to *Client Secret* to reveal the business group's client secret.
+
+== View Environments in a Business Group
+
+Organization Administrators can check the environments associated with a business group, including their environment type, allocated vCores, and status.
+
+. Log in to Agent Fabric.
+. Click the gear icon (*Access Management*).
+. On the *Business Groups* tab, click a business group name.
+. Open the *Environments* tab.
+. Review the list of environments (for example, `design`, `sandbox`, or `prod`), their *Type*, allocated *vCores*, and *Status*.
+
+== See Also
+
+* xref:access-users-manage.adoc[Manage Users and Permissions in Agent Fabric]
+* xref:access-management::business-groups.adoc[]
+* xref:access-management::environments.adoc[]
