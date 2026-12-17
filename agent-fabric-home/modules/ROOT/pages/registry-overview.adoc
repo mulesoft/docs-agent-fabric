@@ -35,9 +35,23 @@ For more information, see xref:get-started.adoc#permissions[Agent Fabric Permiss
 After you log in, *Home* shows an overview of services discovered, consumed, and governed, as well as a list of scanners and actions to add a service.
 * *Portfolio*
 +
-Browse catalogs for *Agents*, *APIs*, *MCP Servers*, *Model Proxies*, *Data*, and *Gateways* in *Portfolio*. Each catalog lists the services that your team registered or imported. To find a specific service, use search and filters, and then select the service to view its details.
+Browse catalogs for *Agents*, *APIs*, *MCP Servers*, *Model Proxies*, *Data*, and *Gateways* in *Portfolio*. Each catalog lists the services that your team registered or imported. The *Agents*, *MCP Servers*, and *APIs* catalogs also include assets provided by MuleSoft, which are hidden by default. To find a specific service, use search and filters, and then select the service to view its details. See <<find-a-service>>.
 
 If you don't see an expected catalog or summary, confirm product access and permissions with your Anypoint Platform organization administrator. See xref:get-started.adoc#permissions[Agent Fabric Permissions] for more information.
+
+[[find-a-service]]
+== Find a Service
+
+. From *Portfolio*, select *Agents*, *MCP Servers*, or *APIs*.
+. To show assets provided by MuleSoft, turn on *Assets Provided by MuleSoft* in the toolbar.
++
+The switch is off by default. While it's off, *Provided by MuleSoft* doesn't appear in the *Organizations* filter, and if you haven't searched or applied a filter, an empty list shows *No assets yet*.
++
+Agent Fabric keeps your setting for each list while you move around the app. The setting resets when you sign out or reload the page.
+. To narrow the list, do any of these:
+* Search for a service.
+* Click *Filters*, and then select the filters to apply.
+. Select a service to open its detail page.
 
 == See Also
 

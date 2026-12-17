@@ -52,7 +52,7 @@ Each asset type has its own catalog: *Agents*, *MCP Servers*, *Model Proxies*, *
 [[registry]]
 === Registry
 
-Teams rebuild agents and tools that already exist when they can't find those assets. Besides your own agents, MCP servers, model proxies, APIs, and gateways, the catalog includes a curated set of public MCP servers from the Official MCP Registry and Informatica.
+Teams rebuild agents and tools that already exist when they can't find those assets. Besides your own agents, MCP servers, model proxies, APIs, and gateways, the catalog includes a curated set of public MCP servers from the Official MCP Registry and Informatica. These servers are hidden until you turn on *Assets Provided by MuleSoft* in the *MCP Servers* list. See xref:registry-overview.adoc#find-a-service[Find a Service].
 
 * Find and reuse registered agents, MCP servers, model proxies, APIs, and gateways.
 * See conformance status and instance health before you use an asset.
