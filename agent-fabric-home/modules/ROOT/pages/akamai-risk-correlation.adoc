@@ -76,6 +76,20 @@ With this order, the correlation policy adds correlation data to the response be
 
 For policy parameters and troubleshooting, see the https://docs.nonamesecurity.com/docs/mulesoft-omni-gateway-source-and-prevention-integration[Akamai documentation for the MuleSoft Omni Gateway integration^]. You need an Akamai account to view this documentation.
 
+=== Scope the Policy to Endpoint Types
+
+When you apply the *Akamai API Security (Omni Gateway)* policy as an automated policy, the policy forwards traffic for every endpoint type that its *Rule of application* covers. Endpoint types include HTTP, REST, WSDL, MCP, A2A, LLM, gRPC, GraphQL, and WebSocket. LLM and A2A traffic can contain prompts, responses, and A2A messages. Before Akamai receives this traffic, decide whether your data governance requirements allow Akamai to receive this traffic.
+
+To exclude sensitive endpoint types from the policy:
+
+. In Anypoint API Manager, open the automated policy, and then go to *Advanced Options*.
+. For *Rule of application*, select specific endpoint types instead of all endpoint types.
+. Deselect the endpoint types that you want to exclude, such as LLM and A2A, and then save the policy.
+
+API instances of an excluded endpoint type show *Not covered* for the policy, and the policy doesn't forward their traffic to Akamai. Findings for these instances don't appear in *Portfolio*.
+
+See xref:gateway::policies-automated-applying.adoc[].
+
 == Set Up Tenant Connectivity
 
 The integration uses a bidirectional sync between your MuleSoft tenant and your Akamai API Security tenant. You provision and configure both tenants. Each MuleSoft customer tenant (root organization) connects to one Akamai API Security tenant (for example, `<tenant>.nonamesec.com`).
