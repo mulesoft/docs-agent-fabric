@@ -52,6 +52,7 @@
 * xref:costs-manage.adoc[Control AI Costs]
  ** xref:model-proxy.adoc[Create and Manage Model Proxies]
    *** xref:model-proxy-create-model-proxy.adoc[]
+   *** xref:model-proxy-salesforce-llm-credentials.adoc[]
    *** xref:model-proxy-publish-custom-llm-metadata.adoc[]
    *** xref:model-proxy-policies.adoc[]
    *** xref:model-proxy-request.adoc[]
