@@ -1,0 +1,202 @@
+= A2A Bridge Troubleshooting and Limitations
+:keywords: a2a bridge, troubleshooting, limitations, authentication, agentforce, copilot studio, direct line, bypassUser, inbound authentication, agent fabric
+
+Review the limitations of each source platform, find reference information on authentication, policies, and platform behavior, and resolve issues that come up when you create or use an A2A bridge. To create a bridge, see xref:services-create-a2a-bridge.adoc[].
+
+[[known-limitations]]
+== Known Limitations
+
+A2A bridge behavior is constrained by what the source platform's API supports. Review the limitations for your source platform before you rely on a bridge in production.
+
+* *Transport*: Bridges expose a single A2A JSON-RPC interface. The derived card advertises this interface in its `supportedInterfaces`; other A2A transports aren't advertised.
+* *Task state durability*: Task lifecycle state is held in gateway memory and doesn't survive an Omni Gateway restart. After a restart, A2A operations such as `GetTask` and `ListTasks` can't return state for tasks created before the restart.
+
+Agentforce source agents have these additional limitations, which the derived agent card reflects:
+
+* *No asynchronous tasks*: Agentforce responds synchronously. Long-running tasks that exceed the gateway timeout fail. Use Agentforce agents for real-time, low-latency tasks, and orchestrate long-running work through a broker.
+* *No task subscription*: A2A resubscription isn't available. Streaming must be consumed on a single in-band connection.
+* *No push notifications*: The Agentforce API doesn't support push notifications.
+* *Limited input-required support*: Not all Agentforce agent types support the A2A `input-required` state, so some bridged agents can't pause a task to request additional input for human-in-the-loop interactions.
+* *Session lifecycle*: The bridge creates and manages Agentforce sessions automatically. Sessions time out on the Agentforce side; you don't manage them directly.
+
+Microsoft Copilot Studio source agents have these additional limitations, which the derived agent card reflects:
+
+* *Heuristic task lifecycle*: Copilot's Direct Line API is activity-based rather than task-based. The bridge infers A2A task state from Direct Line activities, so task completion and `input-required` transitions are best-effort.
+* *Conversation mapping*: The bridge maps Direct Line conversations to A2A `contextId` and `taskId` values. Conversations time out on the Copilot side; the bridge doesn't extend or manage them directly.
+* *No streaming*: The bridge polls Direct Line and returns complete replies, so `SendStreamingMessage` isn't available for Copilot Studio bridges.
+* *No task cancellation*: Copilot Studio doesn't support task cancellation, so the A2A `CancelTask` operation isn't available for Copilot Studio bridges.
+* *No push notifications*: The Direct Line API doesn't support push notifications.
+
+[[supported-methods]]
+== Supported A2A Methods
+
+These A2A methods are available, depending on the source platform:
+
+[cols="2,1,1", options="header"]
+|===
+| A2A method | Agentforce | Copilot Studio
+
+| `SendMessage`
+| Yes
+| Yes
+
+| `SendStreamingMessage`
+| Yes
+| No
+
+| `GetTask`
+| Yes
+| Yes
+
+| `ListTasks`
+| Yes
+| Yes
+|===
+
+[[authentication]]
+== Authentication and Identity
+
+[[auth-inbound]]
+=== Inbound Authentication
+
+Inbound authentication protects the bridge's consumer endpoint, and it's separate from the upstream credentials the bridge uses to call the source agent. Without an inbound authentication policy, anyone who can reach the endpoint can call the bridge and, through it, invoke the source agent.
+
+Inbound authentication also identifies the caller. When several users access the same bridge, each user's access stays scoped to their own tasks.
+
+For the supported methods, see xref:services-create-a2a-bridge.adoc#create-a2a-bridge[Create an A2A Bridge].
+
+[[auth-agentforce-credentials]]
+=== Agentforce Client ID and Client Secret
+
+In *Upstream Authentication*, use the values from your Salesforce Connected App:
+
+* *Client ID*: The Connected App's Consumer Key.
+* *Client Secret*: The Connected App's Consumer Secret.
+
+For how to retrieve these values, see https://developer.salesforce.com/docs/ai/agentforce/guide/agent-api-get-started.html#obtain-credentials[Obtain Credentials^] in the Salesforce Agentforce developer documentation.
+
+[[auth-obo]]
+=== On-Behalf-Of Authentication
+
+The bridge doesn't support on-behalf-of (OBO) authentication. It doesn't exchange tokens to propagate each end user's identity to Agentforce. Calls to Agentforce use the credentials that you configure in *Upstream Authentication*. For example, a Connected App that uses the client credentials flow runs as the app's Run As user.
+
+[[auth-bypass-user]]
+=== Agentforce bypassUser Field
+
+`bypassUser` is a field in the Agentforce extension that you send with an A2A request. It doesn't require a separate token. You send the same Bearer token either way. The value controls which user identity the Agentforce session runs as:
+
+* `false` (default): The session runs as the user in the token, which is the token's subject. The caller's user context is preserved.
+* `true`: The caller's user context is erased, and the session runs as the agent's default assigned user, typically a service account that an administrator defines. Use this value with the client credentials flow, where there's no end-user identity to run as.
+
+The agent type determines whether `true` works. An agent with a default assigned user, such as a service agent that uses client credentials, supports `true`. An employee agent has no default agent user and must always run as the calling user, so `true` causes an error. See <<troubleshoot-bypass-user>>.
+
+[[auth-copilot-identity]]
+=== Caller Identity in Copilot Studio
+
+The bridge doesn't pass the caller's identity to Copilot Studio. Copilot Studio sees the bridge, not the original caller. Enforce caller authorization at the gateway with the inbound authentication policy. See <<auth-inbound>>.
+
+Agents whose topics or actions require the end user to sign in don't work through the bridge.
+
+[[policies]]
+== Policies on a Bridge Instance
+
+You can apply governance policies, such as rate limiting and PII detection, to a bridge instance the same way you apply them to any other API behind Omni Gateway. See xref:policies-apply-manage.adoc[].
+
+Changing the policy chain can break the bridge, so follow these rules:
+
+* The Bridge policy must always be the last inbound policy in the chain.
+* Apply any policy that you add before the Bridge policy, never after it.
+* After you add a policy, confirm that the Bridge policy is still last, and test the instance before you use it.
+
+[[brokers]]
+== Brokers and Bridged Agents
+
+A broker calls a bridged agent through the bridge's A2A endpoint, the same way it calls any A2A-compliant agent. A broker reaches Agentforce through the bridge, not through the Agentforce native API. To build a broker, see xref:agent-network-home::index.adoc[Build Agent Networks].
+
+[[copilot-conversations]]
+== Copilot Studio Conversations
+
+A Copilot Studio bridge handles conversations as follows:
+
+* *Multi-turn conversations*: Calls that share a context ID reuse the same Direct Line conversation.
+* *Slow turns*: The bridge polls Direct Line until the turn completes or a configurable timeout elapses. If the agent hasn't answered in time, the task returns in the `submitted` state, and the client calls `GetTask` later to get the result. To change the timeout, update the instance's *Advanced* settings. See xref:services-create-a2a-bridge.adoc#update-instance[Update an A2A Bridge Instance].
+* *Attachments*: Send files as a URI reference or as inline Base64 content.
+
+[[native-a2a]]
+== Native A2A and the Bridge
+
+Copilot Studio's native A2A support doesn't always replace the bridge, because the two serve different callers. Native A2A requires callers to authenticate as a signed-in user. The bridge serves callers that invoke the agent under their own identity, such as a broker.
+
+* Use the bridge for service-to-service orchestration.
+* Use native A2A when callers must act as a signed-in user.
+
+If native A2A later fits your scenario, see xref:services-create-a2a-bridge.adoc#migration[Migrate to Native A2A].
+
+[[troubleshooting]]
+== Troubleshooting
+
+[[troubleshoot-no-bridge-action]]
+=== The Configure A2A Bridge Action Isn't Visible
+
+*Cause*: A bridge is available only for Agentforce and Microsoft Copilot Studio source agents. An agent that's already A2A-compliant doesn't need a bridge because there's nothing to translate.
+
+*Solution*: Confirm the agent's source platform. See xref:services-create-a2a-bridge.adoc#supported-platforms[Supported Source Platforms]. If the agent already supports A2A, register it directly. See xref:services-register-manually.adoc[].
+
+[[troubleshoot-empty-skills]]
+=== The Skills List Is Empty for an Agentforce Agent
+
+*Cause*: The bridge card might not include the Agentforce agent's skills automatically.
+
+*Solution*: In *Customize Card*, add the agent's skills as custom skills. Each skill must have a unique ID. See xref:services-create-a2a-bridge.adoc#create-a2a-bridge[Create an A2A Bridge].
+
+[[troubleshoot-bypass-user]]
+=== An Employee Agent Returns an Error When bypassUser Is true
+
+*Cause*: An employee agent has no default agent user, so it can't run as a service account.
+
+*Solution*: Set `bypassUser` to `false`, or omit it, and send a token that identifies the calling user. See <<auth-bypass-user>>.
+
+[[troubleshoot-policy-order]]
+=== The Bridge Stops Working After You Add a Policy
+
+*Cause*: The Bridge policy is no longer the last inbound policy in the chain.
+
+*Solution*: Move any policy you added so that it runs before the Bridge policy, then test the instance. See <<policies>>.
+
+[[sample-request]]
+== Send a Test Request
+
+To confirm that a bridge instance responds, send an A2A `SendMessage` request to the instance's *Consumer Endpoint*:
+
+[source,bash]
+----
+curl --location '<consumer-endpoint>' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: <credentials>' \
+--header 'A2A-Version: 1.0' \
+--data '{
+  "jsonrpc": "2.0",
+  "id": "req-1",
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "messageId": "msg-001",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "text": "Hello, agent!",
+          "mediaType": "text/plain"
+        }
+      ]
+    }
+  }
+}'
+----
+
+Replace `<consumer-endpoint>` with the instance's consumer endpoint, shown on the instance's *Overview* tab. Replace the `Authorization` header with the credentials that your inbound authentication policy requires.
+
+== See Also
+
+* xref:services-create-a2a-bridge.adoc[]
+* xref:services-register-manually.adoc[]
+* xref:policies-apply-manage.adoc[]

@@ -29,6 +29,7 @@
 * xref:agents-enable-action.adoc[Enable Agents to Take Action]
   ** xref:services-create-mcp-server.adoc[]
   ** xref:services-create-a2a-bridge.adoc[]
+     *** xref:services-a2a-bridge-troubleshoot.adoc[]
   ** xref:agent-network-home::index.adoc[Build Agent Networks]
 
 * xref:services-secure.adoc[]
