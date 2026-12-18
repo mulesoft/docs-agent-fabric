@@ -8,7 +8,7 @@ The integration relies on a bidirectional sync between your MuleSoft and Akamai 
 
 == Akamai Scanner vs. Import Scanners
 
-Most provider scanners discover metadata in external platforms and import services into *Portfolio* catalogs. The Akamai API Security scanner works differently: instead of creating new services, it enriches existing ones with Akamai security data. Services that only Akamai sees appear in catalogs as read-only items that are discovered by Akamai.
+Most provider scanners discover metadata in external platforms and import services into *Portfolio* catalogs. The Akamai API Security scanner works differently: instead of creating new services, it enriches existing ones with Akamai security data. Services that only Akamai sees appear in catalogs as read-only items discovered by Akamai.
 
 == Before You Begin
 
@@ -116,7 +116,7 @@ Before you set up the scanner, review the prerequisites for Akamai scanners in x
 [[discover-services-seen-only-in-akamai-traffic]]
 == Discover Services Seen Only in Akamai Traffic
 
-Akamai observes traffic at the edge, including traffic to APIs and MCP servers that aren't in your portfolio. When you select *Unmanaged assets* in the scanner wizard, these services appear in the *APIs* and *MCP Servers* catalogs as discovered by Akamai, so you can see which services run outside MuleSoft governance.
+Akamai observes traffic at the edge, including traffic to APIs and MCP servers that aren't in your portfolio. When you select *Unmanaged assets* in the scanner setup flow, these services appear in the *APIs* and *MCP Servers* catalogs as discovered by Akamai, so you can see which services run outside MuleSoft governance.
 
 NOTE: This feature is available only to organizations that have the Akamai API Security feature turned on. Discovered services are limited to APIs and MCP servers.
 
@@ -125,7 +125,7 @@ In the catalog:
 * The *Management* facet filters the list to services discovered by Akamai or to services in your portfolio.
 * A *Shadow* marker identifies services that Akamai sees in your traffic but that MuleSoft doesn't govern.
 * The *Security Risk* column shows the Akamai risk level for each service.
-* The catalog breakdown shows how many services are in MuleSoft, found by a gateway scanner, seen only in Akamai traffic, or have no Akamai traffic.
+* The catalog breakdown groups services as in MuleSoft, found by a gateway scanner, seen only in Akamai traffic, or without Akamai traffic.
 
 On the detail page of a discovered service:
 
@@ -145,7 +145,7 @@ After the match, Akamai findings appear in the API *Conformance* tab, and you ca
 
 If Akamai can't match the service, the service stays discovered by Akamai. Common reasons are:
 
-* Akamai didn't send an identifier that points at one gateway.
+* Akamai didn't send an identifier that points to one gateway.
 * The connected scanner doesn't cover the environment where the API lives.
 * The API runs on a different gateway from the one that's connected.
 
@@ -188,8 +188,10 @@ After a successful run, Akamai results appear on existing services:
 * API list views show values in the *Security Risk* column.
 * API detail pages show Akamai security data in *Conformance*.
 * Security sections display violation totals, findings, incidents, and endpoint context.
-* The *Akamai Security Findings* table lists each finding with columns for finding, instance, endpoint, API risk, scan status, and remediation progress. The table shows 50 rows per page. Use *Previous* and *Next* to move between pages. The section header shows the total count of findings across all pages. The table returns to page 1 when you change a filter or the sort order.
+* The *Akamai Security Findings* table lists each finding with columns for finding, instance, endpoint, API risk, scan status, and remediation progress.
 * Finding detail views show fields such as status, type, endpoint path, and mapped frameworks.
+
+The *Akamai Security Findings* table shows 50 rows per page. Use *Previous* and *Next* to move between pages. The section header shows the total count of findings. The table returns to page 1 when you change a filter or the sort order.
 
 == Interpret Risk Status Levels
 
@@ -240,7 +242,9 @@ Use the API *Conformance* tab in *Portfolio* to triage and remediate Akamai find
 . Apply recommended remediation policies directly from the finding detail view when available.
 . Re-run the scanner after remediation to confirm updated findings and risk levels.
 
-If the API runs on a third-party gateway, the finding detail shows *Remediation on <gateway>* with the equivalent gateway policies that Akamai recommends. Select *Apply* to apply a policy to the instance. When API Manager offers no matching policy for the instance, the finding shows *Not available for this instance*. Configure the policy in the gateway console instead. The finding clears when the next Akamai scan no longer sees it.
+If the API runs on a third-party gateway, the finding detail shows *Remediation on <gateway>* with the equivalent gateway policies that Akamai recommends. Select *Apply* to add a policy to the instance.
+
+When API Manager has no matching policy for the instance, the finding shows *Not available for this instance*. Configure the policy in the gateway console instead. The finding clears when the next Akamai scan no longer sees it.
 
 If no direct remediation policy is available for a finding, use the finding details to update the API configuration in your gateway or upstream system, then scan again to verify the result.
 
@@ -251,8 +255,7 @@ If a scan completes but results don't appear:
 * Verify the correlation policy is applied in the same environment as the service instance.
 * Confirm the target service already exists in *Portfolio* catalogs.
 * Confirm scanner scope and business group match the service location.
-* For traffic forwarded by the Akamai API Security (Omni Gateway) policy, confirm the policy is above the Akamai correlation policy in the policy list.
-* For traffic forwarded by the Akamai API Security (Omni Gateway) policy, confirm the endpoint type isn't excluded from the policy.
+* For traffic forwarded by the Akamai API Security (Omni Gateway) policy, confirm the policy is above the Akamai correlation policy in the policy list and covers the endpoint type of the API instance.
 * Re-run the scanner after connection or policy changes.
 
 If a service stays discovered by Akamai after you connect its gateway, confirm that the gateway scanner covers the environment where the API lives and that both scanners ran. See <<govern-a-discovered-service>>.
