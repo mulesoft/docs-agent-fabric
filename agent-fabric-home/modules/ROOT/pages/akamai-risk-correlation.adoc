@@ -78,7 +78,7 @@ For policy parameters and troubleshooting, see the https://docs.nonamesecurity.c
 
 === Scope the Policy to Endpoint Types
 
-When you apply the *Akamai API Security (Omni Gateway)* policy as an automated policy, the policy forwards traffic for every endpoint type that its *Rule of application* covers. Endpoint types include HTTP, REST, WSDL, MCP, A2A, LLM, gRPC, GraphQL, and WebSocket. LLM and A2A traffic can contain prompts, responses, and A2A messages. Before Akamai receives this traffic, decide whether your data governance requirements allow it.
+When you apply the *Akamai API Security (Omni Gateway)* policy as an automated policy, the policy forwards traffic for every endpoint type that its *Rule of application* covers. Endpoint types include HTTP, REST, WSDL, MCP, A2A, LLM, gRPC, GraphQL, and WebSocket. LLM and A2A traffic can contain prompts, responses, and A2A messages. Before Akamai receives this traffic, decide whether your data governance requirements allow Akamai to receive this traffic.
 
 To exclude sensitive endpoint types from the policy:
 
