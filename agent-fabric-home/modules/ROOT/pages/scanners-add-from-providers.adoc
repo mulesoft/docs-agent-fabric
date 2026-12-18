@@ -57,7 +57,7 @@ Start from the general *Add Services* area and choose the path that connects a p
 +
 Use the area dedicated to provider and scanner management if your navigation includes it. Add or refine scanners alongside other provider work.
 +
-The Akamai API Security scanner doesn't import services; it scans third-party provider security policies and surfaces vulnerability findings for related APIs, agents, and MCP services already in *Portfolio* catalogs.
+The Akamai API Security scanner surfaces vulnerability findings for related APIs and MCP services already in *Portfolio* catalogs. It can also list APIs and MCP servers that Akamai sees in your traffic but that aren't in your portfolio.
 * *Portfolio*
 +
 Open the catalog that matches the service type you want (*Agents*, *APIs*, *MCP Servers*, and others your tenant supports). Use that catalog's add control—the label indicates the type (for example *Add API*)—then choose provider connection to scan and discover services to add to that catalog. Not all services have a catalog. If the service doesn't have a catalog, you can still add it to the system by using the *Add Service* button on the *Providers* page.
@@ -68,19 +68,30 @@ include::_partials/exp-navigation-labels.adoc[tag=ExpNavigationLabels]
 
 == Akamai API Security Scanner
 
-The Akamai API Security scanner behaves differently from import-based scanners. It doesn't discover and import services from third-party providers into *Portfolio* catalogs. Instead, it scans third-party provider security policies and observed security data, correlates those results to existing services, and surfaces risk scores and vulnerability findings in related *Portfolio* catalogs. *Akamai API Security* appears in the provider list only when your administrator has enabled the Akamai API Security feature for your organization.
+The Akamai API Security scanner behaves differently from import-based scanners. By default, it doesn't import services from third-party providers into *Portfolio* catalogs. Instead, it scans third-party provider security policies and observed security data, correlates those results to existing services, and surfaces risk scores and vulnerability findings in related *Portfolio* catalogs. *Akamai API Security* appears in the provider list only when your administrator turns on the Akamai API Security feature for your organization.
 
 When you save an Akamai API Security scanner, the system automatically starts *Akamai Correlation Policy* application. This policy is required for Akamai to attribute security findings to your MuleSoft APIs by stamping correlation headers on API responses.
 
 For setup details, policy behavior, and result interpretation, see xref:akamai-risk-correlation.adoc[].
 
+=== Choose the Data to Import
+
+When you add an Akamai API Security scanner, the wizard asks which data to import in *Data to import*:
+
+* *Managed APIs and MCPs*: Imports security findings for APIs and MCP servers in your MuleSoft organization. This option is always selected when your organization offers it.
+* *Unmanaged assets*: Lists APIs and MCP servers that Akamai discovers in your traffic. These services appear in the *APIs* and *MCP Servers* catalogs as discovered by Akamai and are read-only. MuleSoft doesn't apply governance to them until they're registered in Anypoint.
+
+When you select *Unmanaged assets*, the system creates a separate scan configuration for each type of data. Each configuration shows the label *Akamai (Security)*, *Akamai (Unmanaged APIs)*, or *Akamai (Unmanaged MCPs)*. On the *Providers* page, the configurations appear as one row. On the scanner detail page, the *Services* count includes the MCP servers that the scanner found.
+
+For how discovered services appear in catalogs and how they become governed, see xref:akamai-risk-correlation.adoc#discover-services-seen-only-in-akamai-traffic[Discover Services Seen Only in Akamai Traffic].
+
 === Monitor Correlation Policy Status
 
-After creating an Akamai scanner, the scanner detail page shows an *Akamai Correlation Policy* section with the live policy application status:
+After you create an Akamai scanner, the scanner detail page shows an *Akamai Correlation Policy* section with the live policy application status:
 
-* *Correlation policy not applied* — amber warning with an *Apply policy now* button.
-* *Partial* — a progress indicator showing how many environments are covered while the apply workflow runs.
-* *Applied* — green badge confirming all environments are covered.
+* *Correlation policy not applied*: Amber warning with an *Apply policy now* button.
+* *Partial*: Progress indicator that shows how many environments are covered while the apply workflow runs.
+* *Applied*: Green badge that confirms all environments are covered.
 
 When the policy is applied, the section shows a table with one row per environment and runtime combination. The table includes columns for Environment, Runtime (Omni Gateway or Mule 4), Status (Applied or Disabled), APIM Policy ID, and Asset Version.
 
