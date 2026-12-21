@@ -55,6 +55,7 @@ Field names, required metadata, and available gateway or runtime options depend 
 ** *Omni Gateway* – Select the gateway to route traffic through. Required for managed instances.
 ** *Version* – Select the API version for this instance.
 ** *Label* – Optional label to identify the instance.
+** *Port* – For a managed instance on a Managed Omni Gateway, select the port the instance listens on. Select `8081` (ingress) to receive inbound traffic through the gateway's public or internal endpoint. Select `8082` (egress) to receive traffic only through the cluster endpoint. The instance URL for an instance on `8082` is accessible only from inside the cluster, not from outside the private space. For more information, see xref:gateway::gateway-managed-set-up.adoc#managed-omni-gateway-endpoints[Managed Omni Gateway Endpoints].
 --
 . Under *Target*, enter the *Target URL* where the instance proxies requests.
 . Click *Create Instance*.

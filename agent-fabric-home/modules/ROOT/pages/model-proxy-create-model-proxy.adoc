@@ -47,7 +47,7 @@ To get OAuth 2.0 client credentials for the Salesforce LLM provider, see xref:mo
 .. *Environment*: Select the environment for the Model Proxy.
 .. *Omni Gateway*: Select an Omni Gateway to deploy the Model Proxy to.
 .. *Consumer Endpoint*: Enter the URL where the Model Proxy is accessible, for example, `https://api.example.com`.
-.. *Port*: Enter the port number for the Model Proxy (for example, `8081`). This field is required.
+.. *Port*: Enter the port number for the Model Proxy (for example, `8081`). This field is required. On a Managed Omni Gateway, select `8081` (ingress) to receive inbound traffic through the gateway's public or internal endpoint, or `8082` (egress) to receive traffic only through the cluster endpoint. A Model Proxy on `8082` is accessible only from inside the cluster, not from outside the private space. For more information, see xref:gateway::gateway-managed-set-up.adoc#managed-omni-gateway-endpoints[Managed Omni Gateway Endpoints].
 .. Configure *TLS Configuration* to secure the proxy endpoint:
 +
 *** *Secret Group*: Select the secret group that contains your TLS context. If you don't see your secret group, make sure that it is downloadable. For more information, see xref:gateway::conn-tls-config.adoc#apply-a-tls-context-to-an-api[Add a TLS Context].
