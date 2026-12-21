@@ -58,7 +58,6 @@
    *** xref:model-proxy-request.adoc[]
    *** xref:model-proxy-semantic-service.adoc[]
    *** xref:model-proxy-semantic-caching-service.adoc[]
-   *** xref:model-proxy-try-out.adoc[]
  ** xref:model-proxy-token-reports.adoc[]
  ** xref:model-wallets-manage.adoc[]
  ** xref:models-costs-manage.adoc[]
