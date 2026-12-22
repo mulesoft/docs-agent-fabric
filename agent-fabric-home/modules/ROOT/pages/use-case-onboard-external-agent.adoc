@@ -1,0 +1,164 @@
+= Bring an Externally Hosted Agent Under Governance in Agent Fabric
+:keywords: onboard external agent, third-party agent, register agent, agent registry, agent governance, governance strategy, scanner, a2a bridge, agent card, omni gateway, amazon bedrock agentcore, agent fabric
+
+//DRAFT: Items marked "SME:" need confirmation from the Agent Fabric PM or engineering before publishing.
+//SME: The customer feedback mentions "intake gates." The docs describe no approval or staging workflow that holds an agent out of the registry until a reviewer signs off. Confirm whether one exists or is planned. If so, add it as a step. If not, no change is needed here, but consider routing the feedback to the product team.
+
+Onboard an external agent, such as an agent on Amazon Bedrock AgentCore, Salesforce Agentforce, or Microsoft Copilot Studio, by adding the agent to the Agent Fabric registry. Then make the agent Agent2Agent (A2A) compliant, and check the agent against your governance standards. In Agent Fabric, you govern an external agent the same way as any other agent, because the registry, governance strategies, and monitoring cover agents from any supported platform.
+
+The registry is the Agent Fabric inventory of agents, MCP servers, APIs, model proxies, data assets, and gateways. The registry appears as *Portfolio* in the user interface.
+
+[[why-externally-hosted-agents-need-a-governed-path]]
+== Why Externally Hosted Agents Need a Governed Path
+
+Agents appear on platforms faster than you can review them, which creates these challenges:
+
+* Unknown agents: You can't govern or audit an agent that you don't know about.
+* Inconsistent checks: Each platform has its own review process, so agents reach production with different levels of scrutiny.
+* Protocol differences: Agents on different platforms don't all use the A2A protocol that Agent Fabric uses to orchestrate agents.
+* No central control: When an agent behaves in an unexpected way, you have no single place to apply policies or contain the agent.
+
+Agent Fabric gives every externally hosted agent the same path into your organization. The agent stays on its host platform, and you add discovery, standards, and control around the agent.
+
+[[how-onboarding-works]]
+== How Onboarding an External Agent Works in Agent Fabric
+
+An externally hosted agent passes through five checks before you trust the agent in production:
+
+. *Add the agent to the registry.* Run a scanner against the host platform, or register the agent manually from its agent card.
+. *Make the agent A2A-compliant (optional).* If the agent isn't natively A2A-compliant, create an A2A bridge in front of the agent. If the agent is natively compliant, skip this step.
+. *Check the agent against your standards.* Create a governance strategy for agents, and review the conformance results.
+. *Apply policies to the agent.* Apply Omni Gateway policies, such as data privacy and rate limiting rules, to requests to the agent.
+. *Monitor and contain the agent.* Track the agent's health and connections, and block the agent's access to your model proxies if the agent behaves unexpectedly.
+
+The examples use Amazon Bedrock AgentCore, Salesforce Agentforce, and agents registered from an agent card. The same journey applies to agents on other supported platforms, such as Microsoft Copilot Studio and Google Vertex AI.
+
+[[who-this-is-for]]
+== Who This Is For
+
+Bringing an externally hosted agent under governance is ideal for:
+
+* Platform and architecture teams that set standards for how agents are built and deployed
+* Security and compliance teams that must audit every agent in production
+* Organizations whose agent teams use more than one platform
+* Business process outsourcers that manage agents on behalf of several clients
+
+[[example-onboarding-scenarios]]
+== Example Onboarding Scenarios in Agent Fabric
+
+Different organizations bring externally hosted agents under governance to solve specific control problems.
+
+=== Scenario 1: Amazon Bedrock AgentCore Agent
+
+*Challenge:* A business unit builds a customer-support agent on Amazon Bedrock AgentCore Runtime. Your security team requires registration of every production agent, conformance to your governance standards, and consistent policies on agent traffic. Today, the only record of the agent is the business unit's own documentation.
+
+Here's how you do it:
+
+. Create an Amazon Bedrock AgentCore Runtime scanner. The scanner discovers the agent and registers the agent in the *Agents* catalog.
+. Register the agent directly, because Amazon Bedrock AgentCore agents are natively A2A-compliant.
+. Create a governance strategy that applies to the *Agents* service type, and review the agent's conformance results.
+. Apply the policies that your standards require to the agent.
+. Monitor the agent from its details page.
+
+*Result:* The support agent is visible in the registry, is checked against your standards, and is governed from the same place as agents on every other platform. The business unit keeps hosting the agent on AWS.
+
+//SME: Confirm that every AgentCore Runtime agent is A2A-compliant, or only agents deployed with the A2A protocol. This statement comes from services-create-a2a-bridge.adoc and get-started.adoc.
+
+=== Scenario 2: Salesforce Agentforce Agent with an A2A Bridge
+
+*Challenge:* A sales team builds an agent on Salesforce Agentforce. You want Agent Fabric to discover, govern, and orchestrate the agent alongside native A2A agents.
+
+Here's how you do it:
+
+. Create a Salesforce Agentforce scanner. The scanner discovers the agent and registers the agent in the *Agents* catalog.
+. Create an A2A bridge for the agent. The bridge runs on Omni Gateway and presents an A2A-compliant facade in front of the agent, with no changes to the agent.
+. Create a governance strategy that applies to the *Agents* service type, and review the agent's conformance results.
+. Apply the policies that your standards require, and monitor the agent from its details page.
+
+*Result:* Agent Fabric discovers, governs, and orchestrates the Agentforce agent alongside native A2A agents, with no changes to the agent in Salesforce.
+
+=== Scenario 3: Agent Registered from an Agent Card
+
+*Challenge:* A partner team builds an agent on a platform that Agent Fabric has no scanner for. The team gives you the agent's agent card.
+
+Here's how you do it:
+
+. Register the agent manually by uploading the agent card. The agent appears in the *Agents* catalog.
+. If the agent isn't A2A-compliant and its platform has no ready-made bridge, build a custom bridge policy with the Policy Development Kit (PDK), or use A2A Connector.
+. Make sure a governance strategy covers the agent. A strategy evaluates every service that matches the strategy's scope.
+. Apply the policies that your standards require, and monitor the agent from its details page.
+
+*Result:* The partner's agent receives the same governance checks as agents that you discover with a scanner.
+
+[[implementation-steps]]
+== Implementation Steps
+
+Follow these steps to bring an externally hosted agent under governance in Agent Fabric.
+
+[[step-1]]
+=== Step 1: Add the Agent to the Registry
+
+Add an externally hosted agent to the registry by running a scanner or by registering the agent manually. Choose the path based on how much you know about the agent.
+
+* Create a scanner for the host platform when you want Agent Fabric to find agents in a platform account and keep the registry current. A scanner discovers agents on a schedule or on demand, so agents that teams deploy later appear without manual registration. For example, an Amazon Bedrock scanner needs AWS credentials and the read permissions listed in xref:scanners-prerequisites-reference.adoc[Scanner Prerequisites by Provider]. To create a scanner, see xref:scanners-add-from-providers.adoc[Enable Automated Service Discovery].
+* Register the agent manually when you already have the agent's agent card or the host platform has no supported scanner. You upload the agent card, and you control exactly what the registry contains. To register an agent, see xref:services-register-manually.adoc#_agents[Register Services Manually].
+
+Use a scanner to discover agents across a platform account. Use manual registration to onboard one known agent.
+
+After registration, the agent appears in the *Agents* catalog in *Portfolio*. To review what Agent Fabric knows about the agent, see xref:services-view-details.adoc[View Service Details in the Portfolio].
+
+[[step-2]]
+=== Step 2: Make the Agent A2A-Compliant
+
+Agent Fabric orchestrates agents with the A2A protocol, so check whether your agent is natively A2A-compliant. The result decides whether you create a bridge.
+
+* If the agent is natively compliant, register the agent directly and go to <<step-3,step 3>>. For example, Amazon Bedrock AgentCore and Google Vertex AI agents are natively A2A-compliant.
+* If the agent isn't natively compliant, create an A2A bridge. The bridge runs on Omni Gateway and presents an A2A-compliant facade in front of the agent, with no changes to the agent. For example, a bridge is available for Salesforce Agentforce and Microsoft Copilot Studio agents.
+
+For other platforms, see the supported platforms table in xref:services-create-a2a-bridge.adoc#supported-platforms[Make an Agent A2A-Compliant].
+
+[[step-3]]
+=== Step 3: Check the Agent Against Your Standards
+
+Use a governance strategy to evaluate externally hosted agents against your organization's rules. To create the strategy, follow these steps:
+
+. Create a strategy and set the scope to the *Agents* service type. To narrow the scope, filter by tags or categories, such as a tag that marks production agents. For the full workflow, see xref:governance-create-strategy.adoc[Create Governance Strategies].
+. Select the strategy type:
++
+--
+* *Control* validates agents against rules and reports compliance. Use a control to audit agents.
+* *Automated Policy* enforces runtime policy requirements across the services in scope.
+--
+. Select *Preview Governed Scope* to confirm that the strategy matches the agents that you expect.
+. After you activate the strategy, review the agent's conformance results. For reporting details, see xref:governance-work-with-strategies.adoc[Work with Governance Strategies].
+
+A strategy scopes services by criteria, not by name. The strategy therefore evaluates agents that you onboard later and that match the scope, which gives every new agent the same check.
+
+//SME: Confirm that conformance results appear for agents in the conformance report, and which out-of-the-box rulesets apply to agents.
+
+[[step-4]]
+=== Step 4: Apply Policies to the Agent
+
+Apply Omni Gateway policies so that requests to the agent follow your organization's rules, such as data privacy and rate limiting. Omni Gateway policies apply consistently across agent platforms, so you define a rule once for agents wherever they run. To apply a policy, see xref:policies-apply-manage.adoc[Apply and Manage Policies].
+
+//SME: Confirm the steps for applying a policy to an agent. policies-apply-manage.adoc describes applying policies from an API instance. Confirm how this works for a scanned agent, a manually registered agent, and an A2A bridge.
+
+[[step-5]]
+=== Step 5: Monitor and Contain the Agent
+
+After the agent is in use, monitor the agent and keep a way to block the agent's access. Agent Fabric provides three tools for this step:
+
+* Review the agent's monitoring and conformance from its details page. See xref:services-monitor.adoc[Monitor Services in Your Portfolio].
+* See how the agent connects to other agents, MCP servers, and large language models (LLMs), and identify which agents lack Omni Gateway policy coverage. See xref:agent-viz-overview.adoc[Visualize Agent Networks].
+* For an agent that calls models through a model proxy, detect risky behavior and block the agent's access to the model proxy. See xref:rogue-agents-detect-and-contain.adoc[Detect and Contain Rogue Agents].
+
+[[related-documentation]]
+== Related Documentation
+
+* xref:use-cases.adoc[]
+* xref:scanners-add-from-providers.adoc[]
+* xref:services-register-manually.adoc[]
+* xref:services-create-a2a-bridge.adoc[]
+* xref:governance-work-with-strategies.adoc[]
+* xref:policies-apply-manage.adoc[]
+* xref:rogue-agents-detect-and-contain.adoc[]
