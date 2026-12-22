@@ -20,6 +20,10 @@ Agent Fabric replaces that per-platform sprawl with one governed layer that ever
 |Select which API operations to expose as MCP tools, apply read-only filtering, and control agent access to your APIs.
 |xref:use-case-mcp-bridge.adoc[]
 
+|Bring an externally hosted agent under governance
+|Discover or register the agent, make it A2A-compliant, check it against your governance standards, and monitor it.
+|xref:use-case-onboard-external-agent.adoc[]
+
 |Control token usage and optimize model selection
 |Monitor token usage across agents and applications, then route queries to cost-effective models based on complexity.
 |xref:use-case-cost-management.adoc[]
@@ -30,7 +34,7 @@ Agent Fabric replaces that per-platform sprawl with one governed layer that ever
 
 Use a centralized registry and automated scanners to discover, catalog, and manage agents across your organization. Know what exists and where before you apply governance. For example, a business process outsourcer managing agents across multiple client platforms, or an enterprise security team asked to audit every agent in production, can use Registry and Scanners to get a complete, current picture without manually tracking deployments.
 
-For more information, see xref:services-add-to-portfolio.adoc[].
+For more information, see xref:services-add-to-portfolio.adoc[]. To follow an agent from discovery through governance, see xref:use-case-onboard-external-agent.adoc[].
 
 == Make APIs Agent-Ready with MCP Bridge
 
