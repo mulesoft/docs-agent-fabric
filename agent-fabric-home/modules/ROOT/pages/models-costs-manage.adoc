@@ -55,45 +55,36 @@ Spend tracking and a dollar budget treat usage of a model with no configured cos
 ====
 
 [[pricing-propagation]]
-== How Model Costs Reach Your Proxies
+Model-Cost Propagation to Proxies
 
-Spend enforcement happens at the gateway, not on the *Models* page. The page stores the costs that you set. API Manager propagates those costs to the Model Based Routing policy configuration of the model proxies that use the model, in the `modelPrices` list under each entry of `supportedVendors`. The legacy Model Wallet Token Rate Limit policy reads the prices from that deployed configuration to calculate USD consumption. The Find Model Wallet policy selects the wallet, but it doesn't supply prices.
+Spend enforcement happens at the gateway, not on the *Models* page. The page stores the costs that you set. API Manager propagates those costs to the Model Based Routing policy configuration of the model proxies that use the model. The legacy Model Wallet Token Rate Limit policy relies on the pricing in that deployed configuration to calculate US dollars (USD) consumption.
 
-Because of this dependency:
+Because spend enforcement depends on pricing in the deployed policy configuration:
 
-* A cost that you set on the *Models* page limits spend only after it appears in the deployed routing configuration of the proxy that handles the request.
-* When you save a change to a model cost, API Manager updates the Model Based Routing policy configuration on each affected proxy, and then redeploys the gateway runtime that tracks those proxies. This happens in the background and isn't instant. Requests that the gateway processes before it applies the updated configuration use the previous pricing, or no pricing.
-* API Manager doesn't report an error on the *Models* page if the redeployment fails. Saving a cost doesn't confirm that the gateway applied it.
-* Set the cost before you add a spend-based budget, and confirm that the cost reached each proxy that callers use.
+* A cost that you set on the *Models* page limits spend only after the pricing is available in the deployed configuration of the proxy that handles the request.
+* Pricing changes reach existing proxies through a background update that isn't instant, and the *Models* page doesn't confirm that the gateway applied the update.
+* Requests that the gateway processes before it applies an update use the previous pricing, or no pricing.
 
-=== Pricing Is Missing or Outdated
+=== Missing or Outdated Pricing
 
-If the deployed `modelPrices` list has no entry for a model:
+If pricing for a model is missing from the deployed configuration:
 
-* The wallet doesn't charge the USD budget for that request, and the request completes normally. The gateway doesn't block or flag the request.
-* The gateway logs a warning that a cost bucket exists but no per-1M price is available, and that it's skipping the USD charge.
-* The wallet can still record token usage, so token-count budgets continue to work.
-* A spend-based budget doesn't increase, so dollar spend doesn't cap the usage. This happens even though the *Models* page shows a cost for the model.
+* The wallet skips the USD charge for the request and logs a warning.
+* The wallet can still record token usage.
+* A spend-based budget doesn't reflect the usage, so usage can go uncharged even though the *Models* page shows a cost for the model.
 
-Pricing that is outdated in the deployed configuration can also lead to inaccurate spend calculations until the gateway applies the updated configuration.
+Outdated pricing in the deployed configuration can lead to inaccurate spend calculations until the gateway applies the update.
 
-=== Match Model IDs Exactly
+The gateway matches pricing by model ID. The model ID in the deployed configuration must exactly match the model ID of the model that has a cost on the *Models* page.
 
-The gateway looks up pricing by model ID. The model ID in the request, the `modelPrices` entry, and the model on the *Models* page must match exactly. A different spelling, version suffix, or alias doesn't match, and the wallet treats the request as having no price. Prices for other models in the same list don't apply. For example, a `modelPrices` list that includes only `claude-opus-5-5` doesn't price requests for `claude-sonnet-5-5`.
+=== Verify Pricing and Identify Skipped Charges
 
-=== Verify That Pricing Reached the Gateway
+If a spend-based budget isn't increasing as expected:
 
-To check why a spend-based budget isn't increasing:
-
-. From *Portfolio* > *Model Proxies* > *Models*, open the model and confirm that both token costs are set.
-. Note the model ID that the model uses.
-. Open the model proxy that handles the requests, and select the *Policies* tab.
-. Open the configuration of the Model Based Routing policy, and confirm that `modelPrices` under the vendor includes an entry for the model with input and output prices, and that its model ID matches exactly.
-. Check the gateway worker logs for the warning that a cost bucket has no per-1M price. The warning means that the wallet skipped the USD charge for that request.
-. If the `modelPrices` entry is missing or outdated although the *Models* page shows the cost, the update didn't reach the gateway. Wait for the gateway to apply the configuration, and check again. If the entry is still missing, contact MuleSoft Support.
-. After you correct the cost or the model ID, send a test request, and confirm that the wallet's spend increases.
-
-NOTE: Token usage can be recorded when the USD charge is skipped. Compare a wallet's token usage with its spend. Token usage that increases while spend stays at zero indicates missing pricing.
+. On the *Models* page, confirm that the model has a cost set.
+. Confirm that the Model Based Routing policy configuration for the model proxy includes pricing for the model, and that the model ID matches exactly.
+. Check the gateway logs for a warning that pricing is missing, which indicates that the wallet skipped the USD charge for a request.
+. Compare the wallet's token usage with its spend. If token usage increases but spend stays at zero, pricing might be missing.
 
 == See Also
 
