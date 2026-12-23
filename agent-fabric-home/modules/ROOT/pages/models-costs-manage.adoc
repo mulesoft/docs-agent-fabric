@@ -54,6 +54,38 @@ A model without a configured cost is still blocked when a token-count budget lim
 Spend tracking and a dollar budget treat usage of a model with no configured cost as zero, so a dollar spend limit does not apply. To cap the model by dollar spend, set the cost per token for the model first. See xref:model-wallets-manage.adoc[].
 ====
 
+[[pricing-propagation]]
+Model-Cost Propagation to Proxies
+
+Spend enforcement happens at the gateway, not on the *Models* page. The page stores the costs that you set. API Manager propagates those costs to the Model Based Routing policy configuration of the model proxies that use the model. The legacy Model Wallet Token Rate Limit policy relies on the pricing in that deployed configuration to calculate US dollars (USD) consumption.
+
+Because spend enforcement depends on pricing in the deployed policy configuration:
+
+* A cost that you set on the *Models* page limits spend only after the pricing is available in the deployed configuration of the proxy that handles the request.
+* Pricing changes reach existing proxies through a background update that isn't instant, and the *Models* page doesn't confirm that the gateway applied the update.
+* Requests that the gateway processes before it applies an update use the previous pricing, or no pricing.
+
+=== Missing or Outdated Pricing
+
+If pricing for a model is missing from the deployed configuration:
+
+* The wallet skips the USD charge for the request and logs a warning.
+* The wallet can still record token usage.
+* A spend-based budget doesn't reflect the usage, so usage can go uncharged even though the *Models* page shows a cost for the model.
+
+Outdated pricing in the deployed configuration can lead to inaccurate spend calculations until the gateway applies the update.
+
+The gateway matches pricing by model ID. The model ID in the deployed configuration must exactly match the model ID of the model that has a cost on the *Models* page.
+
+=== Verify Pricing and Identify Skipped Charges
+
+If a spend-based budget isn't increasing as expected:
+
+. On the *Models* page, confirm that the model has a cost set.
+. Confirm that the Model Based Routing policy configuration for the model proxy includes pricing for the model, and that the model ID matches exactly.
+. Check the gateway logs for a warning that pricing is missing, which indicates that the wallet skipped the USD charge for a request.
+. Compare the wallet's token usage with its spend. If token usage increases but spend stays at zero, pricing might be missing.
+
 == See Also
 
 * xref:model-wallets-manage.adoc[]
