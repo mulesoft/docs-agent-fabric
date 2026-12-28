@@ -1,0 +1,190 @@
+= Create and Manage Gateways in Agent Fabric
+:keywords: cluster gateway, Managed Omni Gateway, Agent Fabric, create gateway, CloudHub 2.0, Runtime Fabric, shared space, private space, shard, Runtime Manager
+
+// DRAFT PROPOSAL for docs-agent-fabric/agent-fabric-home. The Documentation Plan assigns the V2 UI
+// create/configure topic to Glenn Rodgers. This draft is a starting point for that topic.
+// Proposed nav: new "Gateways" entry near Portfolio, because the prototype moves Gateways to the
+// Infrastructure nav group. Every section stands alone for Agentforce chunking.
+// Based on the Dec 11, 2026 prototype (branch taylor-cluster-demo). Verify labels against the GA build.
+
+A cluster gateway is a Managed Omni Gateway that you create in Agent Fabric. It scales automatically and can serve more than one business group and environment, so you don't choose a gateway size or create a separate gateway for each environment. Create a cluster gateway to run your API, agent, Model Context Protocol (MCP) server, and model proxy instances.
+
+For how cluster gateways scale, which deployment targets they support, and how they differ from gateways created in Runtime Manager, see xref:gateway::cluster-gateway-overview.adoc[Cluster Gateway Overview].
+
+NOTE: Gateways that you create in Agent Fabric aren't visible in Runtime Manager. You can't create these gateways with the API, CLI, or Terraform.
+// SME: Confirm both statements for GA. Headless support is planned for Phase 2.
+
+[[before-you-begin]]
+== Before You Create a Cluster Gateway
+
+Before you create a cluster gateway, make sure you have:
+
+* An Anypoint Platform account with API Management entitlements
+// SME: Confirm entitlement wording (Managed Gateway SKU vs. Base Platform with API Management SKU).
+* Permission to create Managed Omni Gateways in the business group
++
+For more information, see xref:get-started.adoc#permissions[Agent Fabric Permissions].
+// SME: Which permission? Runtime Manager "Create Applications"? A new gateway permission?
+* A deployment target, if you don't want to use a shared space:
+** A CloudHub 2.0 private space associated with the business groups and environments that use the gateway. See xref:cloudhub-2::ps-create-configure.adoc[Creating Private Spaces].
+** A Runtime Fabric associated with the business groups and environments that use the gateway. See xref:gateway::gateway-managed-set-up.adoc#rtf[Runtime Fabric requirements].
+
+[[create-gateway]]
+== Create a Cluster Gateway
+
+When you create a cluster gateway, you choose where it runs. You can't change the deployment target after you create the cluster gateway.
+
+. Log in to Agent Fabric with an account that has the required permissions.
+. In the navigation pane, under *Infrastructure*, select *Gateways*.
+. Click *New Gateway*.
+. Enter a *Name* for the gateway.
++
+The name must be unique in your organization.
+// SME: Confirm uniqueness scope (PM spec says unique in the org) and naming rules.
+. Optionally, enter a *Description*.
+. In *Where should this gateway run?*, select a deployment target type:
+** *Shared space*: Runs on MuleSoft-managed, multitenant CloudHub 2.0 infrastructure that other customers can also use. Select a region.
+** *Private space*: Runs in a CloudHub 2.0 private space. Select the private space. The gateway can be used in the business groups and environments that the private space is associated with.
+** *Runtime Fabric*: Runs on your Runtime Fabric. Select the Runtime Fabric, and then set the scaling limits:
+*** *Max Shards per Business Group*: The maximum number of shards the gateway can create for each business group.
+*** *Max Replicas per Shard*: The maximum number of replicas each shard can scale to.
++
+The list shows only the targets that your business group can use.
+. Select a *Runtime Version*.
++
+The latest version is selected by default.
+. Optionally, expand *Advanced Options* and configure logs and traces, traffic, and circuit breaker settings. See <<advanced-options>>.
+. Click *Create Gateway*.
+
+The cluster gateway appears in the *Gateways* list. To deploy an instance to the cluster gateway, see xref:instances-add.adoc[Create and Manage Instances of Services].
+
+[[view-gateway]]
+== View Cluster Gateway Details
+
+The cluster gateway details page shows the gateway's deployment target, runtime version, and the instances deployed to it.
+
+. Log in to Agent Fabric with an account that has the required permissions.
+. In the navigation pane, under *Infrastructure*, select *Gateways*.
+. Click the gateway name.
+
+The details page shows:
+
+* *Owner*: The business group that created and manages the gateway. If more than one business group can use the gateway, the number of other business groups appears next to the owner.
+* The number of environments the gateway serves and its status.
+* *Provider*, *Target*, *Managed Instances*, *Runtime Version*, and *Updated*.
+
+The page has these tabs:
+
+Managed Instances::
+The instances deployed to the gateway, with each instance's type, status, environment, shard, requests per second, p95 latency, and server errors.
+
+Monitoring::
+Availability, reliability, average latency, total requests, restarts, and CPU, memory, latency, request, and error charts.
+
+Logs::
+Gateway logs with time, shard, level, and message.
+
+To filter any tab by shard, select a shard from the shards menu. *All shards* is selected by default.
+
+Instances deployed to a cluster gateway run in shards. A shard is a unit of runtime capacity inside the cluster gateway. MuleSoft creates shards automatically when the gateway needs more capacity, and instances on the same shard share that shard's resources. You see only the shards that run your business group's instances.
+
+If your business group uses a cluster gateway that another business group owns, the details page shows *Managed in* followed by the owner's name, and you can't edit the gateway.
+
+[[edit-gateway]]
+== Edit a Cluster Gateway
+
+You can edit a cluster gateway's description, runtime version, scaling limits, and advanced options. You can't change the name or deployment target. Only the business group that owns the gateway can edit it.
+// SME: Confirm whether the name is editable. The prototype Edit page shows Name as a field.
+
+. Log in to Agent Fabric with an account that has the required permissions.
+. In the navigation pane, under *Infrastructure*, select *Gateways*.
+. Click the gateway name, and then click *Edit*.
+. Change the settings.
++
+For a Runtime Fabric gateway, the page shows how many shards are in use and how many business groups have reached the *Max Shards per Business Group* limit.
+. Click *Save*.
+
+[[update-runtime-version]]
+== Update the Cluster Gateway Runtime Version
+
+Updating the runtime version of a cluster gateway updates every shard in the gateway, for every business group and environment that uses it. Updating doesn't cause downtime.
+
+. Log in to Agent Fabric with an account that has the required permissions.
+. In the navigation pane, under *Infrastructure*, select *Gateways*.
+. Click the gateway name.
+. Next to *Runtime Version*, click *Update*.
+. Review the number of instances, environments, and business groups that the update affects.
+. Select the new version.
++
+To check what changed in the version, click *Release Notes*.
+. Click *Update*.
+// SME: The PM spec requires typing the gateway name to confirm when production environments are in
+// scope. The prototype dialog doesn't. Confirm and add a step if needed. Confirm whether you can
+// select an older version (the prototype shows an older-version warning).
+
+[[advanced-options]]
+== Advanced Options
+
+You can configure these advanced options when you create or edit a cluster gateway.
+
+[[logs-and-traces]]
+=== Logs and Traces
+
+In *Where should logs and traces be sent?*, cluster gateway logs and traces go to Agent Fabric by default. To also send them to an OpenTelemetry destination:
+
+. Click *Add Destination*.
+. Enter a *Destination Name*, *Host*, and *Port*.
+. Select *Send access logs*, *Send runtime logs*, or both, and set the *Logs Path*.
+. Optionally, configure batch size, timeouts, compression, TLS, gRPC, request headers, and labels.
+. To send traces to this destination, select *Send traces*, and then set the service name, traces path, sampling, and resource attributes.
++
+You can send traces to only one destination.
+. Click *Add*.
+
+To set the minimum level of logs to send, select a *Log Level*.
+
+[[traffic-limits]]
+=== Traffic
+
+You can configure these traffic settings when you create or edit a cluster gateway:
+
+[%header,cols="1a,2a"]
+|===
+| Setting | Description
+
+| Max Memory per Client Connection (KB)
+| // SME: description and default
+
+| Upstream Response Timeout
+| // SME
+
+| Upstream Connection Idle Timeout
+| // SME
+
+| Stream Idle Timeout
+| // SME
+|===
+
+Optionally, select whether to identify clients by certificate, enforce end-to-end encryption, forward real client IP addresses, and preserve the upstream host name.
+// SME: Confirm exact checkbox labels. Reuse descriptions from gateway::gateway-managed-set-up.adoc
+// Advanced options if they're the same settings; link rather than duplicate if possible.
+
+[[circuit-breaker]]
+=== Circuit Breaker
+
+Set limits that protect upstream services from overload: *Max Concurrent Requests*, *Max Pending Requests*, *Max Upstream Connections*, *Max Upstream Connection Pools*, and *Max Concurrent Retries*.
+// SME: descriptions and defaults.
+
+[[runtime-manager-gateways]]
+== Gateways Created in Runtime Manager
+
+Gateways created in Runtime Manager, including self-managed gateways, also appear in the *Gateways* list. For these gateways, the details page shows the gateway type, details, and API capacity, but monitoring, logs, and editing aren't available in Agent Fabric. To manage these gateways, click *View Full Gateway Details*.
+
+If you open a gateway that the selected business group can't use, Agent Fabric shows a message that the gateway isn't available in that business group. Click *Back to Gateways*, or select a different business group.
+
+[[see-also]]
+== See Also
+
+* xref:gateway::cluster-gateway-overview.adoc[Cluster Gateway Overview]
+* xref:instances-add.adoc[Create and Manage Instances of Services]
+* xref:glossary.adoc[Glossary]
