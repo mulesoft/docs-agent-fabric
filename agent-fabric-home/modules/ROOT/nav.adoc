@@ -9,6 +9,8 @@
  ** xref:glossary.adoc[Glossary]
 * xref:agent-fabric-release-notes.adoc[Release Notes]
 * xref:get-started.adoc[]
+* xref:gateways-set-up.adoc[]
+ ** xref:gateways-create-manage.adoc[]
 
 * xref:registry-overview.adoc[Populate Your Portfolio]
   ** xref:scanners-add-from-providers.adoc[]
@@ -77,5 +79,6 @@
 
 
  * xref:troubleshoot.adoc[Troubleshoot Authentication & Connection Issues]
+   ** xref:gateways-troubleshoot.adoc[]
    ** xref:agent-viz-troubleshoot-agent-network.adoc[]
    ** xref:ai-assistant-troubleshoot.adoc[]

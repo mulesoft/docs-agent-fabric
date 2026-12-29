@@ -1,0 +1,247 @@
+= Set Up Omni Gateway for Agent Fabric
+:keywords: omni gateway, cluster gateway, managed omni gateway, self-managed, connected mode, agent fabric, requirements, deployment target, shared space, private space, runtime fabric
+
+// DRAFT hub topic (Omni Gateway Documentation Strategy, Track 1), revised for cluster gateways.
+// Nav: directly after Get Started with Agent Fabric. Proposed: nest gateways-create-manage.adoc under this topic.
+// This topic explains decisions and links to procedures. Don't copy procedures or requirement
+// details into it; link to the page that owns them.
+// OPEN: The Strategy doc says Omni Edge would simplify gateway setup for Agent Fabric users.
+// Confirm the Omni Edge status and whether it changes any section here before publishing.
+
+Omni Gateway puts authentication, policies, and monitoring in the request path for your agents, MCP servers, APIs, and LLM traffic. Some Agent Fabric features run on the gateway, and some don't. Use this topic to decide whether you need a gateway, which type to use, where it runs, and which runtime version you need. Each section links to the procedure.
+
+[[features]]
+== Agent Fabric Features That Need Omni Gateway
+
+In Agent Fabric, these features run on Omni Gateway, so you need a gateway before you use them.
+
+[%header,cols="2a,3a,3a"]
+|===
+| Feature | Gateway Requirement | Learn More
+
+| Managed instances of APIs, agents, and MCP servers
+| Any Omni Gateway that's connected to Anypoint Platform
+| xref:instances-add.adoc[]
+
+| MCP servers created from existing APIs
+| Managed Omni Gateway
+| xref:services-create-mcp-server.adoc[]
+
+| A2A bridges
+| Managed or self-managed Omni Gateway in the target environment
+| xref:services-create-a2a-bridge.adoc[]
+
+| Model proxies
+| Managed Omni Gateway, or a self-managed Omni Gateway in Connected Mode. Version 1.11.4 or later.
+| xref:model-proxy.adoc[]
+
+| Rogue agent detection and containment
+| Version 1.13.5 or later, with a model proxy for each monitored agent
+| xref:rogue-agents-detect-and-contain.adoc[]
+
+| Agent networks
+| At least one Managed Omni Gateway in the target environment
+| xref:agent-network-home::index.adoc[Agent Networks]
+|===
+
+// SME: The Strategy doc flags a conflict about self-managed gateway support. Agent networks need a
+// "managed" gateway (get-started.adoc), but agent-viz-view-and-navigate-agent-network.adoc says Connected
+// Mode. Confirm each row before publishing.
+
+These features don't need a gateway:
+
+* Registering services in *Portfolio*, through discovery or manual registration
+* Scanners that discover services from your providers
+* Unmanaged instances
+* Design-time governance and conformance reports
+* Policy write to third-party gateways, such as Azure API Management, Google Apigee, and Kong Gateway
+
+[[gateway-type]]
+== Choose a Gateway Type
+
+For most new Agent Fabric setups, create a cluster gateway in Agent Fabric. A cluster gateway is a Managed Omni Gateway that scales automatically and can serve more than one business group and environment, so you don't choose a size or create a gateway for each environment.
+
+[%header,cols="1a,2a,2a,2a"]
+|===
+| | Cluster Gateway | Managed Omni Gateway Created in Runtime Manager | Self-Managed Omni Gateway in Connected Mode
+
+| Where you create it
+| In Agent Fabric, under *Infrastructure* > *Gateways*
+| In Runtime Manager
+| You install it on your infrastructure and register it with Anypoint Platform
+
+| Who runs the infrastructure
+| MuleSoft, or you on Runtime Fabric
+| MuleSoft, or you on Runtime Fabric
+| You
+
+| Capacity
+| Scales automatically
+| Fixed size: Small, Large, or Extra Large
+| You add and manage replicas
+
+| Business groups and environments
+| More than one of each
+| One of each
+| One of each
+// SME: Confirm for Connected Mode.
+
+| Management in Agent Fabric
+| Create, edit, update, monitor, and view logs
+| Appears in the *Gateways* list. Manage it in Runtime Manager.
+| Appears in the *Gateways* list. Manage it in Runtime Manager.
+|===
+
+Use a different gateway type when:
+
+* You must run the gateway on infrastructure other than CloudHub 2.0 or Runtime Fabric. Use a self-managed gateway in Connected Mode.
+* You already have a gateway that serves your services. Existing gateways keep working, and you don't have to move them.
+* An Agent Fabric feature you need doesn't support cluster gateways yet.
+// SME: List any features that aren't supported on cluster gateways at GA. The prototype shows API,
+// agent, MCP server, and model proxy instances on cluster gateways. A2A bridges and agent networks
+// aren't shown.
+
+Agent Fabric can't use a self-managed gateway in Local Mode, because Local Mode gateways aren't connected to Anypoint Platform.
+// SME: Confirm.
+
+For how cluster gateways scale and how they compare with other Managed Omni Gateways, see xref:gateway::cluster-gateway-overview.adoc[].
+
+[[deployment-target]]
+== Choose Where a Cluster Gateway Runs
+
+When you create a cluster gateway, you choose its deployment target. You can't change the target later, so choose based on how your services are called and where their traffic must go.
+
+Shared space::
+Choose a shared space to start quickly with no infrastructure setup. MuleSoft runs the gateway on multitenant CloudHub 2.0 infrastructure that other customers also use. MuleSoft assigns each instance's endpoint when you deploy the instance, and you can't use custom domains.
+
+Private space::
+Choose a CloudHub 2.0 private space when you need any of these:
++
+* Custom domains for your instance endpoints, backed by TLS contexts
+* Internal endpoints that aren't exposed to the internet
+* Firewall rules that control which callers, such as Salesforce, can reach the gateway
+* Network connections to upstream services in your data center or cloud, such as a VPN or AWS Transit Gateway
++
+The gateway can be used in the business groups and environments that are associated with the private space.
+
+Runtime Fabric::
+Choose Runtime Fabric when the gateway must run on Kubernetes infrastructure that you own and operate. You pay for the infrastructure, so you set limits on how far the gateway scales. The gateway can be used in the business groups and environments that are associated with the Runtime Fabric.
+
+You can also decide how much to share. For example, create one gateway that several business groups use for nonproduction environments and another for production, and create a dedicated gateway for a business group with sensitive workloads. See xref:gateway::cluster-gateway-overview.adoc[].
+
+[[runtime-version]]
+== Choose a Runtime Version
+
+The runtime version of a gateway determines which Agent Fabric features it supports. When you create a cluster gateway, the latest version is selected by default, and it supports every feature in <<features>>.
+
+If your organization requires an older version, check the minimum versions:
+
+[%header,cols="2a,1a"]
+|===
+| Feature | Minimum Omni Gateway Version
+| Model proxies | 1.11.4
+| Rogue agent detection and containment | 1.13.5
+|===
+
+// SME: Add minimum versions for MCP servers, A2A bridges, and agent networks, and the minimum version
+// for cluster gateways. The prototype lists 1.13.5 and 1.14.2 for existing cluster gateways.
+// SME: Cluster gateways have no release channel field. Confirm the support policy (PM spec proposes a
+// single LTS policy) and whether the Edge versus LTS guidance applies only to Runtime Manager gateways.
+
+When you update the runtime version of a cluster gateway, the update applies to every business group and environment that uses the gateway. See xref:gateways-create-manage.adoc#update-runtime-version[Update the Gateway's Runtime Version in Agent Fabric].
+
+[[entitlements-permissions]]
+== Confirm Entitlements and Permissions
+
+Before you create a gateway, confirm with your administrator that:
+
+* Your organization has API Management entitlements. Cluster gateways don't need a new SKU, and they don't count against the API limits of a gateway size.
+* You have permission to create Managed Omni Gateways in your business group.
+* For a private space or Runtime Fabric target, the target exists and is associated with the business groups and environments that use the gateway.
+// SME: Confirm entitlement wording (Documentation Plan: existing Managed Gateway SKU, metered on
+// transactions and managed API instances; PM spec: Base Platform with the API Management SKU).
+// SME: Name the permission. Confirm whether cluster gateways use Managed Omni Gateway resources that
+// are allocated to business groups.
+
+For the permissions each Agent Fabric job needs, see xref:get-started.adoc#permissions[Agent Fabric Permissions].
+
+[[create-gateway]]
+== Create the Gateway
+
+Create the gateway type you chose:
+
+* Cluster gateway: In Agent Fabric, under *Infrastructure* > *Gateways*, click *New Gateway*. See xref:gateways-create-manage.adoc#create-gateway[Create a Cluster Gateway].
+* Managed Omni Gateway in Runtime Manager: See xref:gateway::gateway-managed-set-up.adoc[].
+* Self-managed gateway in Connected Mode: See xref:gateway::gateway-set-up.adoc[].
+
+After you create it, the gateway appears in Agent Fabric under *Infrastructure* > *Gateways*. When you create an instance, the *Omni Gateway* list shows only the gateways that can serve the environment you select.
+
+// SME: Confirm whether the Runtime Fabric requirements for Agent Fabric (100 percent OpenTelemetry
+// sampling, external ingress domain, CRD setup for OpenShift Operator installs) apply to cluster
+// gateways, or only to gateways created in Runtime Manager.
+
+[[deploy-services]]
+== Deploy Services to the Gateway
+
+In Agent Fabric, you deploy each service to a gateway when you create it. The gateway fields depend on the gateway type.
+
+[%header,cols="1a,2a,2a"]
+|===
+| Service | Gateway Fields on a Cluster Gateway | Procedure
+
+| Managed instance of an API, agent, or MCP server
+| *Environment*, *Omni Gateway*, endpoints (subdomain and domain), *Consumer Endpoint*, and routes to upstream services
+| xref:instances-add.adoc[]
+
+| MCP server created from an API
+| *Environment*, *Gateway*, and endpoints
+| xref:services-create-mcp-server.adoc[]
+
+| A2A bridge
+| *Omni Gateway*
+| xref:services-create-a2a-bridge.adoc[]
+
+| Model proxy
+| Domain, subdomain, base path, and *Consumer Endpoint*
+| xref:model-proxy-create-model-proxy.adoc[]
+|===
+
+On a shared space gateway, MuleSoft assigns endpoints when you deploy the instance. On a Managed Omni Gateway created in Runtime Manager, you select a port instead of endpoints. See xref:gateway::gateway-managed-set-up.adoc#managed-omni-gateway-endpoints[Managed Omni Gateway Endpoints].
+
+// SME: Confirm A2A bridge fields on cluster gateways. Confirm field labels against the GA build.
+// SME (Strategy doc): List the policies Agent Fabric applies automatically to each service type, or
+// link to agent-policies.adoc once it lists them.
+
+[[network-tls]]
+== Configure Network and TLS for Agent Traffic
+
+Agent traffic often crosses network boundaries, so check these settings before you go live:
+
+* To trust a custom certificate authority or present a certificate to upstream services, configure a TLS context. See xref:gateway::managed-tls-config.adoc[].
+* To control which callers can reach a private space gateway, such as Salesforce calling your agents or MCP servers, configure the private space's firewall rules. See xref:gateway::gateway-managed-ingress-egress.adoc[].
+* To use custom domains for instance endpoints, add a TLS context with the domain's certificate to the private space.
+
+// SME: Confirm these links apply to cluster gateways and add the CloudHub 2.0 firewall rules xref.
+
+[[policies-monitoring]]
+== Apply Policies and Monitor Traffic
+
+After you deploy services to the gateway, apply policies and monitor traffic in Agent Fabric:
+
+* To apply policies to a service, use the *Policies* tab of the service in *Portfolio*. See xref:policies-apply-manage.adoc[].
+* To see traffic, errors, and latency for every instance on a cluster gateway, open the gateway's *Monitoring* tab. See xref:gateways-create-manage.adoc#view-gateway[View Cluster Gateway Details].
+* To monitor a single service, see xref:services-monitor.adoc[].
+
+For the policies that protect agent and MCP traffic, see xref:gateway::agent-policies.adoc[].
+
+[[troubleshoot]]
+== Troubleshoot Gateway Setup
+
+If you have trouble finding, creating, or managing a gateway in Agent Fabric, see xref:gateways-troubleshoot.adoc[].
+
+== See Also
+
+* xref:gateway::cluster-gateway-overview.adoc[]
+* xref:gateways-create-manage.adoc[]
+* xref:gateways-troubleshoot.adoc[]
+* xref:gateway::index.adoc[Omni Gateway Overview]

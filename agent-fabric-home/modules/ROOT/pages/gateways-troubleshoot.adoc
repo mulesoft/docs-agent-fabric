@@ -1,0 +1,107 @@
+= Troubleshoot Omni Gateway in Agent Fabric
+:keywords: omni gateway, cluster gateway, troubleshooting, gateway not listed, business group, environment, deployment target, runtime version, agent fabric
+
+// DRAFT. Nav: under Troubleshoot Authentication & Connection Issues (troubleshoot.adoc).
+// Scope: problems with finding, choosing, creating, or managing a gateway in Agent Fabric.
+// General gateway connection and certificate problems stay in troubleshoot.adoc.
+// Each section stands alone for Agentforce chunking.
+
+Use this information to solve common problems when you find, create, or manage an Omni Gateway in Agent Fabric, or when you select a gateway for a service. For help choosing a gateway, see xref:gateways-set-up.adoc[].
+
+[[gateway-not-in-list]]
+== A Gateway Doesn't Appear in the Omni Gateway List
+
+When you create an instance, MCP server, A2A bridge, or model proxy in Agent Fabric, the *Omni Gateway* list shows only the gateways that can serve the environment you selected.
+
+If the gateway you expect isn't in the list:
+
+. Confirm that you selected the correct environment. Select a different environment to see the gateways that serve it.
+. Confirm that you're working in the correct business group. Use the business group selector at the bottom of the navigation pane.
+. For a cluster gateway on a private space or Runtime Fabric, confirm that the target is associated with your business group and environment. Ask your administrator to add the association if it's missing.
+. Confirm that the gateway meets the requirements for the feature. For example, a model proxy needs Omni Gateway version 1.11.4 or later. See xref:gateways-set-up.adoc#features[Agent Fabric Features That Need Omni Gateway].
+
+// SME: Confirm whether the list hides gateways that don't meet a feature's type or version
+// requirement, or shows them as unavailable.
+
+[[gateway-not-available]]
+== Agent Fabric Shows That a Gateway Isn't Available in Your Business Group
+
+If you open a gateway in Agent Fabric and see a message that the gateway isn't available in your business group, your business group isn't associated with the gateway.
+
+To solve the problem, do one of these:
+
+* Switch to a business group that can use the gateway, using the business group selector at the bottom of the navigation pane.
+* Ask your administrator to associate the gateway's private space or Runtime Fabric with your business group.
+* Click *Back to Gateways* to return to the list of gateways your business group can use.
+
+[[target-not-in-list]]
+== A Private Space or Runtime Fabric Doesn't Appear When You Create a Gateway
+
+When you create a cluster gateway in Agent Fabric, the target list shows only the private spaces or Runtime Fabrics that your business group can use.
+
+If the target you expect isn't in the list:
+
+. Confirm that you're working in the correct business group.
+. Ask your administrator to associate the private space or Runtime Fabric with your business group and environments.
+. If the target doesn't exist yet, ask your administrator to create it. See xref:cloudhub-2::ps-create-configure.adoc[] or xref:gateway::gateway-managed-set-up.adoc#rtf[Runtime Fabric requirements].
+
+[[cant-edit-gateway]]
+== You Can't Edit a Gateway or Update Its Runtime Version
+
+In Agent Fabric, only the business group that owns a cluster gateway can edit it or update its runtime version. Other business groups that use the gateway don't see the *Edit* button or the *Update* link.
+
+To find the owner, open the gateway details page. The owner's name appears after *Managed in*. Ask a user in that business group to make the change, or switch to that business group if you're a member.
+
+If the gateway was created in Runtime Manager, you can't edit it in Agent Fabric. Click *View Full Gateway Details* to manage it in Runtime Manager.
+
+[[no-monitoring-logs]]
+== Monitoring and Logs Aren't Available for a Gateway
+
+Agent Fabric shows the *Monitoring* and *Logs* tabs only for cluster gateways. For a Managed Omni Gateway created in Runtime Manager or a self-managed gateway, the gateway details page shows a message that monitoring, logs, and editing aren't available.
+
+To view monitoring and logs for these gateways, click *View Full Gateway Details*.
+
+If you see a cluster gateway's *Monitoring* tab but some instances are missing, check the shards menu. Select *All shards* to see every shard that runs your business group's instances.
+
+[[not-running-after-update]]
+== A Gateway Shows Not Running After a Runtime Version Update
+
+If a policy uses a value that the new runtime version no longer allows, such as a minimum TLS version of 1.1, the policy fails validation and the update doesn't apply. The gateway shows a *Not running* status and an *Out of Sync* state.
+
+To solve the problem:
+
+. Find the policies that use values the new version doesn't allow. Check the release notes for the version.
+. Update those policies.
+. Update the runtime version again.
+
+When you select an older version for a cluster gateway, Agent Fabric warns that the version might not work with some policies in use. Check the policies before you continue.
+
+For details, see xref:gateway::gateway-managed-upgrade-delete.adoc[].
+
+// SME: The upgrade behavior above is documented for gateways created in Runtime Manager. Confirm it
+// applies to cluster gateways, where one update applies to every shard. Confirm the status labels
+// Agent Fabric shows for a cluster gateway in this state.
+
+[[managed-gateway-unavailable]]
+== You Can't Create a Managed Omni Gateway
+
+If you can't create a gateway, or the *New Gateway* button isn't available in Agent Fabric:
+
+. Confirm that you have permission to create Managed Omni Gateways in your business group. See xref:get-started.adoc#permissions[Agent Fabric Permissions].
+. Ask your administrator to confirm that your organization has API Management entitlements.
+
+// SME: Name the permission. Strategy doc open question 9: How are Managed Omni Gateway entitlements
+// provisioned and allocated to business groups, and what should users do when the option doesn't appear?
+// Confirm whether this still applies to cluster gateways.
+
+// SME: Add these cases from the Omni Gateway Documentation Strategy when engineering provides answers:
+// - A 403 error when you deploy a model proxy.
+// - A gateway shows Not running while LLM traffic still works (case 474619904; status meaning when the
+//   control-plane channel is down).
+// - A Runtime Fabric cluster gateway reaches Max Shards per Business Group (what happens to new deployments).
+
+== See Also
+
+* xref:gateways-set-up.adoc[]
+* xref:gateways-create-manage.adoc[]
+* xref:troubleshoot.adoc[]
