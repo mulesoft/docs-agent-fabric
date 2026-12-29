@@ -237,26 +237,11 @@ For the policies that protect agent and MCP traffic, see xref:gateway::agent-pol
 [[troubleshoot]]
 == Troubleshoot Gateway Setup
 
-The gateway isn't in the *Omni Gateway* list when I create an instance::
-The list shows only the gateways that can serve the environment you selected. Select a different environment, or ask the gateway owner to associate the private space or Runtime Fabric with your business group and environment.
-
-Agent Fabric shows that the gateway isn't available in my business group::
-Your business group isn't associated with the gateway's deployment target. Switch to a business group that can use the gateway, or ask your administrator to associate the target with your business group.
-
-My private space or Runtime Fabric isn't in the target list when I create a gateway::
-The list shows only the targets that your business group can use. Ask your administrator to associate the target with your business group.
-
-I can't edit or update a gateway::
-Only the business group that owns a cluster gateway can edit it or update its runtime version. The owner appears next to *Managed in* on the gateway details page.
-
-Monitoring and logs aren't available for a gateway::
-Agent Fabric shows monitoring and logs only for cluster gateways. For a gateway created in Runtime Manager, click *View Full Gateway Details*.
-
-// SME (Strategy doc cases): Add causes and fixes for a 403 error when deploying a model proxy and for a
-// gateway that shows "not running" while LLM traffic works.
+If you have trouble finding, creating, or managing a gateway in Agent Fabric, see xref:gateways-troubleshoot.adoc[].
 
 == See Also
 
 * xref:gateway::cluster-gateway-overview.adoc[]
 * xref:gateways-create-manage.adoc[]
+* xref:gateways-troubleshoot.adoc[]
 * xref:gateway::index.adoc[Omni Gateway Overview]

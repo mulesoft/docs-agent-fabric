@@ -79,5 +79,6 @@
 
 
  * xref:troubleshoot.adoc[Troubleshoot Authentication & Connection Issues]
+   ** xref:gateways-troubleshoot.adoc[]
    ** xref:agent-viz-troubleshoot-agent-network.adoc[]
    ** xref:ai-assistant-troubleshoot.adoc[]
