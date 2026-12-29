@@ -187,7 +187,7 @@ If a scanner ran successfully, but services aren't appearing:
 .. Check for any error messages in the scan history.
 
 . Review catalog filters:
-.. From *Portfolio*, check that you're viewing the correct catalog (APIs, Agents, MCP Servers, Model Proxies, Data, or Gateways).
+.. From *Portfolio*, check that you're viewing the correct catalog (APIs, Agents, MCP Servers, Model Proxies, or Data).
 .. Clear any filters that might be hiding the services.
 .. Try using the search function to find specific services by name.
 

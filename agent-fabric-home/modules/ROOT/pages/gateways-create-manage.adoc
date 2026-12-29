@@ -1,5 +1,5 @@
 = Create and Manage Gateways in Agent Fabric
-:keywords: cluster gateway, Managed Omni Gateway, Omni Gateway, Agent Fabric, create gateway, edit gateway, runtime version, CloudHub 2.0, Runtime Fabric, shared space, private space, shard, traffic settings, circuit breaker, logs and traces, Anypoint Runtime Manager
+:keywords: Managed Omni Gateway, Omni Gateway, Agent Fabric, create gateway, edit gateway, runtime version, CloudHub 2.0, Runtime Fabric, shared space, private space, shard, upstream response timeout, log level, tracing, Anypoint Runtime Manager
 
 // DRAFT PROPOSAL for docs-agent-fabric/agent-fabric-home. The Documentation Plan assigns the V2 UI
 // create/configure topic to Glenn Rodgers. This draft is a starting point for that topic.
@@ -7,17 +7,17 @@
 // Infrastructure nav group. Every section stands alone for Agentforce chunking.
 // Based on the Dec 11, 2026 prototype (branch taylor-cluster-demo). Verify labels against the GA build.
 
-A cluster gateway is a Managed Omni Gateway that you create in Agent Fabric. It scales automatically and can serve more than one business group and environment, so you don't choose a gateway size or create a separate gateway for each environment. Create a cluster gateway to run your API, agent, Model Context Protocol (MCP) server, and model proxy instances.
+Create a Managed Omni Gateway in Agent Fabric that scales automatically and can serve more than one business group and environment. With a gateway created in Agent Fabric, you don't choose a gateway size or create a separate gateway for each environment. Create a gateway in Agent Fabric to run your API, agent, Model Context Protocol (MCP) server, and model proxy instances.
 
-For how cluster gateways scale, which deployment targets they support, and how they differ from gateways created in Runtime Manager, see xref:gateway::cluster-gateway-overview.adoc[Cluster Gateway Overview].
+For how gateways created in Agent Fabric scale, which deployment targets they support, and how they differ from gateways created in Runtime Manager, see xref:gateway::cluster-gateway-overview.adoc[Cluster Gateway Overview].
 
-NOTE: Gateways that you create in Agent Fabric aren't visible in Anypoint Runtime Manager. You can't create cluster gateways with the API, CLI, or Terraform.
+NOTE: Gateways that you create in Agent Fabric aren't visible in Anypoint Runtime Manager. You can't create gateways in Agent Fabric with the API, CLI, or Terraform.
 // SME: Confirm both statements for GA. Headless support is planned for Phase 2.
 
 [[before-you-begin]]
-== Before You Create a Cluster Gateway
+== Before You Create a Gateway in Agent Fabric
 
-Before you create a cluster gateway, make sure you have:
+Before you create a gateway in Agent Fabric, make sure you have:
 
 * A MuleSoft Anypoint Platform account with API Management entitlements.
 // SME: Confirm entitlement wording (Managed Gateway SKU vs. Base Platform with API Management SKU).
@@ -30,17 +30,16 @@ For more information, see xref:get-started.adoc#permissions[Agent Fabric Permiss
 ** A Runtime Fabric associated with the business groups and environments that use the gateway. See xref:gateway::gateway-managed-set-up.adoc#rtf[Runtime Fabric requirements].
 
 [[create-gateway]]
-== Create a Cluster Gateway
+== Create a Gateway in Agent Fabric
 
-When you create a cluster gateway, you choose where it runs. You can't change the deployment target after you create the cluster gateway.
+When you create a gateway in Agent Fabric, you choose where it runs. You can't change the deployment target after you create the gateway.
 
-. Log in to MuleSoftwith an account that has the required permissions to create a Managed Omni Gateway.
+. Log in to MuleSoft with an account that has the required permissions to create a Managed Omni Gateway.
 . In the navigation pane, under *Infrastructure*, select *Gateways*.
 . Click *New Gateway*.
 . Enter a *Name* for the gateway.
 +
 The name must be unique in your organization.
-// SME: Confirm uniqueness scope (PM spec says unique in the org) and naming rules.
 . Optionally, enter a *Description*.
 . In *Where should this gateway run?*, select a deployment target type:
 ** *Shared space*: Runs on MuleSoft-managed, multitenant CloudHub 2.0 infrastructure that other customers can also use. Select a region.
@@ -53,15 +52,21 @@ The target list shows only the targets that your business group can use.
 . Select a *Runtime Version*.
 +
 The latest version is selected by default.
-. Optionally, expand *Advanced Options* and configure logs and traces, traffic, and circuit breaker settings. See <<advanced-options>>.
+// SME: The Create Gateway screenshot shows the Runtime Version list failing to load. Confirm the default selection.
+. Optionally, expand *Advanced Options* and configure these settings:
+** *Upstream Response Timeout (Seconds)*: How long the gateway waits for a response from the upstream service, starting from the last request it sent. The default is 15 seconds. For more information, see xref:gateway::managed-timeout.adoc[].
+** *Log Level*: The minimum level of logs to send. The default is INFO.
+** *Save runtime logs*: Saves runtime logs. This option is selected by default.
+** *Tracing*: Enables tracing. This option is cleared by default.
+// SME: Confirm the descriptions of Save runtime logs and Tracing. The UI shows only info icons.
 . Click *Create Gateway*.
 
-The cluster gateway appears in the *Gateways* list. To deploy an instance to the cluster gateway, see xref:instances-add.adoc[Create and Manage Instances of Services].
+The gateway appears in the *Gateways* list. To deploy an instance to the gateway, see xref:instances-add.adoc[Create and Manage Instances of Services].
 
 [[view-gateway]]
-== View Cluster Gateway Details
+== View Gateway Details in Agent Fabric
 
-The cluster gateway details page shows the gateway's deployment target, runtime version, and the instances deployed to it.
+The gateway details page shows the gateway's deployment target, runtime version, and the instances deployed to it.
 
 . Log in to MuleSoft with an account that has the required permissions to create a Managed Omni Gateway.
 . In the navigation pane, under *Infrastructure*, select *Gateways*.
@@ -89,14 +94,14 @@ The gateway logs with time, shard, level, and message.
 
 To filter any tab by shard, select a shard from the shards menu. *All Shards* is selected by default.
 
-Instances deployed to a cluster gateway run in shards. A shard is a unit of runtime capacity inside the cluster gateway. MuleSoft creates shards automatically when the gateway needs more capacity, and instances on the same shard share that shard's resources. You see only the shards that run your business group's instances.
+Instances deployed to a gateway in Agent Fabric run in shards. A shard is a unit of runtime capacity inside the gateway. MuleSoft creates shards automatically when the gateway needs more capacity, and instances on the same shard share that shard's resources. You see only the shards that run your business group's instances.
 
-If your business group uses a cluster gateway that another business group owns, the details page shows *Managed in* followed by the owner's name, and you can't edit the gateway.
+If your business group uses a gateway that another business group owns, the details page shows *Managed in* followed by the owner's name, and you can't edit the gateway.
 
 [[edit-gateway]]
 == Edit a Gateway in Agent Fabric
 
-You can edit a cluster gateway's description, runtime version, scaling limits, and advanced options. You can't change the name or deployment target. Only the business group that owns the gateway can edit it.
+You can edit a gateway's description, runtime version, scaling limits, and advanced options. You can't change the name or deployment target. Only the business group that owns the gateway can edit it.
 // SME: Confirm whether the name is editable. The prototype Edit page shows Name as a field.
 
 . Log in to MuleSoft with an account that has the required permissions to create a Managed Omni Gateway.
@@ -104,13 +109,13 @@ You can edit a cluster gateway's description, runtime version, scaling limits, a
 . Click the gateway name, and then click *Edit*.
 . Change the settings.
 +
-For a cluster gateway, the page shows how many shards are in use and how many business groups have reached the *Max Shards per Business Group* limit.
+For a gateway that runs on Runtime Fabric, the page shows how many shards are in use and how many business groups have reached the *Max Shards per Business Group* limit.
 . Click *Save*.
 
 [[update-runtime-version]]
 == Update the Gateway's Runtime Version in Agent Fabric
 
-Updating the runtime version of a cluster gateway updates every shard in the gateway, for every business group and environment that uses it. Updating doesn't cause downtime.
+Updating the runtime version of a gateway updates every shard in the gateway, for every business group and environment that uses it. Updating doesn't cause downtime.
 
 . Log in to MuleSoft with an account that has the required permissions to create a Managed Omni Gateway.
 . In the navigation pane, under *Infrastructure*, select *Gateways*.
@@ -125,29 +130,10 @@ To check what changed in the version, click *Release Notes*.
 // scope. The prototype dialog doesn't. Confirm and add a step if needed. Confirm whether you can
 // select an older version (the prototype shows an older-version warning).
 
-[[advanced-options]]
-== Advanced Options for a Gateway in Agent Fabric
-
-When you create or edit a cluster gateway, you can optionally configure logs and traces, traffic settings, and circuit breaker limits under *Advanced Options*.
-
-[[logs-and-traces]]
-=== Configure Logs and Traces for a Gateway in Agent Fabric
-
-A cluster gateway sends logs and traces to Agent Fabric by default. In *Where should logs and traces be sent?*, you can also send them to an OpenTelemetry destination:
-
-. Click *Add Destination*.
-. Enter a *Destination Name*, *Host*, and *Port*.
-. Select *Send access logs*, *Send runtime logs*, or both, and set the *Logs Path*.
-. Optionally, configure batch size, timeouts, compression, TLS, gRPC, request headers, and labels.
-. To send traces to this destination, select *Send traces*, and then set the service name, traces path, sampling, and resource attributes.
-+
-You can send traces to only one destination.
-. Click *Add*.
-
-[[traffic-limits]]
-=== Configure Traffic Settings for a Gateway in Agent Fabric
-
-Traffic settings control how a cluster gateway handles client connections and upstream responses. You can configure the following settings when you create or edit a cluster gateway. The table lists each setting, its description, and its default value. The default maximum memory per client connection is 1024 KB, the default upstream response timeout is 15 seconds, the default upstream connection idle timeout is 60 seconds, and the default stream idle timeout is 300 seconds.
+// Advanced Options content that isn't in the Create Gateway UI as of 2026-12-29.
+// Restore it, as steps under Advanced Options in the create procedure, if it ships.
+////
+Not in the UI: Max Memory per Client Connection, Upstream Connection Idle Timeout, Stream Idle Timeout, and the client and host checkboxes.
 
 [%header,cols="1a,2a,1a"]
 |===
@@ -175,6 +161,25 @@ For more information about these timeouts, see xref:gateway::managed-timeout.ado
 You can also select whether to identify clients by certificate, enforce end-to-end encryption, forward real client IP addresses, and preserve the upstream host name.
 // SME: Confirm exact checkbox labels. Reuse descriptions from gateway::gateway-managed-set-up.adoc
 // Advanced options if they're the same settings; link rather than duplicate if possible.
+////
+
+////
+Not in the UI: OpenTelemetry destinations and the "Where should logs and traces be sent?" setting.
+
+A cluster gateway sends logs and traces to Agent Fabric by default. In *Where should logs and traces be sent?*, you can also send them to an OpenTelemetry destination:
+
+. Click *Add Destination*.
+. Enter a *Destination Name*, *Host*, and *Port*.
+. Select *Send access logs*, *Send runtime logs*, or both, and set the *Logs Path*.
+. Optionally, configure batch size, timeouts, compression, TLS, gRPC, request headers, and labels.
+. To send traces to this destination, select *Send traces*, and then set the service name, traces path, sampling, and resource attributes.
++
+You can send traces to only one destination.
+. Click *Add*.
+////
+
+////
+Not in the UI: circuit breaker settings.
 
 [[circuit-breaker]]
 === Configure Circuit Breaker Limits for a Gateway in Agent Fabric
@@ -201,6 +206,7 @@ The maximum number of connection pools concurrently initiated to an upstream ser
 NOTE: When requests or connections exceed a threshold, Omni Gateway returns a `503 - Service Unavailable` error.
 
 For more information about circuit breaker settings, see xref:gateway::managed-circuit-breaker.adoc[].
+////
 
 [[runtime-manager-gateways]]
 == View Gateways Created in Runtime Manager
