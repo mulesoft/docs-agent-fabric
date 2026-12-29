@@ -9,7 +9,8 @@
  ** xref:glossary.adoc[Glossary]
 * xref:agent-fabric-release-notes.adoc[Release Notes]
 * xref:get-started.adoc[]
-* xref:gateways-create-manage.adoc[]
+* xref:gateways-set-up.adoc[]
+ ** xref:gateways-create-manage.adoc[]
 
 * xref:registry-overview.adoc[Populate Your Portfolio]
   ** xref:scanners-add-from-providers.adoc[]
